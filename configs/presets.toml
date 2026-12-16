@@ -1,0 +1,21 @@
+# Provisional decoder dimensions. The tokenizer will supply the vocabulary size.
+[debug]
+d_model = 64
+n_layers = 2
+n_heads = 4
+context_length = 64
+ffn_hidden_dim = 128
+
+[nano]
+d_model = 128
+n_layers = 4
+n_heads = 4
+context_length = 128
+ffn_hidden_dim = 384
+
+[small]
+d_model = 256
+n_layers = 6
+n_heads = 8
+context_length = 256
+ffn_hidden_dim = 768

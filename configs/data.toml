@@ -1,0 +1,8 @@
+[bpe]
+target_size = 512
+prefix_bytes = 65536
+
+[batch]
+batch_size = 4
+context_length = 64
+seed = 42

@@ -1,0 +1,86 @@
+{
+  "bpe": {
+    "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "fit_seconds": 2.409218000000692,
+    "format": "uint16-le",
+    "options": {
+      "prefix_bytes": 65536,
+      "target_size": 512
+    },
+    "splits": {
+      "train": {
+        "bytes_per_token": 1.895612830859929,
+        "encode_seconds": 0.9986204999950132,
+        "encoded_bytes": 1059134,
+        "sha256": "16bc7aae5520b8c7027d63c6dbbb93978a040c48ad0c72ccf57768f1c7494a68",
+        "tokens": 529567,
+        "utf8_bytes": 1003854
+      },
+      "validation": {
+        "bytes_per_token": 1.8513170343076233,
+        "encode_seconds": 0.0945886999979848,
+        "encoded_bytes": 120498,
+        "sha256": "2dbfece0d989bb1ff7671f008f4bcad65b606eba0f5737a7c712a9df34e3164b",
+        "tokens": 60249,
+        "utf8_bytes": 111540
+      }
+    },
+    "tokenizer_bytes": 3046,
+    "tokenizer_sha256": "f0f410aed9e443532db59a12ede039a07dc1ea32710b69fb5244b0b61255a5f1",
+    "type": "bpe",
+    "vocab_size": 512
+  },
+  "character": {
+    "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "fit_seconds": 0.017407799998181872,
+    "format": "uint16-le",
+    "options": {},
+    "splits": {
+      "train": {
+        "bytes_per_token": 1.0,
+        "encode_seconds": 0.13946040000155335,
+        "encoded_bytes": 2007708,
+        "sha256": "6ec305602a99ac2802745a134e1f5e33e2231b4855525b00b9aebb730ac2626f",
+        "tokens": 1003854,
+        "utf8_bytes": 1003854
+      },
+      "validation": {
+        "bytes_per_token": 1.0,
+        "encode_seconds": 0.013427799996861722,
+        "encoded_bytes": 223080,
+        "sha256": "d37d30cc0c8327c270d493299c3dca54135f6d5f1c9ef60cda78076e311204b1",
+        "tokens": 111540,
+        "utf8_bytes": 111540
+      }
+    },
+    "tokenizer_bytes": 120,
+    "tokenizer_sha256": "0fbff3410d3aa3d2e54ee2bf35761b678414f9d1e3cd9484355aeff4ae3f7326",
+    "type": "character",
+    "vocab_size": 65
+  },
+  "dataset": {
+    "bytes": 1115394,
+    "characters": 1115394,
+    "encoding": "UTF-8 without normalization",
+    "policy": "Chronological [start, end) Unicode code points, train ends at floor(9*N/10)",
+    "provenance": "William Shakespeare excerpts distributed with Andrej Karpathy's char-rnn",
+    "rights": "No dataset-specific copyright notice or license verified for this compilation.",
+    "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "source": "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt",
+    "train": {
+      "bytes": 1003854,
+      "characters": 1003854,
+      "end": 1003854,
+      "sha256": "a9e24e23a1ec77744dad26844bfd5a09b6e041954e1eef0000e7f24cba6db735",
+      "start": 0
+    },
+    "unseen_validation_characters": [],
+    "validation": {
+      "bytes": 111540,
+      "characters": 111540,
+      "end": 1115394,
+      "sha256": "c54f3753a4e6e3c3d1759212815a7caf826e68a33021b25312984400bed40a1f",
+      "start": 1003854
+    }
+  }
+}
