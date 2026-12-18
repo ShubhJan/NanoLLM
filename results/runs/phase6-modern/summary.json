@@ -1,0 +1,24 @@
+{
+  "best_step": 1000,
+  "best_validation_loss": 2.0744980201125145,
+  "checkpoint_bytes": {
+    "best.pt": 1108457,
+    "latest.pt": 1108457
+  },
+  "completed_steps": 1000,
+  "cumulative_training_tokens": 512000,
+  "elapsed_training_time": 17.445788299966807,
+  "elapsed_wall_time": 20.62303360000078,
+  "gradient_norm": 1.875260591506958,
+  "initial_validation_loss": 4.221263557672501,
+  "initial_validation_perplexity": 68.11950285374436,
+  "learning_rate": 0.0001,
+  "parameter_count": 87552,
+  "peak_process_mib": 283.546875,
+  "run_id": "phase6-modern",
+  "status": "completed",
+  "training_loss": 2.1601595878601074,
+  "training_tokens_per_second": 29348.057605455073,
+  "validation_loss": 2.0744980201125145,
+  "validation_perplexity": 7.960549420199877
+}

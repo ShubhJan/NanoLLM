@@ -1,0 +1,148 @@
+<svg font-family="Arial, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1108" width="1080" height="1108">
+  <title>Learning curves</title>
+  <desc>Nats per token within each tokenizer. X axes count optimizer updates. Each training point is one logged batch.</desc>
+  <rect width="1080" height="1108" fill="#f8fafc" />
+  <text x="40" y="46" fill="#172b45" font-size="27" text-anchor="start" font-weight="700">Learning curves</text>
+  <text x="40" y="76" fill="#435972" font-size="16" text-anchor="start" font-weight="400">Nats per token within each tokenizer. X axes count optimizer updates. Each training point is one logged batch.</text>
+  <text x="40" y="128" fill="#172b45" font-size="16" text-anchor="start" font-weight="700">Debug Baseline char</text>
+  <text x="40" y="163" fill="#265bb4" font-size="15" text-anchor="start" font-weight="400">Training batch</text>
+  <text x="40" y="189" fill="#ae4524" font-size="15" text-anchor="start" font-weight="400">Sampled validation</text>
+  <text x="40" y="225" fill="#435972" font-size="15" text-anchor="start" font-weight="400">1,000 updates</text>
+  <line x1="300" y1="251.0" x2="995" y2="251.0" stroke="#d8e1ec" />
+  <text x="287" y="256.0" fill="#435972" font-size="14" text-anchor="end" font-weight="400">0</text>
+  <line x1="300" y1="181.0" x2="995" y2="181.0" stroke="#d8e1ec" />
+  <text x="287" y="186.0" fill="#435972" font-size="14" text-anchor="end" font-weight="400">2.5</text>
+  <line x1="300" y1="111.0" x2="995" y2="111.0" stroke="#d8e1ec" />
+  <text x="287" y="116.0" fill="#435972" font-size="14" text-anchor="end" font-weight="400">5</text>
+  <text x="300.0" y="275" fill="#435972" font-size="14" text-anchor="middle" font-weight="400">0</text>
+  <text x="647.5" y="275" fill="#435972" font-size="14" text-anchor="middle" font-weight="400">500</text>
+  <text x="995.0" y="275" fill="#435972" font-size="14" text-anchor="middle" font-weight="400">1,000</text>
+  <polyline points="317.38,151.68 334.75,164.20 352.12,169.76 369.50,174.53 386.88,175.92 404.25,179.40 421.62,180.20 439.00,178.74 456.38,179.92 473.75,180.78 491.12,181.11 508.50,179.88 525.88,182.61 543.25,180.49 560.62,179.92 578.00,181.80 595.38,175.67 612.75,181.28 630.12,184.25 647.50,181.87 664.88,181.71 682.25,182.91 699.62,180.88 717.00,182.05 734.38,186.95 751.75,182.44 769.12,181.50 786.50,182.84 803.88,182.84 821.25,180.13 838.62,183.14 856.00,183.58 873.38,185.04 890.75,184.12 908.12,185.14 925.50,183.98 942.88,183.14 960.25,184.01 977.62,184.04 995.00,181.49" fill="none" stroke="#265bb4" stroke-width="2.5" />
+  <polyline points="300.00,133.73 369.50,174.27 439.00,179.71 508.50,181.08 578.00,182.01 647.50,182.45 717.00,182.95 786.50,183.35 856.00,183.91 925.50,184.11 995.00,184.37" fill="none" stroke="#ae4524" stroke-width="2.5" />
+  <circle cx="300.0" cy="133.7298526763916" r="3.4" fill="#ae4524" />
+  <circle cx="369.5" cy="174.27227091789246" r="3.4" fill="#ae4524" />
+  <circle cx="439.0" cy="179.7069230079651" r="3.4" fill="#ae4524" />
+  <circle cx="508.5" cy="181.08141708374023" r="3.4" fill="#ae4524" />
+  <circle cx="578.0" cy="182.0142788887024" r="3.4" fill="#ae4524" />
+  <circle cx="647.5" cy="182.45252656936646" r="3.4" fill="#ae4524" />
+  <circle cx="717.0" cy="182.95381557941437" r="3.4" fill="#ae4524" />
+  <circle cx="786.5" cy="183.3501735329628" r="3.4" fill="#ae4524" />
+  <circle cx="856.0" cy="183.9109165072441" r="3.4" fill="#ae4524" />
+  <circle cx="925.5" cy="184.10572737455368" r="3.4" fill="#ae4524" />
+  <circle cx="995.0" cy="184.3712140917778" r="3.4" fill="#ae4524" />
+  <text x="1004" y="189.3712140917778" fill="#ae4524" font-size="15" text-anchor="start" font-weight="400">2.380</text>
+  <text x="40" y="326" fill="#172b45" font-size="16" text-anchor="start" font-weight="700">Debug Modern BPE</text>
+  <text x="40" y="361" fill="#265bb4" font-size="15" text-anchor="start" font-weight="400">Training batch</text>
+  <text x="40" y="387" fill="#ae4524" font-size="15" text-anchor="start" font-weight="400">Sampled validation</text>
+  <text x="40" y="423" fill="#435972" font-size="15" text-anchor="start" font-weight="400">1,000 updates</text>
+  <line x1="300" y1="449.0" x2="995" y2="449.0" stroke="#d8e1ec" />
+  <text x="287" y="454.0" fill="#435972" font-size="14" text-anchor="end" font-weight="400">0</text>
+  <line x1="300" y1="379.0" x2="995" y2="379.0" stroke="#d8e1ec" />
+  <text x="287" y="384.0" fill="#435972" font-size="14" text-anchor="end" font-weight="400">3.5</text>
+  <line x1="300" y1="309.0" x2="995" y2="309.0" stroke="#d8e1ec" />
+  <text x="287" y="314.0" fill="#435972" font-size="14" text-anchor="end" font-weight="400">7</text>
+  <text x="300.0" y="473" fill="#435972" font-size="14" text-anchor="middle" font-weight="400">0</text>
+  <text x="647.5" y="473" fill="#435972" font-size="14" text-anchor="middle" font-weight="400">500</text>
+  <text x="995.0" y="473" fill="#435972" font-size="14" text-anchor="middle" font-weight="400">1,000</text>
+  <polyline points="317.38,333.01 334.75,342.22 352.12,344.53 369.50,346.95 386.88,350.23 404.25,355.78 421.62,356.45 439.00,360.69 456.38,360.69 473.75,361.21 491.12,365.47 508.50,367.24 525.88,365.71 543.25,367.82 560.62,372.17 578.00,365.57 595.38,368.40 612.75,374.76 630.12,375.79 647.50,370.60 664.88,373.61 682.25,370.35 699.62,376.33 717.00,372.67 734.38,371.69 751.75,377.01 769.12,375.75 786.50,371.82 803.88,378.04 821.25,374.64 838.62,373.96 856.00,370.54 873.38,373.86 890.75,371.20 908.12,375.44 925.50,372.45 942.88,376.99 960.25,374.96 977.62,375.87 995.00,373.85" fill="none" stroke="#265bb4" stroke-width="2.5" />
+  <polyline points="300.00,323.95 369.50,347.93 439.00,360.70 508.50,365.83 578.00,369.06 647.50,371.23 717.00,372.60 786.50,373.20 856.00,374.05 925.50,374.51 995.00,374.66" fill="none" stroke="#ae4524" stroke-width="2.5" />
+  <circle cx="300.0" cy="323.9503982067108" r="3.4" fill="#ae4524" />
+  <circle cx="369.5" cy="347.9301526546478" r="3.4" fill="#ae4524" />
+  <circle cx="439.0" cy="360.70243203639984" r="3.4" fill="#ae4524" />
+  <circle cx="508.5" cy="365.83155596256256" r="3.4" fill="#ae4524" />
+  <circle cx="578.0" cy="369.0601455569267" r="3.4" fill="#ae4524" />
+  <circle cx="647.5" cy="371.2298404574394" r="3.4" fill="#ae4524" />
+  <circle cx="717.0" cy="372.60392570495605" r="3.4" fill="#ae4524" />
+  <circle cx="786.5" cy="373.203160405159" r="3.4" fill="#ae4524" />
+  <circle cx="856.0" cy="374.05022048950195" r="3.4" fill="#ae4524" />
+  <circle cx="925.5" cy="374.5141159892082" r="3.4" fill="#ae4524" />
+  <circle cx="995.0" cy="374.6625583767891" r="3.4" fill="#ae4524" />
+  <text x="1004" y="379.6625583767891" fill="#ae4524" font-size="15" text-anchor="start" font-weight="400">3.717</text>
+  <text x="40" y="524" fill="#172b45" font-size="16" text-anchor="start" font-weight="700">Debug Modern char F96</text>
+  <text x="40" y="559" fill="#265bb4" font-size="15" text-anchor="start" font-weight="400">Training batch</text>
+  <text x="40" y="585" fill="#ae4524" font-size="15" text-anchor="start" font-weight="400">Sampled validation</text>
+  <text x="40" y="621" fill="#435972" font-size="15" text-anchor="start" font-weight="400">1,000 updates</text>
+  <line x1="300" y1="647.0" x2="995" y2="647.0" stroke="#d8e1ec" />
+  <text x="287" y="652.0" fill="#435972" font-size="14" text-anchor="end" font-weight="400">0</text>
+  <line x1="300" y1="577.0" x2="995" y2="577.0" stroke="#d8e1ec" />
+  <text x="287" y="582.0" fill="#435972" font-size="14" text-anchor="end" font-weight="400">2.5</text>
+  <line x1="300" y1="507.0" x2="995" y2="507.0" stroke="#d8e1ec" />
+  <text x="287" y="512.0" fill="#435972" font-size="14" text-anchor="end" font-weight="400">5</text>
+  <text x="300.0" y="671" fill="#435972" font-size="14" text-anchor="middle" font-weight="400">0</text>
+  <text x="647.5" y="671" fill="#435972" font-size="14" text-anchor="middle" font-weight="400">500</text>
+  <text x="995.0" y="671" fill="#435972" font-size="14" text-anchor="middle" font-weight="400">1,000</text>
+  <polyline points="317.38,546.92 334.75,561.02 352.12,566.93 369.50,571.61 386.88,574.14 404.25,579.11 421.62,580.08 439.00,579.01 456.38,581.95 473.75,582.24 491.12,581.47 508.50,581.65 525.88,584.95 543.25,582.91 560.62,582.18 578.00,586.31 595.38,580.10 612.75,583.98 630.12,588.59 647.50,585.74 664.88,586.06 682.25,588.46 699.62,587.86 717.00,586.39 734.38,590.96 751.75,586.88 769.12,585.43 786.50,587.69 803.88,587.61 821.25,586.98 838.62,586.07 856.00,586.84 873.38,592.23 890.75,589.98 908.12,590.93 925.50,591.26 942.88,588.52 960.25,590.64 977.62,589.56 995.00,587.14" fill="none" stroke="#265bb4" stroke-width="2.5" />
+  <polyline points="300.00,529.54 369.50,571.50 439.00,580.08 508.50,582.85 578.00,584.96 647.50,586.25 717.00,587.13 786.50,588.08 856.00,588.25 925.50,588.85 995.00,589.07" fill="none" stroke="#ae4524" stroke-width="2.5" />
+  <circle cx="300.0" cy="529.5430518388748" r="3.4" fill="#ae4524" />
+  <circle cx="369.5" cy="571.5046434998512" r="3.4" fill="#ae4524" />
+  <circle cx="439.0" cy="580.0794917941093" r="3.4" fill="#ae4524" />
+  <circle cx="508.5" cy="582.8470931053162" r="3.4" fill="#ae4524" />
+  <circle cx="578.0" cy="584.9622358083725" r="3.4" fill="#ae4524" />
+  <circle cx="647.5" cy="586.2470899820328" r="3.4" fill="#ae4524" />
+  <circle cx="717.0" cy="587.1259702444077" r="3.4" fill="#ae4524" />
+  <circle cx="786.5" cy="588.0794447958469" r="3.4" fill="#ae4524" />
+  <circle cx="856.0" cy="588.2453971505165" r="3.4" fill="#ae4524" />
+  <circle cx="925.5" cy="588.8456962704659" r="3.4" fill="#ae4524" />
+  <circle cx="995.0" cy="589.0667623281479" r="3.4" fill="#ae4524" />
+  <text x="1004" y="594.0667623281479" fill="#ae4524" font-size="15" text-anchor="start" font-weight="400">2.069</text>
+  <text x="40" y="722" fill="#172b45" font-size="16" text-anchor="start" font-weight="700">Debug Modern char</text>
+  <text x="40" y="757" fill="#265bb4" font-size="15" text-anchor="start" font-weight="400">Training batch</text>
+  <text x="40" y="783" fill="#ae4524" font-size="15" text-anchor="start" font-weight="400">Sampled validation</text>
+  <text x="40" y="819" fill="#435972" font-size="15" text-anchor="start" font-weight="400">1,000 updates</text>
+  <line x1="300" y1="845.0" x2="995" y2="845.0" stroke="#d8e1ec" />
+  <text x="287" y="850.0" fill="#435972" font-size="14" text-anchor="end" font-weight="400">0</text>
+  <line x1="300" y1="775.0" x2="995" y2="775.0" stroke="#d8e1ec" />
+  <text x="287" y="780.0" fill="#435972" font-size="14" text-anchor="end" font-weight="400">2.5</text>
+  <line x1="300" y1="705.0" x2="995" y2="705.0" stroke="#d8e1ec" />
+  <text x="287" y="710.0" fill="#435972" font-size="14" text-anchor="end" font-weight="400">5</text>
+  <text x="300.0" y="869" fill="#435972" font-size="14" text-anchor="middle" font-weight="400">0</text>
+  <text x="647.5" y="869" fill="#435972" font-size="14" text-anchor="middle" font-weight="400">500</text>
+  <text x="995.0" y="869" fill="#435972" font-size="14" text-anchor="middle" font-weight="400">1,000</text>
+  <polyline points="317.38,744.97 334.75,760.54 352.12,765.65 369.50,769.74 386.88,772.35 404.25,776.90 421.62,777.68 439.00,776.90 456.38,778.94 473.75,777.92 491.12,779.05 508.50,779.16 525.88,781.13 543.25,781.26 560.62,779.41 578.00,782.85 595.38,778.47 612.75,781.85 630.12,785.09 647.50,782.50 664.88,784.07 682.25,785.58 699.62,784.53 717.00,783.68 734.38,789.08 751.75,784.27 769.12,783.08 786.50,784.48 803.88,785.36 821.25,784.19 838.62,783.79 856.00,785.15 873.38,789.60 890.75,787.96 908.12,788.46 925.50,788.61 942.88,786.83 960.25,788.11 977.62,787.58 995.00,784.52" fill="none" stroke="#265bb4" stroke-width="2.5" />
+  <polyline points="300.00,726.80 369.50,769.89 439.00,777.75 508.50,780.62 578.00,782.24 647.50,784.04 717.00,784.93 786.50,785.69 856.00,786.26 925.50,786.73 995.00,786.91" fill="none" stroke="#ae4524" stroke-width="2.5" />
+  <circle cx="300.0" cy="726.80462038517" r="3.4" fill="#ae4524" />
+  <circle cx="369.5" cy="769.8882875442505" r="3.4" fill="#ae4524" />
+  <circle cx="439.0" cy="777.747875392437" r="3.4" fill="#ae4524" />
+  <circle cx="508.5" cy="780.6228802800179" r="3.4" fill="#ae4524" />
+  <circle cx="578.0" cy="782.2443163394928" r="3.4" fill="#ae4524" />
+  <circle cx="647.5" cy="784.0381282567978" r="3.4" fill="#ae4524" />
+  <circle cx="717.0" cy="784.9345443844795" r="3.4" fill="#ae4524" />
+  <circle cx="786.5" cy="785.6855591535568" r="3.4" fill="#ae4524" />
+  <circle cx="856.0" cy="786.2632755637169" r="3.4" fill="#ae4524" />
+  <circle cx="925.5" cy="786.7274452745914" r="3.4" fill="#ae4524" />
+  <circle cx="995.0" cy="786.9140554368496" r="3.4" fill="#ae4524" />
+  <text x="1004" y="791.9140554368496" fill="#ae4524" font-size="15" text-anchor="start" font-weight="400">2.074</text>
+  <text x="40" y="920" fill="#172b45" font-size="16" text-anchor="start" font-weight="700">Nano Modern BPE</text>
+  <text x="40" y="955" fill="#265bb4" font-size="15" text-anchor="start" font-weight="400">Training batch</text>
+  <text x="40" y="981" fill="#ae4524" font-size="15" text-anchor="start" font-weight="400">Sampled validation</text>
+  <text x="40" y="1017" fill="#435972" font-size="15" text-anchor="start" font-weight="400">4,000 updates</text>
+  <line x1="300" y1="1043.0" x2="995" y2="1043.0" stroke="#d8e1ec" />
+  <text x="287" y="1048.0" fill="#435972" font-size="14" text-anchor="end" font-weight="400">0</text>
+  <line x1="300" y1="973.0" x2="995" y2="973.0" stroke="#d8e1ec" />
+  <text x="287" y="978.0" fill="#435972" font-size="14" text-anchor="end" font-weight="400">3.5</text>
+  <line x1="300" y1="903.0" x2="995" y2="903.0" stroke="#d8e1ec" />
+  <text x="287" y="908.0" fill="#435972" font-size="14" text-anchor="end" font-weight="400">7</text>
+  <text x="300.0" y="1067" fill="#435972" font-size="14" text-anchor="middle" font-weight="400">0</text>
+  <text x="647.5" y="1067" fill="#435972" font-size="14" text-anchor="middle" font-weight="400">2,000</text>
+  <text x="995.0" y="1067" fill="#435972" font-size="14" text-anchor="middle" font-weight="400">4,000</text>
+  <polyline points="304.34,921.94 308.69,927.34 313.03,935.42 317.38,942.33 321.72,946.32 326.06,950.01 330.41,956.11 334.75,957.03 339.09,959.78 343.44,962.58 347.78,963.85 352.12,962.50 356.47,965.47 360.81,969.78 365.16,970.95 369.50,969.01 373.84,968.06 378.19,975.44 382.53,974.43 386.88,976.26 391.22,975.63 395.56,978.07 399.91,977.91 404.25,977.68 408.59,979.92 412.94,983.90 417.28,979.98 421.62,981.07 425.97,982.34 430.31,980.97 434.66,980.16 439.00,982.11 443.34,984.01 447.69,983.59 452.03,983.05 456.38,984.79 460.72,982.25 465.06,985.28 469.41,986.40 473.75,983.34 478.09,985.29 482.44,985.57 486.78,991.38 491.12,987.99 495.47,984.83 499.81,984.23 504.16,986.02 508.50,988.14 512.84,986.93 517.19,986.61 521.53,990.24 525.88,991.15 530.22,987.21 534.56,987.26 538.91,988.55 543.25,988.47 547.59,988.75 551.94,987.08 556.28,989.35 560.62,989.78 564.97,985.60 569.31,994.96 573.66,989.18 578.00,988.38 582.34,990.41 586.69,990.56 591.03,989.07 595.38,992.15 599.72,991.75 604.06,991.21 608.41,990.85 612.75,992.31 617.09,991.87 621.44,990.83 625.78,996.20 630.12,992.26 634.47,990.86 638.81,993.74 643.16,994.40 647.50,992.30 651.84,992.80 656.19,993.45 660.53,991.52 664.88,992.64 669.22,994.17 673.56,991.50 677.91,996.23 682.25,993.08 686.59,997.30 690.94,992.29 695.28,995.06 699.62,993.07 703.97,993.07 708.31,993.40 712.66,990.67 717.00,997.06 721.34,994.78 725.69,992.32 730.03,994.57 734.38,996.12 738.72,994.01 743.06,992.64 747.41,995.41 751.75,992.85 756.09,996.37 760.44,993.61 764.78,994.55 769.12,997.46 773.47,994.35 777.81,996.90 782.16,995.31 786.50,997.51 790.84,996.19 795.19,993.09 799.53,994.35 803.88,997.62 808.22,994.74 812.56,996.23 816.91,993.55 821.25,993.60 825.59,995.22 829.94,995.70 834.28,994.92 838.62,995.53 842.97,992.38 847.31,994.34 851.66,995.06 856.00,994.20 860.34,993.95 864.69,995.18 869.03,995.30 873.38,999.70 877.72,994.81 882.06,996.74 886.41,996.40 890.75,994.64 895.09,995.53 899.44,997.24 903.78,995.50 908.12,995.61 912.47,996.37 916.81,996.70 921.16,995.52 925.50,996.93 929.84,994.42 934.19,995.46 938.53,994.88 942.88,996.62 947.22,997.93 951.56,1000.92 955.91,996.80 960.25,996.23 964.59,994.35 968.94,997.64 973.28,994.99 977.62,995.28 981.97,997.39 986.31,999.38 990.66,1000.40 995.00,997.17" fill="none" stroke="#265bb4" stroke-width="2.5" />
+  <polyline points="300.00,917.51 343.44,961.78 386.88,972.23 430.31,977.39 473.75,980.03 517.19,982.32 560.62,983.36 604.06,984.06 647.50,985.00 690.94,985.62 734.38,985.88 777.81,986.11 821.25,986.07 864.69,986.31 908.12,986.54 951.56,986.60 995.00,986.44" fill="none" stroke="#ae4524" stroke-width="2.5" />
+  <circle cx="300.0" cy="917.5118701457977" r="3.4" fill="#ae4524" />
+  <circle cx="343.4375" cy="961.782331943512" r="3.4" fill="#ae4524" />
+  <circle cx="386.875" cy="972.229930639267" r="3.4" fill="#ae4524" />
+  <circle cx="430.3125" cy="977.3882462382317" r="3.4" fill="#ae4524" />
+  <circle cx="473.75" cy="980.0262336730957" r="3.4" fill="#ae4524" />
+  <circle cx="517.1875" cy="982.322701394558" r="3.4" fill="#ae4524" />
+  <circle cx="560.625" cy="983.359228849411" r="3.4" fill="#ae4524" />
+  <circle cx="604.0625" cy="984.0637867450714" r="3.4" fill="#ae4524" />
+  <circle cx="647.5" cy="985.0012965798378" r="3.4" fill="#ae4524" />
+  <circle cx="690.9375" cy="985.6151984930038" r="3.4" fill="#ae4524" />
+  <circle cx="734.375" cy="985.8774148225784" r="3.4" fill="#ae4524" />
+  <circle cx="777.8125" cy="986.1121054291725" r="3.4" fill="#ae4524" />
+  <circle cx="821.25" cy="986.0663329362869" r="3.4" fill="#ae4524" />
+  <circle cx="864.6875" cy="986.3100253343582" r="3.4" fill="#ae4524" />
+  <circle cx="908.125" cy="986.5432079434395" r="3.4" fill="#ae4524" />
+  <circle cx="951.5625" cy="986.5951688885689" r="3.4" fill="#ae4524" />
+  <circle cx="995.0" cy="986.438600897789" r="3.4" fill="#ae4524" />
+  <text x="1004" y="991.438600897789" fill="#ae4524" font-size="15" text-anchor="start" font-weight="400">2.828</text>
+</svg>

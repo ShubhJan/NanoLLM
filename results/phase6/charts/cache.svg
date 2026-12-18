@@ -1,0 +1,27 @@
+<svg font-family="Arial, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 456" width="1080" height="456">
+  <title>Context and KV storage</title>
+  <desc>Single-sequence FP32 tensor payload. Allocator, model weights and temporary copies are excluded.</desc>
+  <rect width="1080" height="456" fill="#f8fafc" />
+  <text x="40" y="46" fill="#172b45" font-size="27" text-anchor="start" font-weight="700">Context and KV storage</text>
+  <text x="40" y="76" fill="#435972" font-size="16" text-anchor="start" font-weight="400">Single-sequence FP32 tensor payload. Allocator, model weights and temporary copies are excluded.</text>
+  <text x="40" y="125" fill="#172b45" font-size="19" text-anchor="start" font-weight="700">Configured maximum context · tokens</text>
+  <text x="40" y="161" fill="#172b45" font-size="15" text-anchor="start" font-weight="400">Debug Baseline char</text>
+  <rect x="310" y="145" height="20" width="295.0" rx="3" fill="#265bb4" />
+  <text x="617.0" y="161" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">64</text>
+  <text x="40" y="197" fill="#172b45" font-size="15" text-anchor="start" font-weight="400">Debug Modern char</text>
+  <rect x="310" y="181" height="20" width="295.0" rx="3" fill="#265bb4" />
+  <text x="617.0" y="197" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">64</text>
+  <text x="40" y="233" fill="#172b45" font-size="15" text-anchor="start" font-weight="400">Nano Modern BPE</text>
+  <rect x="310" y="217" height="20" width="590.0" rx="3" fill="#265bb4" />
+  <text x="912.0" y="233" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">128</text>
+  <text x="40" y="300" fill="#172b45" font-size="19" text-anchor="start" font-weight="700">Largest observed live key and value tensors · KiB</text>
+  <text x="40" y="336" fill="#172b45" font-size="15" text-anchor="start" font-weight="400">Debug Baseline char</text>
+  <rect x="310" y="320" height="20" width="73.75" rx="3" fill="#00735e" />
+  <text x="395.75" y="336" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">64.0</text>
+  <text x="40" y="372" fill="#172b45" font-size="15" text-anchor="start" font-weight="400">Debug Modern char</text>
+  <rect x="310" y="356" height="20" width="73.75" rx="3" fill="#00735e" />
+  <text x="395.75" y="372" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">64.0</text>
+  <text x="40" y="408" fill="#172b45" font-size="15" text-anchor="start" font-weight="400">Nano Modern BPE</text>
+  <rect x="310" y="392" height="20" width="590.0" rx="3" fill="#00735e" />
+  <text x="912.0" y="408" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">512.0</text>
+</svg>

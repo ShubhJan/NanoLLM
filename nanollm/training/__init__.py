@@ -1,1 +1,1 @@
-"""Reserved for optimization and training."""
+"""Single-device next-token training and resumable experiment records."""

@@ -1,0 +1,641 @@
+{
+  "checks": [
+    {
+      "all_ids_match": true,
+      "generated_tokens": 48,
+      "median": {
+        "cached": {
+          "cache_rebuilds": 0,
+          "duration_ms": 163.65699999732897,
+          "peak_cache_bytes": 53248,
+          "prefill_ms": 3.9629999992030207,
+          "tokens_per_second": 293.2963454101163
+        },
+        "uncached": {
+          "cache_rebuilds": 0,
+          "duration_ms": 179.3915999987803,
+          "peak_cache_bytes": 0,
+          "prefill_ms": 2.972299997054506,
+          "tokens_per_second": 267.571056840601
+        }
+      },
+      "prompt": "KING:",
+      "prompt_tokens": 5,
+      "trials": {
+        "cached": [
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 165.6470999987505,
+            "peak_cache_bytes": 53248,
+            "prefill_ms": 3.9629999992030207,
+            "tokens_per_second": 289.77265524335814
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 178.47330000222428,
+            "peak_cache_bytes": 53248,
+            "prefill_ms": 4.209500002616551,
+            "tokens_per_second": 268.9477921874128
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 163.65699999732897,
+            "peak_cache_bytes": 53248,
+            "prefill_ms": 4.397299999254756,
+            "tokens_per_second": 293.2963454101163
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 149.26820000255248,
+            "peak_cache_bytes": 53248,
+            "prefill_ms": 3.1021000031614676,
+            "tokens_per_second": 321.5688271124004
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 141.29469999897992,
+            "peak_cache_bytes": 53248,
+            "prefill_ms": 2.9976000005262904,
+            "tokens_per_second": 339.7155024239871
+          }
+        ],
+        "uncached": [
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 211.57189999939874,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 2.972299997054506,
+            "tokens_per_second": 226.8732284397711
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 188.27959999907762,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 3.309399999125162,
+            "tokens_per_second": 254.93999350027912
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 174.31870000291383,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 2.4746000017330516,
+            "tokens_per_second": 275.35772122668226
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 179.3915999987803,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 3.009399999427842,
+            "tokens_per_second": 267.571056840601
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 179.2717000025732,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 2.6953000015055295,
+            "tokens_per_second": 267.7500129652981
+          }
+        ]
+      }
+    },
+    {
+      "all_ids_match": true,
+      "generated_tokens": 200,
+      "median": {
+        "cached": {
+          "cache_rebuilds": 140,
+          "duration_ms": 880.8834000010393,
+          "peak_cache_bytes": 65536,
+          "prefill_ms": 3.4331999995629303,
+          "tokens_per_second": 227.04480524864476
+        },
+        "uncached": {
+          "cache_rebuilds": 0,
+          "duration_ms": 998.7228999998479,
+          "peak_cache_bytes": 0,
+          "prefill_ms": 3.4381000004941598,
+          "tokens_per_second": 200.25574661403124
+        }
+      },
+      "prompt": "KING:",
+      "prompt_tokens": 5,
+      "trials": {
+        "cached": [
+          {
+            "cache_rebuilds": 140,
+            "duration_ms": 877.5466000006418,
+            "peak_cache_bytes": 65536,
+            "prefill_ms": 3.4331999995629303,
+            "tokens_per_second": 227.9081247649455
+          },
+          {
+            "cache_rebuilds": 140,
+            "duration_ms": 856.7107999988366,
+            "peak_cache_bytes": 65536,
+            "prefill_ms": 3.198300000804011,
+            "tokens_per_second": 233.45100820518616
+          },
+          {
+            "cache_rebuilds": 140,
+            "duration_ms": 880.8834000010393,
+            "peak_cache_bytes": 65536,
+            "prefill_ms": 2.8998000016144942,
+            "tokens_per_second": 227.04480524864476
+          },
+          {
+            "cache_rebuilds": 140,
+            "duration_ms": 1008.2345000009809,
+            "peak_cache_bytes": 65536,
+            "prefill_ms": 5.227100002230145,
+            "tokens_per_second": 198.3665506385721
+          },
+          {
+            "cache_rebuilds": 140,
+            "duration_ms": 1016.5068999995128,
+            "peak_cache_bytes": 65536,
+            "prefill_ms": 4.46150000061607,
+            "tokens_per_second": 196.7522306047267
+          }
+        ],
+        "uncached": [
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 894.0321000009135,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 3.0867000023135915,
+            "tokens_per_second": 223.70561414941997
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 923.4569000000192,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 3.5256999981356785,
+            "tokens_per_second": 216.57751433769766
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 1045.3510000006645,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 3.267500000220025,
+            "tokens_per_second": 191.3232971507875
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 1014.5425999980944,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 5.513199997949414,
+            "tokens_per_second": 197.1331711456726
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 998.7228999998479,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 3.4381000004941598,
+            "tokens_per_second": 200.25574661403124
+          }
+        ]
+      }
+    },
+    {
+      "all_ids_match": true,
+      "generated_tokens": 48,
+      "median": {
+        "cached": {
+          "cache_rebuilds": 0,
+          "duration_ms": 174.55770000015036,
+          "peak_cache_bytes": 54272,
+          "prefill_ms": 3.2501999994565267,
+          "tokens_per_second": 274.9807083844405
+        },
+        "uncached": {
+          "cache_rebuilds": 0,
+          "duration_ms": 235.16399999789428,
+          "peak_cache_bytes": 0,
+          "prefill_ms": 3.7521000012930017,
+          "tokens_per_second": 204.1128744213817
+        }
+      },
+      "prompt": "ROMEO:",
+      "prompt_tokens": 6,
+      "trials": {
+        "cached": [
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 174.55770000015036,
+            "peak_cache_bytes": 54272,
+            "prefill_ms": 2.777800000330899,
+            "tokens_per_second": 274.9807083844405
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 160.76759999850765,
+            "peak_cache_bytes": 54272,
+            "prefill_ms": 4.545100000541424,
+            "tokens_per_second": 298.5676218370217
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 185.6301000007079,
+            "peak_cache_bytes": 54272,
+            "prefill_ms": 3.2501999994565267,
+            "tokens_per_second": 258.57875419889854
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 191.06600000304752,
+            "peak_cache_bytes": 54272,
+            "prefill_ms": 4.719000000477536,
+            "tokens_per_second": 251.22209079184364
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 164.4354000018211,
+            "peak_cache_bytes": 54272,
+            "prefill_ms": 3.072200001042802,
+            "tokens_per_second": 291.90794682573465
+          }
+        ],
+        "uncached": [
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 252.44430000020657,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 4.429100001289044,
+            "tokens_per_second": 190.1409538657071
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 259.19509999948787,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 5.130300000018906,
+            "tokens_per_second": 185.18868605191548
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 235.16399999789428,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 3.1672000004618894,
+            "tokens_per_second": 204.1128744213817
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 206.10870000018622,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 3.7521000012930017,
+            "tokens_per_second": 232.88682137123098
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 197.64310000027763,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 2.8848000001744367,
+            "tokens_per_second": 242.86200732498415
+          }
+        ]
+      }
+    },
+    {
+      "all_ids_match": true,
+      "generated_tokens": 200,
+      "median": {
+        "cached": {
+          "cache_rebuilds": 141,
+          "duration_ms": 1078.4910000002128,
+          "peak_cache_bytes": 65536,
+          "prefill_ms": 3.054199998587137,
+          "tokens_per_second": 185.44429207101453
+        },
+        "uncached": {
+          "cache_rebuilds": 0,
+          "duration_ms": 1016.7992000024242,
+          "peak_cache_bytes": 0,
+          "prefill_ms": 3.6252999998396263,
+          "tokens_per_second": 196.69567009840603
+        }
+      },
+      "prompt": "ROMEO:",
+      "prompt_tokens": 6,
+      "trials": {
+        "cached": [
+          {
+            "cache_rebuilds": 141,
+            "duration_ms": 1117.7470000002359,
+            "peak_cache_bytes": 65536,
+            "prefill_ms": 4.798600002686726,
+            "tokens_per_second": 178.93136818972255
+          },
+          {
+            "cache_rebuilds": 141,
+            "duration_ms": 963.1883000001835,
+            "peak_cache_bytes": 65536,
+            "prefill_ms": 2.3118999997677747,
+            "tokens_per_second": 207.64371826356475
+          },
+          {
+            "cache_rebuilds": 141,
+            "duration_ms": 958.2141999999294,
+            "peak_cache_bytes": 65536,
+            "prefill_ms": 3.054199998587137,
+            "tokens_per_second": 208.72159899113865
+          },
+          {
+            "cache_rebuilds": 141,
+            "duration_ms": 1078.4910000002128,
+            "peak_cache_bytes": 65536,
+            "prefill_ms": 2.831900001183385,
+            "tokens_per_second": 185.44429207101453
+          },
+          {
+            "cache_rebuilds": 141,
+            "duration_ms": 1180.2095999992162,
+            "peak_cache_bytes": 65536,
+            "prefill_ms": 5.872899997484637,
+            "tokens_per_second": 169.4614244792898
+          }
+        ],
+        "uncached": [
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 1105.1317999990715,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 3.6252999998396263,
+            "tokens_per_second": 180.97388926838232
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 1016.7992000024242,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 2.6424999996379483,
+            "tokens_per_second": 196.69567009840603
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 1070.5748000000312,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 4.509499998675892,
+            "tokens_per_second": 186.8155312454526
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 997.9010999995808,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 3.366400000231806,
+            "tokens_per_second": 200.42066292950676
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 951.2231999979122,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 4.686799999035429,
+            "tokens_per_second": 210.255595112103
+          }
+        ]
+      }
+    },
+    {
+      "all_ids_match": true,
+      "generated_tokens": 48,
+      "median": {
+        "cached": {
+          "cache_rebuilds": 0,
+          "duration_ms": 145.72430000043823,
+          "peak_cache_bytes": 53248,
+          "prefill_ms": 3.1882000002951827,
+          "tokens_per_second": 329.38912727565446
+        },
+        "uncached": {
+          "cache_rebuilds": 0,
+          "duration_ms": 179.50239999845508,
+          "peak_cache_bytes": 0,
+          "prefill_ms": 3.059199996641837,
+          "tokens_per_second": 267.40589541094226
+        }
+      },
+      "prompt": "To be",
+      "prompt_tokens": 5,
+      "trials": {
+        "cached": [
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 152.63270000286866,
+            "peak_cache_bytes": 53248,
+            "prefill_ms": 4.056300000229385,
+            "tokens_per_second": 314.4804488101034
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 124.3389000010211,
+            "peak_cache_bytes": 53248,
+            "prefill_ms": 2.6168000003963243,
+            "tokens_per_second": 386.0416973256625
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 132.18090000009397,
+            "peak_cache_bytes": 53248,
+            "prefill_ms": 3.2051000016508624,
+            "tokens_per_second": 363.13869855603855
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 151.8532000009145,
+            "peak_cache_bytes": 53248,
+            "prefill_ms": 3.1882000002951827,
+            "tokens_per_second": 316.0947546690549
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 145.72430000043823,
+            "peak_cache_bytes": 53248,
+            "prefill_ms": 3.1251000000338536,
+            "tokens_per_second": 329.38912727565446
+          }
+        ],
+        "uncached": [
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 196.49679999929504,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 3.063699998165248,
+            "tokens_per_second": 244.278787238124
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 182.35529999947175,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 4.044900000735652,
+            "tokens_per_second": 263.2224015432458
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 175.02149999927497,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 2.929399997810833,
+            "tokens_per_second": 274.2520204671931
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 174.1528999991715,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 1.7822000008891337,
+            "tokens_per_second": 275.6198719643965
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 179.50239999845508,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 3.059199996641837,
+            "tokens_per_second": 267.40589541094226
+          }
+        ]
+      }
+    },
+    {
+      "all_ids_match": true,
+      "generated_tokens": 200,
+      "median": {
+        "cached": {
+          "cache_rebuilds": 140,
+          "duration_ms": 861.172600001737,
+          "peak_cache_bytes": 65536,
+          "prefill_ms": 3.4372000009170733,
+          "tokens_per_second": 232.24148097558677
+        },
+        "uncached": {
+          "cache_rebuilds": 0,
+          "duration_ms": 864.8777000016707,
+          "peak_cache_bytes": 0,
+          "prefill_ms": 2.7879999979631975,
+          "tokens_per_second": 231.24656815595273
+        }
+      },
+      "prompt": "To be",
+      "prompt_tokens": 5,
+      "trials": {
+        "cached": [
+          {
+            "cache_rebuilds": 140,
+            "duration_ms": 867.7059000001464,
+            "peak_cache_bytes": 65536,
+            "prefill_ms": 3.4372000009170733,
+            "tokens_per_second": 230.49284325480127
+          },
+          {
+            "cache_rebuilds": 140,
+            "duration_ms": 811.9361999997636,
+            "peak_cache_bytes": 65536,
+            "prefill_ms": 3.989900000306079,
+            "tokens_per_second": 246.32477280857563
+          },
+          {
+            "cache_rebuilds": 140,
+            "duration_ms": 818.8380999999936,
+            "peak_cache_bytes": 65536,
+            "prefill_ms": 2.8798999992432073,
+            "tokens_per_second": 244.24852727297565
+          },
+          {
+            "cache_rebuilds": 140,
+            "duration_ms": 861.172600001737,
+            "peak_cache_bytes": 65536,
+            "prefill_ms": 2.340400002140086,
+            "tokens_per_second": 232.24148097558677
+          },
+          {
+            "cache_rebuilds": 140,
+            "duration_ms": 868.2700999997905,
+            "peak_cache_bytes": 65536,
+            "prefill_ms": 5.7214000007661525,
+            "tokens_per_second": 230.34306951264156
+          }
+        ],
+        "uncached": [
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 913.582299999689,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 2.595199999632314,
+            "tokens_per_second": 218.91842694420424
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 864.8777000016707,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 3.261699999711709,
+            "tokens_per_second": 231.24656815595273
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 835.0427000004856,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 2.7879999979631975,
+            "tokens_per_second": 239.5087101532457
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 878.533700000844,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 2.843300000677118,
+            "tokens_per_second": 227.6520525049954
+          },
+          {
+            "cache_rebuilds": 0,
+            "duration_ms": 857.8465999999025,
+            "peak_cache_bytes": 0,
+            "prefill_ms": 2.477900001395028,
+            "tokens_per_second": 233.14191604888651
+          }
+        ]
+      }
+    }
+  ],
+  "cpu_threads": 1,
+  "device": "cpu",
+  "git": {
+    "commit": "c23d4e6d1c43c0a828c305e7ce1898aec8b0b8e3",
+    "dirty": true
+  },
+  "max_absolute_logit_error_through_first_shift": {
+    "KING:": 3.337860107421875e-06,
+    "ROMEO:": 3.337860107421875e-06,
+    "To be": 3.337860107421875e-06
+  },
+  "model": {
+    "architecture": "modern",
+    "checkpoint": "checkpoints/phase4-local-debug/best.pt",
+    "checkpoint_sha256": "628de00df3c2a2420f26edcb9331728d2063b694e28258c226cb84eba9c7871c",
+    "completed_steps": 1000,
+    "model_config": {
+      "bias": true,
+      "context_length": 64,
+      "d_model": 64,
+      "dropout": 0.0,
+      "feedforward": "swiglu",
+      "ffn_hidden_dim": 128,
+      "n_heads": 4,
+      "n_layers": 2,
+      "norm_eps": 1e-05,
+      "normalization": "rmsnorm",
+      "position_encoding": "rope",
+      "rope_theta": 10000.0,
+      "tie_weights": true,
+      "vocab_size": 65
+    },
+    "parameters": 87552,
+    "run_id": "phase4-local-debug",
+    "tokenizer": "character",
+    "tokenizer_sha256": "0fbff3410d3aa3d2e54ee2bf35761b678414f9d1e3cd9484355aeff4ae3f7326"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "python": "3.12.10",
+  "pytorch": "2.14.1+cpu",
+  "seed": 42,
+  "settings": {
+    "temperature": 0,
+    "top_k": null,
+    "top_p": 1.0
+  },
+  "trials_per_mode": 5,
+  "warmups_per_mode": 1
+}

@@ -1,0 +1,634 @@
+{
+  "cpu_threads": 1,
+  "git": {
+    "commit": "c23d4e6d1c43c0a828c305e7ce1898aec8b0b8e3",
+    "dirty": true
+  },
+  "python": "3.12.10",
+  "pytorch": "2.14.1+cpu",
+  "runs": {
+    "phase6-baseline": {
+      "additional_output_parameters": 0,
+      "config": {
+        "architecture": "baseline",
+        "batch_size": 8,
+        "beta1": 0.9,
+        "beta2": 0.95,
+        "checkpoint_interval": 250,
+        "context_length": 64,
+        "cpu_threads": 4,
+        "dataset_dir": "data/tinyshakespeare",
+        "device": "cpu",
+        "dropout": 0.0,
+        "eval_batches": 16,
+        "eval_interval": 100,
+        "ffn_hidden_dim": null,
+        "gradient_clip": 1.0,
+        "learning_rate": 0.001,
+        "log_interval": 25,
+        "max_steps": 1000,
+        "min_learning_rate": 0.0001,
+        "model": "debug",
+        "output_dir": "results/runs",
+        "seed": 42,
+        "tokenizer": "character",
+        "wall_time_seconds": null,
+        "warmup_steps": 30,
+        "weight_decay": 0.01
+      },
+      "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "embedding_parameters": 4160,
+      "model_config": {
+        "bias": true,
+        "context_length": 64,
+        "d_model": 64,
+        "dropout": 0.0,
+        "feedforward": "gelu",
+        "ffn_hidden_dim": 128,
+        "n_heads": 4,
+        "n_layers": 2,
+        "norm_eps": 1e-05,
+        "normalization": "layernorm",
+        "position_encoding": "learned",
+        "rope_theta": 10000.0,
+        "tie_weights": true,
+        "vocab_size": 65
+      },
+      "output_matrix_entries": 4160,
+      "sampled_validation_sha256": "5201895e98c78375dbb66e73360957779248067b84219a7155f086993ffbfe5f",
+      "segments": [
+        {
+          "elapsed_wall_time": 10.67289239999809,
+          "end_step": 1000,
+          "environment": {
+            "cpu_threads": 4,
+            "cuda_available": false,
+            "cuda_build": null,
+            "device": "cpu",
+            "device_name": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+            "git": {
+              "commit": "c23d4e6d1c43c0a828c305e7ce1898aec8b0b8e3",
+              "dirty": true
+            },
+            "logical_cpus": 18,
+            "platform": "Windows-11-10.0.26300-SP0",
+            "precision": "float32",
+            "python": "3.12.10",
+            "pytorch": "2.14.1+cpu",
+            "seeds": {
+              "cuda": null,
+              "python": 42,
+              "torch": 42,
+              "train": 42,
+              "validation": 43
+            }
+          },
+          "mean_step_ms": 7.303201099988655,
+          "median_step_ms": 6.3512500000797445,
+          "peak_process_mib": 281.33984375,
+          "start_step": 0,
+          "status": "completed",
+          "stop_after": null
+        }
+      ],
+      "summary": {
+        "best_step": 1000,
+        "best_validation_loss": 2.3795994967222214,
+        "checkpoint_bytes": {
+          "best.pt": 963801,
+          "latest.pt": 963801
+        },
+        "completed_steps": 1000,
+        "cumulative_training_tokens": 512000,
+        "elapsed_training_time": 7.303201099988655,
+        "elapsed_wall_time": 10.67289239999809,
+        "gradient_norm": 1.2137330770492554,
+        "initial_validation_loss": 4.1882195472717285,
+        "initial_validation_perplexity": 65.90534508655503,
+        "learning_rate": 0.0001,
+        "parameter_count": 75328,
+        "peak_process_mib": 281.33984375,
+        "run_id": "phase6-baseline",
+        "status": "completed",
+        "training_loss": 2.4825778007507324,
+        "training_tokens_per_second": 70106.2442332028,
+        "validation_loss": 2.3795994967222214,
+        "validation_perplexity": 10.800576331371243
+      },
+      "tokenizer_sha256": "0fbff3410d3aa3d2e54ee2bf35761b678414f9d1e3cd9484355aeff4ae3f7326",
+      "train_target_bytes_with_repeats": 512000
+    },
+    "phase6-debug-bpe": {
+      "additional_output_parameters": 0,
+      "config": {
+        "architecture": "modern",
+        "batch_size": 8,
+        "beta1": 0.9,
+        "beta2": 0.95,
+        "checkpoint_interval": 250,
+        "context_length": 64,
+        "cpu_threads": 4,
+        "dataset_dir": "data/tinyshakespeare",
+        "device": "cpu",
+        "dropout": 0.0,
+        "eval_batches": 16,
+        "eval_interval": 100,
+        "ffn_hidden_dim": null,
+        "gradient_clip": 1.0,
+        "learning_rate": 0.001,
+        "log_interval": 25,
+        "max_steps": 1000,
+        "min_learning_rate": 0.0001,
+        "model": "debug",
+        "output_dir": "results/runs",
+        "seed": 42,
+        "tokenizer": "bpe",
+        "wall_time_seconds": null,
+        "warmup_steps": 30,
+        "weight_decay": 0.01
+      },
+      "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "embedding_parameters": 32768,
+      "model_config": {
+        "bias": true,
+        "context_length": 64,
+        "d_model": 64,
+        "dropout": 0.0,
+        "feedforward": "swiglu",
+        "ffn_hidden_dim": 128,
+        "n_heads": 4,
+        "n_layers": 2,
+        "norm_eps": 1e-05,
+        "normalization": "rmsnorm",
+        "position_encoding": "rope",
+        "rope_theta": 10000.0,
+        "tie_weights": true,
+        "vocab_size": 512
+      },
+      "output_matrix_entries": 32768,
+      "sampled_validation_sha256": "db4742732695fa691f7de4c0292dd08c62151202b7ab00b6bfe269256c5898b2",
+      "segments": [
+        {
+          "elapsed_wall_time": 40.57336639999994,
+          "end_step": 1000,
+          "environment": {
+            "cpu_threads": 4,
+            "cuda_available": false,
+            "cuda_build": null,
+            "device": "cpu",
+            "device_name": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+            "git": {
+              "commit": "c23d4e6d1c43c0a828c305e7ce1898aec8b0b8e3",
+              "dirty": true
+            },
+            "logical_cpus": 18,
+            "platform": "Windows-11-10.0.26300-SP0",
+            "precision": "float32",
+            "python": "3.12.10",
+            "pytorch": "2.14.1+cpu",
+            "seeds": {
+              "cuda": null,
+              "python": 42,
+              "torch": 42,
+              "train": 42,
+              "validation": 43
+            }
+          },
+          "mean_step_ms": 36.25495549998959,
+          "median_step_ms": 21.783399999549147,
+          "peak_process_mib": 282.42578125,
+          "start_step": 0,
+          "status": "completed",
+          "stop_after": null
+        }
+      ],
+      "summary": {
+        "best_step": 1000,
+        "best_validation_loss": 3.7168720811605453,
+        "checkpoint_bytes": {
+          "best.pt": 1451753,
+          "latest.pt": 1451753
+        },
+        "completed_steps": 1000,
+        "cumulative_training_tokens": 512000,
+        "elapsed_training_time": 36.25495549998959,
+        "elapsed_wall_time": 40.57336639999994,
+        "gradient_norm": 1.8816108703613281,
+        "initial_validation_loss": 6.252480089664459,
+        "initial_validation_perplexity": 519.2991373469233,
+        "learning_rate": 0.0001,
+        "parameter_count": 116160,
+        "peak_process_mib": 282.42578125,
+        "run_id": "phase6-debug-bpe",
+        "status": "completed",
+        "training_loss": 3.757368564605713,
+        "training_tokens_per_second": 14122.20737659289,
+        "validation_loss": 3.7168720811605453,
+        "validation_perplexity": 41.13552408543713
+      },
+      "tokenizer_sha256": "f0f410aed9e443532db59a12ede039a07dc1ea32710b69fb5244b0b61255a5f1",
+      "train_target_bytes_with_repeats": 970127
+    },
+    "phase6-matched": {
+      "additional_output_parameters": 0,
+      "config": {
+        "architecture": "modern",
+        "batch_size": 8,
+        "beta1": 0.9,
+        "beta2": 0.95,
+        "checkpoint_interval": 250,
+        "context_length": 64,
+        "cpu_threads": 4,
+        "dataset_dir": "data/tinyshakespeare",
+        "device": "cpu",
+        "dropout": 0.0,
+        "eval_batches": 16,
+        "eval_interval": 100,
+        "ffn_hidden_dim": 96,
+        "gradient_clip": 1.0,
+        "learning_rate": 0.001,
+        "log_interval": 25,
+        "max_steps": 1000,
+        "min_learning_rate": 0.0001,
+        "model": "debug",
+        "output_dir": "results/runs",
+        "seed": 42,
+        "tokenizer": "character",
+        "wall_time_seconds": null,
+        "warmup_steps": 30,
+        "weight_decay": 0.01
+      },
+      "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "embedding_parameters": 4160,
+      "model_config": {
+        "bias": true,
+        "context_length": 64,
+        "d_model": 64,
+        "dropout": 0.0,
+        "feedforward": "swiglu",
+        "ffn_hidden_dim": 96,
+        "n_heads": 4,
+        "n_layers": 2,
+        "norm_eps": 1e-05,
+        "normalization": "rmsnorm",
+        "position_encoding": "rope",
+        "rope_theta": 10000.0,
+        "tie_weights": true,
+        "vocab_size": 65
+      },
+      "output_matrix_entries": 4160,
+      "sampled_validation_sha256": "5201895e98c78375dbb66e73360957779248067b84219a7155f086993ffbfe5f",
+      "segments": [
+        {
+          "elapsed_wall_time": 24.071348800000123,
+          "end_step": 1000,
+          "environment": {
+            "cpu_threads": 4,
+            "cuda_available": false,
+            "cuda_build": null,
+            "device": "cpu",
+            "device_name": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+            "git": {
+              "commit": "c23d4e6d1c43c0a828c305e7ce1898aec8b0b8e3",
+              "dirty": true
+            },
+            "logical_cpus": 18,
+            "platform": "Windows-11-10.0.26300-SP0",
+            "precision": "float32",
+            "python": "3.12.10",
+            "pytorch": "2.14.1+cpu",
+            "seeds": {
+              "cuda": null,
+              "python": 42,
+              "torch": 42,
+              "train": 42,
+              "validation": 43
+            }
+          },
+          "mean_step_ms": 20.139845400033664,
+          "median_step_ms": 13.561599998865859,
+          "peak_process_mib": 281.94140625,
+          "start_step": 0,
+          "status": "completed",
+          "stop_after": null
+        }
+      ],
+      "summary": {
+        "best_step": 1000,
+        "best_validation_loss": 2.069044202566147,
+        "checkpoint_bytes": {
+          "best.pt": 959465,
+          "latest.pt": 959465
+        },
+        "completed_steps": 1000,
+        "cumulative_training_tokens": 512000,
+        "elapsed_training_time": 20.139845400033664,
+        "elapsed_wall_time": 24.071348800000123,
+        "gradient_norm": 2.0756661891937256,
+        "initial_validation_loss": 4.194891005754471,
+        "initial_validation_perplexity": 66.34649979650194,
+        "learning_rate": 0.0001,
+        "parameter_count": 75136,
+        "peak_process_mib": 281.94140625,
+        "run_id": "phase6-matched",
+        "status": "completed",
+        "training_loss": 2.137704372406006,
+        "training_tokens_per_second": 25422.240828082235,
+        "validation_loss": 2.069044202566147,
+        "validation_perplexity": 7.917252210952765
+      },
+      "tokenizer_sha256": "0fbff3410d3aa3d2e54ee2bf35761b678414f9d1e3cd9484355aeff4ae3f7326",
+      "train_target_bytes_with_repeats": 512000
+    },
+    "phase6-modern": {
+      "additional_output_parameters": 0,
+      "config": {
+        "architecture": "modern",
+        "batch_size": 8,
+        "beta1": 0.9,
+        "beta2": 0.95,
+        "checkpoint_interval": 250,
+        "context_length": 64,
+        "cpu_threads": 4,
+        "dataset_dir": "data/tinyshakespeare",
+        "device": "cpu",
+        "dropout": 0.0,
+        "eval_batches": 16,
+        "eval_interval": 100,
+        "ffn_hidden_dim": null,
+        "gradient_clip": 1.0,
+        "learning_rate": 0.001,
+        "log_interval": 25,
+        "max_steps": 1000,
+        "min_learning_rate": 0.0001,
+        "model": "debug",
+        "output_dir": "results/runs",
+        "seed": 42,
+        "tokenizer": "character",
+        "wall_time_seconds": null,
+        "warmup_steps": 30,
+        "weight_decay": 0.01
+      },
+      "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "embedding_parameters": 4160,
+      "model_config": {
+        "bias": true,
+        "context_length": 64,
+        "d_model": 64,
+        "dropout": 0.0,
+        "feedforward": "swiglu",
+        "ffn_hidden_dim": 128,
+        "n_heads": 4,
+        "n_layers": 2,
+        "norm_eps": 1e-05,
+        "normalization": "rmsnorm",
+        "position_encoding": "rope",
+        "rope_theta": 10000.0,
+        "tie_weights": true,
+        "vocab_size": 65
+      },
+      "output_matrix_entries": 4160,
+      "sampled_validation_sha256": "5201895e98c78375dbb66e73360957779248067b84219a7155f086993ffbfe5f",
+      "segments": [
+        {
+          "elapsed_wall_time": 20.62303360000078,
+          "end_step": 1000,
+          "environment": {
+            "cpu_threads": 4,
+            "cuda_available": false,
+            "cuda_build": null,
+            "device": "cpu",
+            "device_name": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+            "git": {
+              "commit": "c23d4e6d1c43c0a828c305e7ce1898aec8b0b8e3",
+              "dirty": true
+            },
+            "logical_cpus": 18,
+            "platform": "Windows-11-10.0.26300-SP0",
+            "precision": "float32",
+            "python": "3.12.10",
+            "pytorch": "2.14.1+cpu",
+            "seeds": {
+              "cuda": null,
+              "python": 42,
+              "torch": 42,
+              "train": 42,
+              "validation": 43
+            }
+          },
+          "mean_step_ms": 17.445788299966807,
+          "median_step_ms": 14.348999999128864,
+          "peak_process_mib": 283.546875,
+          "start_step": 0,
+          "status": "completed",
+          "stop_after": null
+        }
+      ],
+      "summary": {
+        "best_step": 1000,
+        "best_validation_loss": 2.0744980201125145,
+        "checkpoint_bytes": {
+          "best.pt": 1108457,
+          "latest.pt": 1108457
+        },
+        "completed_steps": 1000,
+        "cumulative_training_tokens": 512000,
+        "elapsed_training_time": 17.445788299966807,
+        "elapsed_wall_time": 20.62303360000078,
+        "gradient_norm": 1.875260591506958,
+        "initial_validation_loss": 4.221263557672501,
+        "initial_validation_perplexity": 68.11950285374436,
+        "learning_rate": 0.0001,
+        "parameter_count": 87552,
+        "peak_process_mib": 283.546875,
+        "run_id": "phase6-modern",
+        "status": "completed",
+        "training_loss": 2.1601595878601074,
+        "training_tokens_per_second": 29348.057605455073,
+        "validation_loss": 2.0744980201125145,
+        "validation_perplexity": 7.960549420199877
+      },
+      "tokenizer_sha256": "0fbff3410d3aa3d2e54ee2bf35761b678414f9d1e3cd9484355aeff4ae3f7326",
+      "train_target_bytes_with_repeats": 512000
+    },
+    "phase6-nano-bpe": {
+      "additional_output_parameters": 0,
+      "config": {
+        "architecture": "modern",
+        "batch_size": 16,
+        "beta1": 0.9,
+        "beta2": 0.95,
+        "checkpoint_interval": 500,
+        "context_length": 128,
+        "cpu_threads": 4,
+        "dataset_dir": "data/tinyshakespeare",
+        "device": "cpu",
+        "dropout": 0.0,
+        "eval_batches": 16,
+        "eval_interval": 250,
+        "ffn_hidden_dim": null,
+        "gradient_clip": 1.0,
+        "learning_rate": 0.0003,
+        "log_interval": 25,
+        "max_steps": 4000,
+        "min_learning_rate": 3e-05,
+        "model": "nano",
+        "output_dir": "results/runs",
+        "seed": 42,
+        "tokenizer": "bpe",
+        "wall_time_seconds": 900.0,
+        "warmup_steps": 100,
+        "weight_decay": 0.01
+      },
+      "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "embedding_parameters": 65536,
+      "model_config": {
+        "bias": true,
+        "context_length": 128,
+        "d_model": 128,
+        "dropout": 0.0,
+        "feedforward": "swiglu",
+        "ffn_hidden_dim": 384,
+        "n_heads": 4,
+        "n_layers": 4,
+        "norm_eps": 1e-05,
+        "normalization": "rmsnorm",
+        "position_encoding": "rope",
+        "rope_theta": 10000.0,
+        "tie_weights": true,
+        "vocab_size": 512
+      },
+      "output_matrix_entries": 65536,
+      "sampled_validation_sha256": "96bef12f2c821f122383b7dcbc55ed034609dd36ebe7a22101ded5713b142215",
+      "segments": [
+        {
+          "elapsed_wall_time": 466.4446773000018,
+          "end_step": 4000,
+          "environment": {
+            "cpu_threads": 4,
+            "cuda_available": false,
+            "cuda_build": null,
+            "device": "cpu",
+            "device_name": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+            "git": {
+              "commit": "c23d4e6d1c43c0a828c305e7ce1898aec8b0b8e3",
+              "dirty": true
+            },
+            "logical_cpus": 18,
+            "platform": "Windows-11-10.0.26300-SP0",
+            "precision": "float32",
+            "python": "3.12.10",
+            "pytorch": "2.14.1+cpu",
+            "seeds": {
+              "cuda": null,
+              "python": 42,
+              "torch": 42,
+              "train": 42,
+              "validation": 43
+            }
+          },
+          "mean_step_ms": 113.46702002497841,
+          "median_step_ms": 106.6060999983165,
+          "peak_process_mib": 443.53125,
+          "start_step": 0,
+          "status": "completed",
+          "stop_after": null
+        }
+      ],
+      "summary": {
+        "best_step": 3750,
+        "best_validation_loss": 2.820241555571556,
+        "checkpoint_bytes": {
+          "best.pt": 11188969,
+          "latest.pt": 11190057
+        },
+        "completed_steps": 4000,
+        "cumulative_training_tokens": 8192000,
+        "elapsed_training_time": 453.86808009991364,
+        "elapsed_wall_time": 466.4446773000018,
+        "gradient_norm": 3.363781213760376,
+        "initial_validation_loss": 6.2744064927101135,
+        "initial_validation_perplexity": 530.8112479049665,
+        "learning_rate": 3e-05,
+        "parameter_count": 924288,
+        "peak_process_mib": 443.53125,
+        "run_id": "phase6-nano-bpe",
+        "status": "completed",
+        "training_loss": 2.2915401458740234,
+        "training_tokens_per_second": 18049.297492338806,
+        "validation_loss": 2.82806995511055,
+        "validation_perplexity": 16.912786865723593
+      },
+      "tokenizer_sha256": "f0f410aed9e443532db59a12ede039a07dc1ea32710b69fb5244b0b61255a5f1",
+      "train_target_bytes_with_repeats": 15521436
+    }
+  },
+  "tokenizers": {
+    "bpe": {
+      "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "splits": {
+        "train": {
+          "bytes": 1003854,
+          "bytes_per_token": 1.895612830859929,
+          "encode_seconds": [
+            0.43662419999964186,
+            0.434390300000814,
+            0.4433500000013737
+          ],
+          "mean_bytes_in_64_tokens": 121.31661139481477,
+          "median_encode_seconds": 0.43662419999964186,
+          "tokens": 529567,
+          "tokens_per_byte": 0.5275338844094858
+        },
+        "validation": {
+          "bytes": 111540,
+          "bytes_per_token": 1.8513170343076233,
+          "encode_seconds": [
+            0.05370790000233683,
+            0.02790639999875566,
+            0.027889900000445778
+          ],
+          "mean_bytes_in_64_tokens": 118.49361977868607,
+          "median_encode_seconds": 0.02790639999875566,
+          "tokens": 60249,
+          "tokens_per_byte": 0.5401559978483056
+        }
+      },
+      "tokenizer_sha256": "f0f410aed9e443532db59a12ede039a07dc1ea32710b69fb5244b0b61255a5f1",
+      "vocab_size": 512
+    },
+    "character": {
+      "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "splits": {
+        "train": {
+          "bytes": 1003854,
+          "bytes_per_token": 1.0,
+          "encode_seconds": [
+            0.04598519999854034,
+            0.04474829999890062,
+            0.044161399997392436
+          ],
+          "mean_bytes_in_64_tokens": 64.0,
+          "median_encode_seconds": 0.04474829999890062,
+          "tokens": 1003854,
+          "tokens_per_byte": 1.0
+        },
+        "validation": {
+          "bytes": 111540,
+          "bytes_per_token": 1.0,
+          "encode_seconds": [
+            0.0033292000007349998,
+            0.006487400001788046,
+            0.001885900001070695
+          ],
+          "mean_bytes_in_64_tokens": 64.0,
+          "median_encode_seconds": 0.0033292000007349998,
+          "tokens": 111540,
+          "tokens_per_byte": 1.0
+        }
+      },
+      "tokenizer_sha256": "0fbff3410d3aa3d2e54ee2bf35761b678414f9d1e3cd9484355aeff4ae3f7326",
+      "vocab_size": 65
+    }
+  }
+}

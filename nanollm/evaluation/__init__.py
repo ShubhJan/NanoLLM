@@ -1,1 +1,1 @@
-"""Reserved for evaluation metrics."""
+"""Held-out scoring, controlled experiments and single-device measurements."""

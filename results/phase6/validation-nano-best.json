@@ -1,0 +1,61 @@
+{
+  "aligned_bytes": true,
+  "cpu_threads": 4,
+  "precision": "float32",
+  "python": "3.12.10",
+  "pytorch": "2.14.1+cpu",
+  "records": [
+    {
+      "batch_size": 16,
+      "bits_per_byte": 2.1909129954932176,
+      "context": 128,
+      "device": "cpu",
+      "duration_seconds": 7.602148099998885,
+      "evaluated_tokens": 60248,
+      "excluded_bytes": 3,
+      "first_target": 1,
+      "mean_cross_entropy": 2.8114276839771772,
+      "model": {
+        "architecture": "modern",
+        "checkpoint": "checkpoints/phase6-nano-bpe/best.pt",
+        "checkpoint_sha256": "aee2be0434a36fea1131c420004fe6b634f75163e776affe8b731eb89424596d",
+        "completed_steps": 3750,
+        "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+        "model_config": {
+          "bias": true,
+          "context_length": 128,
+          "d_model": 128,
+          "dropout": 0.0,
+          "feedforward": "swiglu",
+          "ffn_hidden_dim": 384,
+          "n_heads": 4,
+          "n_layers": 4,
+          "norm_eps": 1e-05,
+          "normalization": "rmsnorm",
+          "position_encoding": "rope",
+          "rope_theta": 10000.0,
+          "tie_weights": true,
+          "vocab_size": 512
+        },
+        "parameters": 924288,
+        "run_id": "phase6-nano-bpe",
+        "split_sha256": {
+          "train": "16bc7aae5520b8c7027d63c6dbbb93978a040c48ad0c72ccf57768f1c7494a68",
+          "validation": "2dbfece0d989bb1ff7671f008f4bcad65b606eba0f5737a7c712a9df34e3164b"
+        },
+        "tokenizer": "bpe",
+        "tokenizer_sha256": "f0f410aed9e443532db59a12ede039a07dc1ea32710b69fb5244b0b61255a5f1"
+      },
+      "perplexity": 16.633648868793465,
+      "scored_bytes": 111537,
+      "scored_sha256": "6930030c292ef770a13d1ed09e7fda22141e824eefba5ddf9793ada6d0230c23",
+      "stream_bytes": 111540,
+      "stream_tokens": 60249,
+      "stride": 64,
+      "tokens_per_second": 7925.128425215609,
+      "total_nll_nats": 169382.89510425698,
+      "windows": 941
+    }
+  ],
+  "split": "validation"
+}

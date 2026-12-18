@@ -4,9 +4,15 @@ NanoLLM is a project for learning how to build and study a decoder-only language
 model from PyTorch primitives. The goal is to explain each computation, predict
 its tensor shape and test it before using it in an experiment.
 
-**Phase 1 · Data and tokenization.** The CPU pipeline prepares Tiny Shakespeare,
-fits two tokenizers and samples next-token examples. Model layers, training,
-inference and a user interface remain outside this phase.
+**Phase 6 · Evaluation and experiments.** NanoLLM prepares Tiny Shakespeare, trains
+a baseline or modern decoder from scratch and generates one continuation
+at a time. The [924,288-parameter Nano model](results/runs/phase6-nano-bpe/summary.json)
+completed 4,000 CPU updates. Inspect [all nine Nano samples](RESEARCH_REPORT.md#all-nano-generations)
+or use the [generation commands](#reproduce-phase-5) with the original
+87,552-parameter character model.
+
+The [Phase 6 workflow](#reproduce-phase-6) adds systematic held-out scoring,
+controlled Debug runs, a larger Nano BPE model and repeatable CPU measurements.
 
 ## Set up and verify the CPU environment
 
@@ -37,6 +43,299 @@ to ensure the editable install provides the import. The tests check tensors
 (arrays of numbers), automatic differentiation (computing derivatives) and a
 single optimizer step (changing a parameter using its derivative).
 See [Progress](PROGRESS.md) for the observed package versions.
+
+## Reproduce Phase 6
+
+The [research report](RESEARCH_REPORT.md) includes the measurements,
+charts, sampling conditions and limitations. The commands below run locally
+from the checkout root in PowerShell. They require the existing environment
+and both [prepared tokenizers](#reproduce-phase-1). The first group creates
+new training runs. Skip it when the checkpoints already exist. Each new
+experiment needs unused run IDs and output paths. To repeat the full study
+in the current checkout, change the phase prefix and results directory
+consistently throughout. Keep the `-nano-bpe`, `-baseline`, `-modern`,
+`-matched` and `-debug-bpe` suffixes.
+
+### Training experiments
+
+The Nano pilot measures disposable training steps in three separate
+processes. Each process performs five warmup updates, then 20 timed updates.
+The full Nano run starts from fresh seeded weights. The preset name
+`cloud_nano` selects the dimensions and optimizer defaults. The explicit
+device flag keeps the work local. The original 4,000-step schedule is
+preserved if a wall limit pauses training.
+
+```powershell
+foreach ($b in 4,8,16) {
+  .\.venv\Scripts\python.exe scripts/benchmark.py train --preset cloud_nano --device cpu --cpu-threads 4 --batch-size $b --warmup 5 --repeats 20 --output "results/phase6/pilot-b$b.json"
+  if ($LASTEXITCODE -ne 0) { throw 'Training pilot failed' }
+}
+.\.venv\Scripts\python.exe scripts/train.py --preset cloud_nano --device cpu --cpu-threads 4 --batch-size 16 --max-steps 4000 --wall-time-seconds 900 --run-id phase6-nano-bpe
+.\.venv\Scripts\python.exe scripts/experiments.py train --prefix phase6 --steps 1000 --seed 42 --cpu-threads 4 --matched --bpe
+```
+
+The Debug command launches each model in its own process. It always
+compares baseline and modern characters at the same width. `--matched`
+adds modern characters with SwiGLU width 96, and `--bpe` adds modern
+Debug with BPE. Change `--steps`, `--seed` and `--cpu-threads` for smaller
+or repeated studies. New training segments record mean and median update
+time in `environment.json`. For an incomplete Nano segment use
+`.\.venv\Scripts\python.exe scripts/train.py --resume checkpoints/phase6-nano-bpe/latest.pt --wall-time-seconds 900`
+when a further time allocation is available.
+
+### Evaluate and inspect existing runs
+
+The scorer verifies the checkpoint against the prepared corpus, validation
+IDs and tokenizer. By default it scores all validation tokens after the first.
+The first comparison below starts at the shared *byte* boundary 3. The
+second includes the two additional reachable character targets. BPE already
+starts at byte 3. No test split is implied. Use `--stride` to change the
+number of new targets per window after the first full window, or
+`--batch-size` to change how many windows are evaluated together.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/evaluate.py --checkpoint checkpoints/phase6-baseline/latest.pt checkpoints/phase6-modern/latest.pt checkpoints/phase6-matched/latest.pt checkpoints/phase6-debug-bpe/latest.pt checkpoints/phase6-nano-bpe/latest.pt --start-byte 3 --cpu-threads 4 --output results/phase6/validation.json
+.\.venv\Scripts\python.exe scripts/evaluate.py --checkpoint checkpoints/phase6-baseline/latest.pt checkpoints/phase6-modern/latest.pt checkpoints/phase6-matched/latest.pt --cpu-threads 4 --output results/phase6/validation-characters.json
+.\.venv\Scripts\python.exe scripts/evaluate.py --checkpoint checkpoints/phase6-nano-bpe/best.pt --cpu-threads 4 --output results/phase6/validation-nano-best.json
+.\.venv\Scripts\python.exe scripts/experiments.py account --runs phase6-baseline phase6-modern phase6-matched phase6-debug-bpe phase6-nano-bpe --repeats 3 --output results/phase6/accounting.json
+.\.venv\Scripts\python.exe scripts/experiments.py sample --checkpoint checkpoints/phase6-nano-bpe/best.pt --tokens 128 --seed 42 --output results/phase6/nano-samples.json
+```
+
+The accounting script replays the saved training sampler, verifies its
+final RNG state and counts target bytes with repetitions. It times encoding
+with each saved tokenizer. The sample command saves all nine continuations
+from the chosen checkpoint, using the three Phase 5 prompts and policies.
+For a single prompt, run
+`.\.venv\Scripts\python.exe scripts/generate.py --checkpoint checkpoints/phase6-nano-bpe/best.pt --prompt "KING:" --temperature 0.8 --top-k 20 --seed 42 --max-new-tokens 128 --use-cache`.
+
+### Inference comparisons and charts
+
+Each mode gets a warmup, then the runner alternates which mode goes first.
+The JSON contains individual trials, median and nearest-rank p95 latency,
+aggregate generated tokens/s, live KV storage, estimated payload and rebuild
+counts. Prefill ends after the initial model call. Time to first token ends
+after selection of the first ID. Both start after prompt encoding. The
+charts use the accounting and inference files plus the original training
+CSVs. They require only the Python standard library.
+
+```powershell
+foreach ($name in 'baseline','modern','nano-bpe') {
+  .\.venv\Scripts\python.exe scripts/benchmark.py inference --checkpoint "checkpoints/phase6-$name/latest.pt" --cpu-threads 1 --prompt "KING:" --lengths 48 160 --warmup 1 --repeats 20 --output "results/phase6/inference-$name.json"
+  if ($LASTEXITCODE -ne 0) { throw 'Inference benchmark failed' }
+}
+.\.venv\Scripts\python.exe scripts/plot_results.py --results results/phase6
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+## Reproduce Phase 5
+
+Run from the checkout root in PowerShell. The examples use the existing
+checkpoint and matching character tokenizer. Both are local, ignored files.
+On another machine, copy the two files and give their paths to
+`--checkpoint` and `--tokenizer`. No corpus, prepared streams or optimizer
+construction is needed. Without a tokenizer override, its path comes from
+the saved dataset directory and tokenizer kind.
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+$ckpt = 'checkpoints/phase4-local-debug/best.pt'
+$tok = 'data/tinyshakespeare/character/tokenizer.json'
+& $py scripts/generate.py --checkpoint $ckpt --tokenizer $tok --prompt "KING:" --max-new-tokens 200 --temperature 0.8 --top-k 20 --seed 42 --device cpu --cpu-threads 1 --use-cache
+& $py scripts/generate.py --checkpoint $ckpt --prompt "ROMEO:" --max-new-tokens 200 --greedy --no-use-cache
+& $py scripts/generate.py --checkpoint $ckpt --prompt "To be" --max-new-tokens 200 --temperature 1 --top-p 0.9 --seed 42 --use-cache
+& $py scripts/generate.py --checkpoint $ckpt --prompt "KING:" --max-new-tokens 48 --stop "." --stop "!" --diagnostics --output artifacts/example.json
+& $py -m unittest discover -s tests -v
+```
+
+The CLI writes prompt plus continuation to standard output and run statistics
+to standard error. Use a new JSON filename for each `--output`. It records
+settings, identities, text, IDs, timings and optionally the probability of
+each selected ID under the filtered distribution. Without a file, diagnostics
+go to standard error. The default is uncached, temperature 1, unrestricted
+sampling, seed 42 and one CPU thread. Device choices are `cpu`, `cuda` and
+`auto`. Only CPU has been verified.
+
+To repeat all three settings on all three prompts and the fixed CPU timing
+comparison, run the following command. It replaces both Phase 5 result JSONs.
+
+```powershell
+& $py scripts/phase5.py
+```
+
+### Generation and sampling
+
+[load_inference](nanollm/inference/loader.py) uses the existing restricted
+checkpoint reader. It checks the tokenizer SHA-256, vocabulary, architecture
+and FP32 weights, reconstructs the saved configuration and loads the state
+strictly. It restores tied weights after device placement and selects
+evaluation mode. Use trusted artifacts. The training checkpoint also contains
+optimizer state, which the reader deserializes on CPU and inference discards.
+
+```python
+from nanollm.inference.generation import generate
+from nanollm.inference.loader import load_inference
+from nanollm.inference.sampling import Sampling
+
+loaded = load_inference("checkpoints/phase4-local-debug/best.pt")
+result = generate(loaded.model, loaded.tokenizer, "KING:", max_new_tokens=200,
+                  sampling=Sampling(temperature=0.8, top_k=20), seed=42, use_cache=True)
+print(result.prompt, result.continuation, sep="")
+```
+
+The public generator accepts one nonempty string or a list of complete,
+decodable prompt IDs. It preserves the entire prompt and conditions on its
+last C IDs, where C is the model context. Unknown characters raise an error.
+At each step it uses the **last** row of the vocabulary logits and appends
+one sampled ID. There is no EOS token. An optional stop string matches
+only the continuation and includes the whole token that completed the match.
+BPE joins generated bytes before decoding with UTF-8 replacement. Stop
+detection buffers unfinished code points across token boundaries.
+
+The [sampler](nanollm/inference/sampling.py) follows this order.
+
+1. `--greedy` or temperature zero chooses the smallest ID at the maximum
+   logit. Otherwise divide logits by a finite positive temperature.
+2. Keep the top k scores when specified. k must be a positive integer.
+   Values above V keep the entire vocabulary. Ties favor smaller IDs.
+3. Normalize those candidates. For 0 < p ≤ 1 keep the shortest
+   descending prefix reaching p, including the crossing token. At p = 1
+   skip this filter. Renormalize and draw with a request-local generator
+   on the logits device. Seeds do not guarantee identical outputs across
+   platforms or PyTorch builds.
+
+### KV caching and the context boundary
+
+The reference path recomputes the last C IDs on every step. The cached path
+prefills once and normally processes only the newest ID. For direct use,
+create `KVCache(model.config.n_layers)` from [cache.py](nanollm/inference/cache.py)
+and call `model.forward_cached(ids, cache)` in evaluation mode. Each call
+appends the new [B,T] chunk to the same cache and returns [B,T,V] logits.
+This lower-level API supports equal-length batch rows. Use a fresh cache
+per request. Both generation paths disable gradient recording.
+
+Each layer retains keys and values shaped [B,H,S,Dh], with B rows, H heads,
+S past positions and Dh features per head. For T new positions, scores are
+Qnew × Kallᵀ / √Dh with shape [B,H,T,S+T]. Query i may use keys j ≤ S+i.
+Learned positions and new rotary Q/K start at S. Past keys are already
+rotated. Values are never rotated. These tensors stay outside model weights
+and saved state.
+
+When another input would exceed C, generation discards the cache and
+recomputes the last C IDs at positions 0 through C−1. Retained hidden states
+may still encode the removed token. Rebuilding avoids that mismatch and
+can erase the speed advantage. See the [actual CPU measurements](RESEARCH_REPORT.md#phase-5-cpu-measurements).
+
+## Reproduce Phase 4
+
+Use PowerShell at the checkout root. On a fresh setup, run the environment
+commands above and prepare the character data. Skip preparation for a valid
+cache. The trainer verifies the corpus, tokenizer and both streams on load.
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py scripts/prepare.py download
+& $py scripts/prepare.py prepare character
+& $py scripts/train.py --help
+& $py scripts/train.py --preset local_debug --run-id debug42 --stop-after 50 --wall-time-seconds 600
+& $py scripts/train.py --resume checkpoints/debug42/latest.pt --wall-time-seconds 580
+Get-Content results/runs/debug42/summary.json
+Import-Csv results/runs/debug42/metrics.csv | Where-Object validation_loss | Format-Table
+Get-ChildItem checkpoints/debug42
+& $py -m unittest discover -s tests -v
+```
+
+The measured run used ID `phase4-local-debug`. The example uses a fresh
+ID so it can coexist with the saved report. Omit `--run-id` for an automatic
+name. The CLI prints the log and checkpoint directories. The first training
+command pauses at update 50 of the original 1,000. The second restores the run at
+update 51. Wall limits are per invocation, including setup inside the trainer.
+Ctrl+C or a time limit requests a stop at an update boundary. Allow time for
+final validation and saving. A forced process kill can lose work since the
+most recent save.
+
+### Training presets and overrides
+
+These [TOML settings](configs/training.toml) are starting points. All use
+the modern architecture, dropout 0, AdamW, seed 42 and FP32.
+
+| Preset | Model and tokens | Device | B × T | Updates | Peak → final rate | Warmup |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| local_debug | Debug character | CPU | 8 × 64 | 1,000 | 0.001 → 0.0001 | 30 |
+| cloud_nano | Nano BPE | CUDA | 16 × 128 | 5,000 | 0.0003 → 0.00003 | 100 |
+| cloud_small | Small BPE | CUDA | 16 × 256 | 10,000 | 0.0003 → 0.00003 | 200 |
+
+For a new run, use any configuration field with underscores replaced by
+hyphens. Keep warmup shorter than the planned run and T within the model
+context. Each split needs at least T + 1 tokens. For example, to run a
+short baseline or change the tokenizer on CPU, use
+
+```powershell
+& $py scripts/train.py --preset local_debug --architecture baseline --max-steps 20 --warmup-steps 2 --batch-size 2 --seed 7 --device cpu
+& $py scripts/prepare.py prepare bpe
+& $py scripts/train.py --preset local_debug --tokenizer bpe --max-steps 40 --batch-size 4 --device auto
+```
+
+`auto` chooses CUDA if available and CPU otherwise. Explicit `cuda`
+requires available CUDA hardware and a compatible PyTorch build. Only CPU
+has been exercised. See the [Colab/Kaggle guide](notebooks/cloud_training.md)
+for source transfer, runtime checks, persistent storage and Windows import.
+After those checks, the independent cloud commands are
+
+```bash
+python -m pip install --no-deps -e .
+python scripts/prepare.py download
+python scripts/prepare.py prepare bpe
+python scripts/train.py --preset cloud_nano --device cuda --run-id nano42
+python scripts/train.py --preset cloud_small --device cuda --run-id small42
+```
+
+### From batches to checkpoints
+
+1. [The trainer](nanollm/training/loop.py) initializes a seeded decoder.
+   Each update samples B training windows of T tokens. The existing batch
+   generator supplies [B,T] integer inputs and next-token targets. The
+   decoder consumes raw [B,T,V] logits and the already shifted targets for
+   cross-entropy, where V counts vocabulary entries.
+2. [The update](nanollm/training/steps.py) clears gradients, checks the loss,
+   backpropagates and clips the global gradient L2 norm to 1. Nonfinite loss
+   or gradients abort the update. AdamW uses one group of unique parameters,
+   including biases and normalization scales, with betas (0.9, 0.95) and
+   decoupled weight decay 0.01. This keeps the update rule uniform.
+3. The rate is set **before** one-based update s. For warmup W > 0, updates
+   1 through W use peak × s/W. With W = 0 the first update uses the peak.
+   Cosine decay reaches the minimum at the final planned step. A one-step
+   run uses the peak. Only successful updates count towards the schedule.
+4. At step zero, evaluation intervals and safe stops, the same 16 sampled
+   validation batches are scored with dropout and gradients disabled.
+   Python, torch and the independent train generator use the configured
+   seed. Validation uses seed + 1. Evaluation restores the prior mode.
+   Perplexity is exp(token-weighted mean cross-entropy), recorded as
+   `inf` on overflow. Compare it only within a tokenizer.
+5. Under `results/runs/<id>/`, `config.json` holds the original configuration
+   and hashes, `environment.json` records each segment and `summary.json`
+   reports the completed segment and cumulative run totals. In `metrics.csv`,
+   training loss is for one batch before the update, gradient norm is before
+   clipping and validation loss is after the update. Blanks mean unmeasured.
+   Throughput counts training targets per active training second, excluding
+   validation, logging and checkpoint writes.
+
+### Safe continuation
+
+The [checkpoint code](nanollm/training/checkpoint.py) atomically replaces
+`checkpoints/<id>/latest.pt` at checkpoint intervals, new best scores and
+safe stops. `best.pt` keeps the lowest sampled validation loss. Transfer
+both files together. The versioned state includes weights, AdamW moments,
+schedule and completed step, best loss, resolved settings, checksums, metric
+history and Python, torch, CUDA when available, and both batch RNG states.
+Load only your own trusted files. Loading uses `weights_only=True` on CPU.
+
+Resume in place from `latest.pt`. The saved step determines the next rate.
+Only `--device`, `--cpu-threads`, `--dataset-dir` and `--wall-time-seconds`
+can override saved settings. A new `--stop-after` can pause at a later
+absolute step. The model, vocabulary, hashes and horizon must match.
+The checkpoint restores the CSV history, discarding any newer unsaved
+rows. Repeating a completed resume verifies state without further updates.
+Changing hardware, thread count or PyTorch version can change outcomes.
 
 ## Reproduce Phase 1
 
@@ -96,42 +395,217 @@ ID files are headerless little-endian unsigned 16-bit integers, two bytes
 per token, with a vocabulary limit of 65,536. Loading needs neither pickle
 nor NumPy. This educational implementation keeps the corpus in RAM.
 
-## Planned architecture
+## Reproduce Phase 3
 
-The model will estimate the probability of a sequence by predicting one token
-at a time, conditioned on the preceding tokens. A decoder-only stack fits this
-objective because every position can predict its successor from a visible prefix.
+Use the existing environment and cached Phase 1 data. For a fresh checkout,
+first run the setup and both tokenizer preparation commands above. From
+the repository root in PowerShell run
 
-1. **Represent text.** Use characters for transparent examples or
-   byte-pair encoding (BPE), which learns merges of frequent
-   adjacent symbols. The selected tokenizer will supply vocabulary size `V`,
-   including any special tokens. It determines both embedding rows and output
-   classes. The model presets deliberately omit it.
-2. **Embed tokens.** For batch size `B`, sequence length `T` and width `D`,
-   look up integer IDs of shape `[B, T]` in a learned table `[V, D]` to obtain
-   `[B, T, D]`. Each decoder block preserves this shape.
-3. **Mix positions.** Apply RMSNorm before causal multi-head self-attention.
-   Split queries, keys and values into `H` heads of width `D/H`. Rotary position
-   embeddings (RoPE) rotate query and key coordinate pairs by position so that
-   their dot products encode relative offsets. Mask future keys before softmax
-   to prevent a prediction from seeing its target. Combine and project the
-   heads back to width `D`, then add the input as a residual.
-4. **Mix features.** Apply a second RMSNorm before a SwiGLU feedforward network.
-   At each position, multiply a SiLU-activated projection by a second projection,
-   both of width `ffn_hidden_dim`. Project back to `D` and add the residual.
-   These two residual paths let each block refine a shared representation.
-5. **Predict the next token.** After the last block, apply final RMSNorm and a
-   linear language modeling head. Its logits have shape `[B, T, V]`. Compare
-   them against one-position-shifted target IDs using cross-entropy.
-6. **Generate later.** Sample from the last position. Temperature rescales logits,
-   top-k limits the candidate count and top-p keeps a high-probability prefix
-   whose cumulative mass reaches the threshold. A per-layer key/value (KV)
-   cache will reuse earlier keys and values during decoding at a memory cost.
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+foreach ($v in 'baseline','modern') {
+    & $py scripts/inspect_model.py --variant $v --counts
+    & $py scripts/inspect_model.py --variant $v --preset debug --tokenizer character --batch-size 4 --length 64 --seed 42 --verify --step
+}
+& $py scripts/inspect_model.py --variant modern --preset nano --tokenizer bpe --batch-size 2 --length 16 --seed 42 --verify
+& $py -m unittest discover -s tests -v
+```
+
+Each variant uses the same [size presets](configs/presets.toml). The
+inspection script defaults to `baseline` for compatibility. Each `--counts`
+call constructs six models. With `--verify`, the script checks next-token
+loss independently in float64, tests causal masking and prints a digest of
+inputs and labels. Verification requires at least two positions. The Debug
+commands also perform one in-memory SGD update each. See the
+[observations](results/phase3.json) and [parameter accounting](RESEARCH_REPORT.md#phase-3-parameter-counts).
+
+### Architecture choices
+
+| Configuration field | Baseline (default) | Modern |
+| --- | --- | --- |
+| `position_encoding` | `learned` | `rope` |
+| `normalization` | `layernorm` | `rmsnorm` |
+| `feedforward` | `gelu` | `swiglu` |
+
+Both variants share the same [Transformer](nanollm/model/transformer.py)
+and [decoder block](nanollm/model/block.py). Each residual update stays
+at shape [B,T,D]. B is batch size, T is the sequence length and D is width.
+
+```text
+Baseline                              Modern
+token vectors + learned positions     token vectors
+  ↓ embedding dropout                   ↓ embedding dropout
+
+Repeat L times with independent weights
+  ↓ LayerNorm                           ↓ RMSNorm
+  ↓ project Q, K, V                     ↓ project Q, K, V → rotate Q and K
+  ↓ causal attention → project          ↓ causal attention → project
+  ↓ add residual                        ↓ add residual
+  ↓ LayerNorm → GELU MLP                ↓ RMSNorm → SwiGLU
+  ↓ add residual                        ↓ add residual
+
+final LayerNorm                       final RMSNorm
+  ↓ tied output projection              ↓ tied output projection
+logits [B,T,V] → optional loss        logits [B,T,V] → optional loss
+```
+
+- [RoPE](nanollm/model/rope.py) rotates adjacent pairs of coordinates
+  in each head after reshaping Q and K. Values stay unchanged. There is
+  no learned position table in this mode. The head width must be even.
+  `position_offset=p` gives a window positions p through p+T−1, bounded
+  by the configured context. This changes position indices only and
+  supplies no earlier keys or tokens.
+- [RMSNorm](nanollm/model/normalization.py) divides each token vector by
+  its root mean square with epsilon inside the square root and applies a
+  learned scale. There is no mean subtraction or bias. Both normalization
+  sites per block and the final normalization use the same selection.
+- [SwiGLU](nanollm/model/feedforward.py) multiplies a SiLU gate by a
+  separate value projection at shape [B,T,F] with F = `ffn_hidden_dim`.
+  The output projection returns to D before dropout. The extra projection
+  increases parameters and compute at fixed F.
+
+### Choosing and saving a configuration
+
+After preparing the character tokenizer, the following example creates a
+modern configuration and a second one that changes only its MLP.
+
+```python
+from dataclasses import asdict
+import json
+from nanollm.model import ModelConfig, Transformer
+from nanollm.tokenization import CharacterTokenizer
+
+tokenizer = CharacterTokenizer.load("data/tinyshakespeare/character/tokenizer.json")
+modern = ModelConfig.from_preset("debug", tokenizer, variant="modern")
+gelu_only_change = ModelConfig.from_preset("debug", tokenizer, variant="modern",
+                                          feedforward="gelu")
+record = json.dumps(asdict(modern), sort_keys=True)
+restored = ModelConfig(**json.loads(record))
+assert restored == modern
+model = Transformer(restored)
+```
+
+Any of the three choices can override a named variant. The serialized fields
+capture the resolved architecture, including mixed choices. The variant
+name is only a shortcut. Both `rope_theta` (default 10000.0) and `norm_eps`
+(default 1e-5, matching the original LayerNorm) must be positive and finite.
+Reconstruct the configuration before loading a state dictionary. Derived
+rotation tables and masks are rebuilt automatically. The original model API
+and baseline examples follow below.
+
+## Reproduce Phase 2
+
+Use the saved character and BPE artifacts from [Phase 1](#reproduce-phase-1).
+The inspection script reads local files. On a fresh checkout run the two
+`prepare` commands above first. From the repository root in PowerShell run
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py scripts/inspect_model.py --counts
+& $py scripts/inspect_model.py --preset debug --tokenizer character --batch-size 4 --length 64 --seed 42 --step
+& $py scripts/inspect_model.py --preset nano --tokenizer bpe --batch-size 2 --length 16 --seed 42
+& $py -m unittest discover -s tests -v
+```
+
+`--counts` instantiates the six preset and tokenizer combinations.
+By default the script runs a single evaluation pass on a batch from the
+training split. `--step` runs one backward pass and a single SGD update in
+memory, checks the gradients and compares parameters before and after.
+The script uses CPU float32 and one compute thread. It saves no weights.
+The [research report](RESEARCH_REPORT.md) records the measured results.
+
+### Baseline decoder
+
+Let B denote batch size, T the current length, C the maximum context, D
+the model width, H the number of heads, F the MLP width, L the number of
+blocks and V the tokenizer vocabulary size. Each head has width Dh = D/H.
+
+```text
+input IDs [B,T]                         positions [T]
+       |                                     |
+learned token vectors [B,T,D]   +   learned absolute vectors [T,D]
+                                |
+                         embedding dropout
+                                |
+              +-------------------------------------+
+              | x = x + Attention(LayerNorm(x))     |
+              | x = x + MLP(LayerNorm(x))           |  repeat L times
+              +-------------------------------------+
+                                |
+                         final LayerNorm
+                                |
+                     bias-free LM head [V,D]
+                                |
+                        raw logits [B,T,V]
+                                |
+                  optional mean cross-entropy
+```
+
+- **Configuration.** [ModelConfig](nanollm/model/config.py) combines the
+  existing preset with `tokenizer.vocab_size`. The default settings are
+  `dropout=0.0`, `bias=True` and `tie_weights=True`. Dimensions must be
+  positive integers, H must divide D, and dropout must lie in [0,1).
+  The bias flag controls attention, MLP and LayerNorm offsets.
+- **Attention.** [CausalSelfAttention](nanollm/model/attention.py) packs
+  three projections into [B,T,3D] and separates Q, K and V into [B,H,T,Dh].
+  For each head, scores are QKᵀ/√Dh. A lower-triangular boolean buffer
+  permits key j for query i exactly when j ≤ i. Future scores become −∞
+  before softmax across keys. Dropout acts on the [B,H,T,T] probabilities.
+  Multiplying by V gives [B,H,T,Dh]. Transpose and concatenate to [B,T,D],
+  project and apply output dropout. The mask moves with the module and is
+  sliced to T on each call.
+- **Block.** Each [decoder block](nanollm/model/block.py) normalizes before
+  each update and adds the result to the original residual stream. The
+  [MLP](nanollm/model/feedforward.py) applies D → F → D linear maps with
+  GELU between them and dropout afterward. All positions share its weights.
+  Only the last axis is transformed, so the MLP cannot mix time steps.
+- **Prediction.** The [model](nanollm/model/transformer.py) takes nonempty
+  `torch.long` IDs in [0,V) with T ≤ C. Inputs and targets share shape and
+  device. Cross-entropy consumes raw [B×T,V] logits and [B×T] labels.
+  The batch generator has already shifted Y by one token.
+- **Initialization.** Seed PyTorch before constructing the model. Embedding
+  and linear weights use a zero-mean normal with standard deviation 0.02.
+  The two residual output matrices per block use 0.02/√(2L) to reduce
+  update scale with depth. Biases start at zero and LayerNorm scales at one.
+  Tying makes the token table and output classifier share one parameter.
+  Untying adds V×D independent weights.
+
+### Python interface
+
+Run this example from the repository root after preparing the character data.
+
+```python
+from pathlib import Path
+
+import torch
+from nanollm.data.batches import batch
+from nanollm.data.prepared import load_prepared
+from nanollm.model import ModelConfig, Transformer
+
+tokenizer, splits, _ = load_prepared(Path("data/tinyshakespeare"), "character")
+x, y = batch(splits["train"], 4, 64, generator=torch.Generator().manual_seed(42))
+torch.manual_seed(42)
+config = ModelConfig.from_preset("debug", tokenizer)
+model = Transformer(config)
+result = model(x, targets=y)
+logits, loss = result.logits, result.loss
+print(model.num_parameters())
+
+model.eval()
+with torch.no_grad():
+    maps = model(x, return_attentions=True).attentions
+```
+
+Without targets, `loss` is `None`. Without a request, `attentions` is
+`None`. Requested maps are detached copies of each layer's pre-dropout
+probabilities. Their memory cost grows as L×B×H×T². This interface also
+applies to the modern decoder. The [inference API](#reproduce-phase-5)
+adds a separate cached path.
 
 ### Configurable variants
 
-[Presets](configs/presets.toml) are provisional design inputs. The head width
-is derived. The same planned block design applies to all three variants.
+[Presets](configs/presets.toml) supply the dimensions below. All three use
+the same decoder block. Head width is derived.
 
 | Preset | d_model | n_layers | n_heads | context_length | ffn_hidden_dim | Head width |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -146,13 +620,13 @@ dimensions together. To study the effect of one dimension, hold the others fixed
 
 | Path | Purpose |
 | --- | --- |
-| `configs/` | Model presets and Phase 1 data settings |
+| `configs/` | Model, training and data settings |
 | `nanollm/tokenization/`, `nanollm/data/` | Tokenizers, corpus checks, storage and batches |
-| `nanollm/model/`, `nanollm/training/` | Planned decoder components and optimization |
-| `nanollm/inference/`, `nanollm/evaluation/` | Planned generation and measurement |
-| `scripts/`, `tests/` | Data commands and offline correctness checks |
+| `nanollm/model/`, `nanollm/training/` | Configurable decoder, optimizer, validation, logs and checkpoints |
+| `nanollm/inference/`, `nanollm/evaluation/` | Generation, sampling, caches, systematic scoring and experiments |
+| `scripts/`, `tests/` | Preparation, inspection, training, generation and offline correctness checks |
 | `experiments/`, `results/` | Lightweight experiment notes and result tables |
-| `notebooks/`, `playground/` | Exploratory work |
+| `notebooks/`, `playground/` | Cloud training guide and a reserved playground directory |
 | `data/`, `checkpoints/` | Local datasets and model state, ignored except for placeholders |
 
 Keep raw outputs in ignored directories such as `results/raw/`. Review file

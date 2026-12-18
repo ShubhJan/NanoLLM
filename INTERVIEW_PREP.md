@@ -1,5 +1,517 @@
 # Interview preparation
 
+## Phase 6 · Evaluation and experiment backlog
+
+These tasks can wait until the MVP is complete. Use the
+[reproduction commands](README.md#reproduce-phase-6) and the saved results.
+
+### Account for every target
+
+- [ ] Label a ten-token sequence 0 through 9. With context 4 and stride 2,
+  [target_windows](nanollm/evaluation/validation.py) first scores targets
+  1–4. The next input is positions 2–5. It predicts positions 3–6, of
+  which only 5–6 are new. The final two groups score 7–8 and 9. Verify
+  the mask in [test_validation.py](tests/test_validation.py). The first
+  ID lacks a preceding validation token and there is no beginning marker.
+- [ ] Follow the [B,T,V] logits into per-target negative log probabilities.
+  B counts windows, T positions and V classes. Masked targets use −100.
+  Sum only scored losses and divide by the number of scored labels.
+  Averaging window means equally would overweight a short final group.
+- [ ] Compare a stride of 1 with half the context. A smaller stride repeats
+  more computation to give each new target a longer prefix. The model can
+  assign a different probability even though each target is scored once.
+  Compare byte hashes, window counts, losses and elapsed seconds.
+
+### Derive the units
+
+For total negative log likelihood L in nats, N scored tokens and M UTF-8
+bytes represented by those targets, loss = L/N, perplexity = exp(L/N)
+and bits per byte = L/(M ln 2). For three tokens given probability 1/4
+each, L = 3 ln 4. Their perplexity is 4. If they represent six bytes the
+score is one bit per byte. Two tokenizations can encode the same text
+using different N. The shared denominator M makes byte-level scores
+interpretable on identical raw text.
+
+- [ ] Count the bytes of é, 猫 and 😀 as 2 + 3 + 4. Replacing each
+  partial BPE byte fragment with a UTF-8 replacement symbol before
+  counting would inflate M. Inspect `byte_table` and `coverage`.
+- [ ] Compare `scored_sha256` between validation records. For the project
+  corpus the first BPE ID spans three bytes. To align suffixes, keep those
+  three bytes as context in both encodings and begin scoring at byte 3.
+  Check that both yield 111,537 scored bytes.
+
+### Audit the experimental controls
+
+- [ ] Compare the configurations returned by [debug_plan](nanollm/evaluation/experiments.py).
+  At D = 64, each extra SwiGLU intermediate feature costs 3D+2 parameters
+  per biased block. Reducing F from 128 to 96 across two layers removes
+  32 × 2 × 194 = 12,416 parameters. Verify the remaining count difference
+  and explain why closer parameter counts still allow unequal compute.
+- [ ] Trace `training_exposure`. Replaying the CPU generator should land on
+  the saved RNG state. Add the byte lengths of sampled Y entries, including
+  repetitions. Two draws can cover the same passage. Exposure is therefore
+  different from unique corpus coverage.
+- [ ] Read [timings](nanollm/evaluation/benchmark.py). For durations 1, 3,
+  2 and 2 seconds with 100 targets per trial, aggregate throughput is 400/8
+  = 50 targets per second. Find the 19th sorted observation in 20 trials
+  for nearest-rank p95. Compare that observation with the median.
+- [ ] Distinguish initial prompt processing, first-token selection and total
+  generation. Check that the actual KV payload agrees with
+  2 × layers × batch × heads × positions × head width × bytes per scalar.
+  Explain why peak process memory also includes the interpreter, model,
+  temporary attention tensors and allocator storage.
+
+### Debugging exercises
+
+| Symptom | First check |
+| --- | --- |
+| Validation count changes with stride | Print the half-open target intervals and inspect ignored labels at overlaps and the tail. |
+| Bits per byte looks implausibly low | Recompute total nats and verify raw byte lengths for the exact scored targets. |
+| One training variant sees different validation batches | Compare the saved hashes, tokenizers, split checksums, seed, B, T and batch count. |
+| A fast GPU measurement seems impossible | Confirm synchronization around timed work. CPU calls can return before queued device work finishes. |
+| A larger model has lower validation loss | Check token units, parameter count, text exposure, seeds and context before drawing conclusions. Validation used in selection remains distinct from an independent test. |
+
+## Phase 5 · Generation exercises for after the MVP
+
+Use the [CLI examples](README.md#reproduce-phase-5) and
+[unedited samples](RESEARCH_REPORT.md#actual-samples). These exercises
+can be done independently when you return to the learning backlog.
+
+### Trace a single prediction
+
+- [ ] Open [loader.py](nanollm/inference/loader.py). Find the restricted
+  load, tokenizer checksum and strict parameter load. Two vocabularies can
+  have the same size and assign different symbols to ID 3. A hash check
+  protects the meaning of each prediction. The model configuration also
+  fixes constants such as the rotary base that do not appear in the weights.
+- [ ] Follow [generation.py](nanollm/inference/generation.py) on `KING:`.
+  Five prompt IDs give scores of shape [1,5,65]. Position 4 sees the colon
+  and predicts the next character. Only `logits[0,-1]` supplies that draw.
+  Append the new ID and use it in the next prediction. This is autoregression.
+  Evaluation mode disables dropout and inference mode avoids building a
+  backward graph.
+- [ ] Read IDs 195 and 169 as UTF-8. Together they encode é. The first
+  alone is an incomplete prefix. Try the BPE stop test in
+  [test_generation.py](tests/test_generation.py) and explain why replacing
+  it immediately could trigger a false stop.
+
+### Work out the sampling distribution
+
+Start with logits ln(4), ln(3), ln(2), ln(1). At temperature 1 their
+probabilities are 0.4, 0.3, 0.2 and 0.1. At temperature 0.5 the weights
+become 16, 9, 4 and 1 before normalization. Lower positive temperatures
+sharpen the distribution. At zero, take argmax directly.
+
+- [ ] For temperature 1 and top-p 0.6, retain the first two candidates.
+  The first has only 0.4 probability. The second brings the cumulative
+  probability to 0.7. After normalization the probabilities are 4/7 and
+  3/7. Dropping the crossing token would leave less than 0.6 original mass.
+- [ ] Now choose top-k 2 followed by top-p 0.55. The first candidate
+  already has 4/7 after top-k normalization, so it wins alone. Compare
+  with [sampling.py](nanollm/inference/sampling.py). The probability saved
+  by `--diagnostics` belongs to the final policy. A 1.0 greedy probability
+  says nothing about the raw model's confidence.
+
+### Derive the cache mask
+
+Let S be the number of stored positions, T the number of new inputs, B
+the batch size, H the head count and Dh the head width. Each of L layers
+keeps its own pair of [B,H,S,Dh] tensors. The new queries need all visible
+keys and values. Earlier queries have already been answered.
+
+```text
+Q = rotate(Qnew, positions S through S+T−1)
+K = concat(Kpast, rotate(Knew, same positions), dim=2)
+V = concat(Vpast, Vnew, dim=2)
+scores = Q Kᵀ / √Dh                       [B,H,T,S+T]
+scores[i,j] = −∞ when j > S+i
+output = softmax(scores, last axis) V     [B,H,T,Dh]
+```
+
+For learned positions, add the embedding at S+i before the first block
+and omit both rotations. For RoPE, old keys have already been rotated.
+Values carry the content to mix and remain unrotated.
+
+- [ ] Draw the allowed mask for S = 2 and T = 2. Its rows are 1110 and
+  1111. With zero Q and K, each visible value has equal weight. Take values
+  (3,0), (0,6), (6,3), (7,11). Their partial means are (3,3) and (4,5).
+  Check the independent fixture in [test_cache.py](tests/test_cache.py).
+- [ ] Trace a context of four IDs A B C D followed by E. The next call
+  must use B C D E at positions 0–3. Keeping old states for B C D would
+  preserve information from A in deeper layers. RoPE's relative score
+  property cannot remove that information. Rebuild from the four IDs.
+- [ ] Compute the live FP32 storage for Debug with S = 64. Use
+  2 × L × B × H × S × Dh × 4 bytes = 65,536 bytes. Check why 48 new
+  tokens from a five-token prompt have a peak of 52 KiB. The final draw
+  needs no further model call.
+
+### Debugging exercises
+
+| Observation | First check |
+| --- | --- |
+| First cached token differs | Compare identical prompt suffixes in evaluation mode and inspect the last row of logits. |
+| Only the second call differs | Check S, learned position indices, rotation of new keys and the rectangular mask. |
+| Divergence begins at token 65 | Recompute the full retained window from position zero and compare next-token scores. |
+| Seeded runs depend on earlier requests | Use a fresh device-local generator and a new cache per request. |
+| Greedy text repeats “the” | Inspect the last logits before filtering and try top-p. Exact cache agreement can coexist with poor language quality. |
+| Caching slows a long run | Count rebuilds, measure prefill separately and compare equal-length runs after warmup. |
+
+## Phase 4 · Training backlog for after the MVP
+
+The exercises below are independent tasks for later. Start with the
+[recorded run](results/runs/phase4-local-debug/metrics.csv) and the
+[reproduction commands](README.md#reproduce-phase-4).
+
+### Follow one update
+
+- [ ] Trace `train` in [loop.py](nanollm/training/loop.py) into
+  [train_step](nanollm/training/steps.py). For B = 8 rows and T = 64
+  positions each, X and Y both have shape [8,64]. With V = 65 characters,
+  there are [8,64,65] raw scores. Flatten the first two axes to match 512
+  labels. Draw the last target for one row to see why shifting twice
+  would teach the wrong prediction task.
+- [ ] Derive the loss for one target y with scores z. Softmax assigns
+  probability exp(zᵧ)/Σⱼ exp(zⱼ). Taking minus its natural log gives
+  logsumexp(z) − zᵧ. Cross-entropy performs this computation directly
+  from the scores. Mean loss L over N targets gives perplexity exp(L),
+  the reciprocal of the geometric mean probability assigned to correct
+  labels. A uniform predictor over 65 characters gives perplexity 65.
+  Random initial scores can do worse. A longer BPE token changes the unit.
+- [ ] Backpropagation stores the loss derivative for each parameter.
+  PyTorch adds successive derivatives, so clear old gradients before the
+  next batch. Treat all gradients as one long vector g. If its length
+  exceeds 1, scale every component by the same factor, approximately
+  1/‖g‖. For (3,4), the norm is 5 and the clipped pair is (0.6,0.8).
+  A recorded pre-clip norm above 1 is expected. Clipping cannot repair NaNs.
+
+### Work through AdamW and the rate schedule
+
+AdamW keeps two statistics per parameter. The first smooths the gradient
+direction. The second smooths squared gradients, so frequent large
+gradients increase the denominator. With clipped gradient g, update
+number s, rate η, decay λ and moments initialized at zero, the operations
+are elementwise.
+
+```text
+m = β₁ m + (1 − β₁) g           v = β₂ v + (1 − β₂) g²
+m̂ = m / (1 − β₁ˢ)               v̂ = v / (1 − β₂ˢ)
+w ← (1 − ηλ) w − η m̂ / (√v̂ + ε)
+```
+
+Dividing removes the early bias towards zero. AdamW shrinks the weight
+separately from the gradient statistics. The single parameter group also
+decays biases and normalization scales. Tying means the token table and
+the output projection share one update.
+
+- [ ] For the first scalar gradient 0.5 and betas (0.9, 0.95), check
+  m = 0.05 and v = 0.0125. Correcting the bias gives 0.5 and 0.25.
+  Estimate the new value for w = 2, η = 0.001 and λ = 0.01. Ignoring
+  ε in this example gives 1.99898.
+- [ ] Reconstruct the three important local rates. Warmup increases the
+  rate gradually as moment estimates begin to form. At s = 1 use
+  0.001/30, at s = 30 use 0.001. Then set u = (s − 30)/(1000 − 30)
+  and use 0.0001 + 0.0009 × (1 + cos(πu))/2. The cosine reaches
+  0.0001 at s = 1,000. Confirm the optimizer receives the rate for the
+  current update. A checkpoint at 50 must next use s = 51.
+
+### Separate evidence of fitting from validation
+
+- [ ] Inspect the rows at 900 and 1,000. Training loss rose from 2.0139
+  to 2.1602 on two different batches. Validation loss fell from 2.0812 to
+  2.0745 on identical windows. The latter comparison controls the sampled
+  text. Repeated use for choosing the best checkpoint still leaves a need
+  for an independent test set.
+- [ ] Compute a validation mean if one batch has 1 target with loss 1
+  and another has 3 targets with mean loss 3. Use (1 + 3×3)/4 = 2.5.
+  Exponentiate that result once. Averaging perplexities gives a different
+  quantity. Trace the check in [test_training.py](tests/test_training.py).
+- [ ] Explain both switches in `evaluate`. Evaluation mode disables dropout.
+  Disabling gradients saves graph storage. Restore the previous mode even
+  if validation raises an exception. Verify that changing evaluation
+  frequency leaves future training draws unchanged.
+
+### Practice a restart and debug common symptoms
+
+- [ ] Run the two-command CPU example under a fresh ID. Inspect
+  `environment.json` for separate segment boundaries. Confirm the first
+  row after 50 is 75 because logs occur every 25 updates. Check 75 ×
+  8 × 64 = 38,400 cumulative targets.
+- [ ] Read [checkpoint.py](nanollm/training/checkpoint.py). Weights alone
+  omit the moments, learning-rate position, random draws and data identity.
+  Reconstruct the model first, restore the random states last and compare
+  the next update in [the dropout test](tests/test_checkpoints.py).
+  Try `--max-steps` on a resume and explain why the trainer rejects a
+  changed cosine horizon.
+- [ ] Follow the [cloud guide](notebooks/cloud_training.md) through the
+  runtime check when a suitable GPU is available. Identify the tokenizer
+  hash and both checkpoint files needed for a return to Windows.
+
+| Symptom | First checks |
+| --- | --- |
+| Loss stays flat on one tiny batch | Inspect labels, nonzero rate, finite gradients, optimizer parameter identity and weight changes. |
+| Loss becomes nonfinite | Locate the first failed update. Inspect inputs, logits, rate and pre-clip norm before retrying. |
+| Validation fluctuates with unchanged weights | Check evaluation mode, the held-out split and replay of the fixed validation RNG state. |
+| Run diverges immediately after restart | Compare the next train window, dropout RNG, AdamW moments, next rate, device, software and thread count. |
+| Duplicate metric rows after a crash | Compare the CSV against the latest checkpoint's completed step and saved history. |
+| Throughput changes when validation is more frequent | Separate time in optimizer updates from total elapsed time and file I/O. |
+
+## Phase 3 · Modern decoder learning backlog
+
+These exercises can wait until after the MVP. Start with the
+[inspection commands](README.md#reproduce-phase-3). Look at the resolved
+configuration for the same Debug character batch in both variants.
+
+### 1. Read the shared decoder
+
+- [ ] In [config.py](nanollm/model/config.py), trace how the tokenizer
+  supplies V, the preset supplies dimensions and the variant supplies
+  three independent choices. Try `variant="modern", feedforward="gelu"`.
+  Which parameter groups disappear?
+- [ ] In [transformer.py](nanollm/model/transformer.py), find why
+  `position_embedding` is absent from the modern state dictionary.
+  Then follow [block.py](nanollm/model/block.py). The two residual updates
+  are `r = x + Attention(RMSNorm(x))` and `y = r + SwiGLU(RMSNorm(r))`.
+  Each represents a [B,T,D] sequence. The final RMSNorm precedes the
+  tied vocabulary projection. Loss alignment stays the same.
+- [ ] Compare [the tests](tests/test_model_variants.py) with the
+  [parameter formulas](RESEARCH_REPORT.md#phase-3-parameter-counts).
+  Explain why a model can have more scalar parameters but fewer parameter
+  tensors. Each removed bias is a whole tensor, while each extra SwiGLU
+  matrix contains many scalars.
+
+### 2. Derive RMSNorm
+
+For one token x with D features, its squared length is Σᵢ xᵢ². Divide by
+D to obtain the mean square m, then take a square root to recover the
+units of x. Adding ε inside the square root keeps the divisor positive.
+
+```text
+m = (1/D) Σᵢ xᵢ²
+r = √(m + ε)
+yᵢ = γᵢ xᵢ / r
+```
+
+With γ initially one, the mean square of y is m/(m+ε), close to one
+when m is much larger than ε. Unlike LayerNorm there is no subtraction
+of a feature mean. A nonzero constant vector therefore survives.
+The learned scale γ has D entries and there is no trainable offset.
+
+- [ ] Work through x = (3,4), ε = 3.5, γ = (2,−1). Here m = 12.5 and
+  r = 4, giving y = (1.5,−1). The large ε makes the arithmetic simple.
+  The actual decoder default is 1e-5.
+- [ ] Find [RMSNorm.forward](nanollm/model/normalization.py). For a Debug
+  tensor [4,64,64], the reduction produces [4,64,1]. Why preserve the
+  singleton axis? It lets each token's divisor broadcast over its features.
+- [ ] Try 1024² in float16. Squaring can overflow before averaging.
+  The implementation promotes float16 and bfloat16 inputs before squaring
+  and returns the original dtype. Check the zero-input derivative in
+  [test_modern_layers.py](tests/test_modern_layers.py).
+
+### 3. Derive rotary positions
+
+After head reshaping, both queries and keys have shape [B,H,T,Dh].
+Pair adjacent coordinates (0,1), (2,3), … within the same head. Each
+pair i uses angular frequency ωᵢ = θ^(−2i/Dh). Position p rotates it by
+α = pωᵢ radians. Multiplying the complex number a + ib by cos α + i sin α
+and collecting its real and imaginary parts gives
+
+```text
+R(α)(a,b) = (a cos α − b sin α, a sin α + b cos α)
+```
+
+The squared components add to (a²+b²)(cos² α+sin² α) = a²+b². Position
+zero is the identity. Each rotation matrix has transpose R(−α), so the
+dot product for a query at p and a key at s becomes
+
+```text
+(R(pω)q)ᵀ R(sω)k = qᵀ R(−pω)R(sω)k = qᵀ R((s−p)ω)k
+```
+
+The dot product depends on relative displacement for fixed q and k.
+Adding the same offset to both positions cancels. This property does
+not determine which keys are visible. Causality still needs the mask.
+
+- [ ] Use Dh = 4 and θ = 4. The two frequencies are 1 and 1/2. For
+  position 1, input (1,0,0,2) becomes (cos 1, sin 1, −2 sin 0.5,
+  2 cos 0.5) ≈ (0.5403,0.8415,−0.9589,1.7552). Its squared length is 5.
+- [ ] Trace [RotaryEmbedding](nanollm/model/rope.py) and
+  [project_heads](nanollm/model/attention.py). For Debug, one sine table
+  has shape [64,8]. A slice of T positions broadcasts over four heads and
+  all batch rows. V is left unchanged because it carries the content to
+  be mixed after the scores are computed.
+- [ ] In [test_rope.py](tests/test_rope.py), compare positions (2,5)
+  and (4,7). Both have displacement 3. Explain why a sequence offset
+  alone cannot supply past context.
+
+### 4. Derive SwiGLU
+
+Let G, U and P denote affine projections with the configured bias policy.
+The gate first computes a = G(x), then applies SiLU, defined as aσ(a)
+where σ is the logistic sigmoid. The value branch computes U(x).
+
+```text
+x [B,T,D] ── G → SiLU ──┐
+          └─ U ─────────┴─ elementwise product [B,T,F]
+                         → P → dropout [B,T,D]
+```
+
+Both branches use the same token independently. The product lets one
+learned projection control how another contributes. SiLU can be negative
+or greater than one, so this gate need not behave like a probability.
+
+- [ ] With gate logits (1,−1,0) and values (4,−1,−4), the gated vector
+  is (4/(1+exp(−1)), 1/(1+exp(1)), 0). Check the final projection by
+  hand in [test_explicit_gate_up_and_down](tests/test_modern_layers.py).
+- [ ] Follow [SwiGLU](nanollm/model/feedforward.py). For Debug, both
+  branches and their product are [4,64,128]. The output returns to
+  [4,64,64] before the residual addition. Count the additional 64×128
+  weights and 128 biases per block compared with GELU.
+
+### Debugging exercises and interview answers
+
+| Question or symptom | What to check |
+| --- | --- |
+| A constant vector becomes zero in RMSNorm | Look for mean subtraction. Check γ initialization and reduce only over the final axis. |
+| Why does RoPE require even Dh? | Every feature must have a partner within the same head. A pair cannot straddle two heads. |
+| Rotated lengths change | Check the signs of both sine terms and interleave even and odd outputs before flattening. |
+| Offset test fails despite preserved lengths | Check θ, the factor 2i/Dh and which axis selects the table rows. Compare the rotated slice directly. |
+| A closed gate still has nonzero output | Inspect the down-projection bias. Zero hidden activations can still produce that offset. |
+| Why keep the resolved config with weights? | θ and ε affect outputs without changing trainable shapes. A successful state load alone cannot verify them. |
+| Can these initialization losses tell us which model is better? | No. A controlled comparison needs matched data, tokenizer, seeds, training budget and held-out evaluation. |
+
+## Phase 2 · Learning backlog for after the MVP
+
+The owner deferred the conceptual review. These exercises follow the
+[baseline inspection run](README.md#reproduce-phase-2) through the source.
+
+### 1. Trace one Debug batch
+
+- [ ] Start in [inspect_model.py](scripts/inspect_model.py). Find the
+  two seeds. One controls initial weights, the other the sampled windows.
+  Changing model size should leave the sampled windows unchanged.
+- [ ] Follow [ModelConfig.from_preset](nanollm/model/config.py) from the
+  Debug dimensions to V = 65 from the saved character tokenizer. Verify
+  that four heads of width 16 divide D = 64 exactly.
+- [ ] In [Transformer.forward](nanollm/model/transformer.py), look up 256
+  token vectors for X of shape [4,64]. The 64 learned position vectors
+  are shared across four rows. Adding [64,64] to [4,64,64] aligns
+  time and width. Repeated tokens at different positions can now differ.
+- [ ] In [project_heads](nanollm/model/attention.py), trace [4,64,192]
+  → [4,64,3,4,16] → three [4,64,4,16] views → three [4,4,64,16]
+  tensors. The two axes of size four are batch and head. Inspect
+  `test_projection_and_output_shapes` for unequal sizes that expose swaps.
+
+### 2. Work out causal attention on paper
+
+For query i and key j within a single head, define
+
+```text
+sᵢⱼ = (qᵢ · kⱼ) / √Dh        if j ≤ i, otherwise −∞
+aᵢⱼ = exp(sᵢⱼ) / Σₖ exp(sᵢₖ)
+zᵢ  = Σⱼ aᵢⱼ vⱼ              with dropout disabled
+```
+
+If the products being added are independent with roughly unit variance,
+the dot product variance grows like Dh. Dividing by √Dh keeps the score
+scale roughly stable and reduces early softmax saturation.
+
+- [ ] Set Q = K = V = the 2×2 identity with one head. The first query
+  can see only key 0. The second has scores [0, 1/√2]. Its probability
+  of key 0 is 1/(1 + exp(1/√2)) ≈ 0.3302. The other probability is
+  ≈ 0.6698. With identity values and output projection, the output
+  vectors are [1,0] and [0.3302,0.6698]. Compare with
+  [test_two_position_hand_calculation](tests/test_attention.py).
+- [ ] Draw the T = 3 allowed rows as 100, 110, 111. Masking the diagonal
+  would give the first query no valid keys. Masking with zero scores
+  would still give future keys positive mass because exp(0) = 1.
+
+### 3. Follow the two residual paths
+
+In [DecoderBlock.forward](nanollm/model/block.py), let the input be x.
+
+```text
+r = x + Attention(LayerNorm₁(x))
+y = r + MLP(LayerNorm₂(r))
+```
+
+Each LayerNorm centers and rescales features within one token, then applies
+learned per-feature scale and optional shift. The direct addition leaves a
+gradient path through the identity. The second update uses the newly mixed r.
+Zeroing both output projections and their biases makes the block an identity.
+
+- [ ] Check this with `test_pre_norm_residual_order` in
+  [test_transformer.py](tests/test_transformer.py).
+- [ ] Follow [FeedForward](nanollm/model/feedforward.py). At each position,
+  64 features become 128, GELU applies g(u) = uΦ(u) with Φ the standard
+  normal CDF, then 128 features return to 64. The same matrices act on
+  each token. Only attention exchanges information across time.
+
+### 4. Derive the objective and count parameters
+
+- [ ] Take source IDs [6,1,3,4,2]. The batch supplies X = [6,1,3,4] and
+  Y = [1,3,4,2]. Every row of logits has one matching label, including
+  the final label 2. For a two-class example with logits [0, ln 3] and
+  target 1, the loss is ln(1 + 3) − ln 3 = ln(4/3) ≈ 0.2877 nats.
+  Passing probabilities to cross-entropy would normalize them again.
+- [ ] Check the [count formula](RESEARCH_REPORT.md#parameter-accounting).
+  Debug has 65×64 + 64×64 = 8,256 embedding parameters. Each block
+  contributes 16,640 attention, 16,576 MLP and 256 normalization
+  parameters. Two blocks plus a final 128 yield
+  8,256 + 2×33,472 + 128 = 75,328. Untying the classifier adds 4,160.
+- [ ] Read `_initialize`. There are 2L residual branches. Under a simple
+  independence assumption, scaling each branch by 1/√(2L) offsets the
+  increase in variance from summing updates. For Debug the residual
+  output weight standard deviation is 0.01. This is a heuristic.
+
+### Debugging exercises
+
+With a fresh model and x from the inspection script, rerun the real-batch
+causality check. Try it on Debug and Nano before any update.
+
+```python
+model.eval()
+cut = x.size(1) // 2
+changed = x.clone()
+changed[:, cut:] = (changed[:, cut:] + 1) % model.config.vocab_size
+with torch.no_grad():
+    out = model(x, return_attentions=True)
+    other = model(changed)
+    assert torch.equal(out.logits[:, :cut], other.logits[:, :cut])
+    assert not torch.equal(out.logits[:, cut:], other.logits[:, cut:])
+    for weights in out.attentions:
+        assert weights.triu(1).count_nonzero().item() == 0
+        assert torch.allclose(weights.sum(-1), torch.ones_like(weights[..., 0]))
+```
+
+| Symptom | First check |
+| --- | --- |
+| Earlier logits change with the suffix | Disable dropout with `eval()`, then inspect the triangle above the diagonal. |
+| Correct shape but wrong attention | Compare with the independent reference. Check head order, √Dh and softmax over keys. |
+| Wrong loss with valid logits | Keep the class axis last. Flatten B and T together and use Phase 1 labels unchanged. |
+| Parameter total exceeds expectation by VD | Test Python object identity of the two weights. Equal values alone can be independent parameters. |
+| Reload changes logits | Construct the same configuration, load the state dictionary and put both models in evaluation mode. |
+
+### Interview questions and short answers
+
+1. **Why can all targets be scored together?** All prefixes are present
+   during scoring. The triangular mask prevents each position from
+   using later inputs, even across stacked blocks.
+2. **What distinguishes Q, K and V?** Queries express what each position
+   seeks, keys determine matching scores and values carry the information
+   mixed by attention. A packed projection still has three learned matrices.
+3. **Why register the mask as a buffer?** It should move with the model
+   without receiving gradients. It is reproducible from C, so snapshots
+   of model parameters can omit it.
+4. **Why request probabilities before dropout?** Those are the normalized
+   rows. Training dropout can change their sums. Detached copies keep
+   visualization data independent of the backward graph.
+5. **What does tying change?** One matrix receives gradients from both
+   lookup and classification. This saves VD parameters and constrains
+   the two representations to share values.
+6. **What does one optimizer step establish?** It checks a path from
+   labels to loss to finite gradients to changed weights. Generalization
+   requires a separate evaluation on held-out data.
+
 ## Phase 1 · From text to next-token examples
 
 Tokenization is a reversible way to label pieces of text with integers.
@@ -104,7 +616,7 @@ accumulate them. This example uses one scalar and no model.
 
 An autoregressive model assigns a probability to each next token given its prefix.
 A token ID is a category. Two consecutive IDs need not represent similar text.
-An embedding table will map these categories to learned vectors.
+An embedding table maps these categories to learned vectors.
 
 ## Mathematics
 
@@ -149,8 +661,7 @@ heads H = 4. V is the size of the full tokenizer vocabulary.
 
 Before writing code, draw the allowed attention entries for the three positions.
 The rows should admit one, two and three keys respectively, including the current
-position. A useful future test would change the last input token and check that
-earlier logits stay unchanged with randomness disabled.
+position. Phase 2 now checks prefix invariance in the full decoder.
 
 ## Interview questions
 

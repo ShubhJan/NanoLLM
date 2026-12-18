@@ -1,0 +1,64 @@
+{
+  "segments": [
+    {
+      "elapsed_wall_time": 466.4446773000018,
+      "end_step": 4000,
+      "environment": {
+        "cpu_threads": 4,
+        "cuda_available": false,
+        "cuda_build": null,
+        "device": "cpu",
+        "device_name": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+        "git": {
+          "commit": "c23d4e6d1c43c0a828c305e7ce1898aec8b0b8e3",
+          "dirty": true
+        },
+        "logical_cpus": 18,
+        "platform": "Windows-11-10.0.26300-SP0",
+        "precision": "float32",
+        "python": "3.12.10",
+        "pytorch": "2.14.1+cpu",
+        "seeds": {
+          "cuda": null,
+          "python": 42,
+          "torch": 42,
+          "train": 42,
+          "validation": 43
+        }
+      },
+      "mean_step_ms": 113.46702002497841,
+      "median_step_ms": 106.6060999983165,
+      "peak_process_mib": 443.53125,
+      "start_step": 0,
+      "status": "completed",
+      "stop_after": null,
+      "training_config": {
+        "architecture": "modern",
+        "batch_size": 16,
+        "beta1": 0.9,
+        "beta2": 0.95,
+        "checkpoint_interval": 500,
+        "context_length": 128,
+        "cpu_threads": 4,
+        "dataset_dir": "data/tinyshakespeare",
+        "device": "cpu",
+        "dropout": 0.0,
+        "eval_batches": 16,
+        "eval_interval": 250,
+        "ffn_hidden_dim": null,
+        "gradient_clip": 1.0,
+        "learning_rate": 0.0003,
+        "log_interval": 25,
+        "max_steps": 4000,
+        "min_learning_rate": 3e-05,
+        "model": "nano",
+        "output_dir": "results/runs",
+        "seed": 42,
+        "tokenizer": "bpe",
+        "wall_time_seconds": 900.0,
+        "warmup_steps": 100,
+        "weight_decay": 0.01
+      }
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-18",
+  "dataset": "Tiny Shakespeare",
+  "split": "train",
+  "counts": [
+    {
+      "variant": "baseline",
+      "tokenizer": "character",
+      "preset": "debug",
+      "vocab_size": 65,
+      "total": 75328
+    },
+    {
+      "variant": "baseline",
+      "tokenizer": "character",
+      "preset": "nano",
+      "vocab_size": 65,
+      "total": 686464
+    },
+    {
+      "variant": "baseline",
+      "tokenizer": "character",
+      "preset": "small",
+      "vocab_size": 65,
+      "total": 4033280
+    },
+    {
+      "variant": "baseline",
+      "tokenizer": "bpe",
+      "preset": "debug",
+      "vocab_size": 512,
+      "total": 103936
+    },
+    {
+      "variant": "baseline",
+      "tokenizer": "bpe",
+      "preset": "nano",
+      "vocab_size": 512,
+      "total": 743680
+    },
+    {
+      "variant": "baseline",
+      "tokenizer": "bpe",
+      "preset": "small",
+      "vocab_size": 512,
+      "total": 4147712
+    },
+    {
+      "variant": "modern",
+      "tokenizer": "character",
+      "preset": "debug",
+      "vocab_size": 65,
+      "total": 87552
+    },
+    {
+      "variant": "modern",
+      "tokenizer": "character",
+      "preset": "nano",
+      "vocab_size": 65,
+      "total": 867072
+    },
+    {
+      "variant": "modern",
+      "tokenizer": "character",
+      "preset": "small",
+      "vocab_size": 65,
+      "total": 5148672
+    },
+    {
+      "variant": "modern",
+      "tokenizer": "bpe",
+      "preset": "debug",
+      "vocab_size": 512,
+      "total": 116160
+    },
+    {
+      "variant": "modern",
+      "tokenizer": "bpe",
+      "preset": "nano",
+      "vocab_size": 512,
+      "total": 924288
+    },
+    {
+      "variant": "modern",
+      "tokenizer": "bpe",
+      "preset": "small",
+      "vocab_size": 512,
+      "total": 5263104
+    }
+  ],
+  "runs": [
+    {
+      "preset": "debug",
+      "variant": "baseline",
+      "tokenizer": "character",
+      "config": {
+        "vocab_size": 65,
+        "d_model": 64,
+        "n_layers": 2,
+        "n_heads": 4,
+        "context_length": 64,
+        "ffn_hidden_dim": 128,
+        "dropout": 0,
+        "bias": true,
+        "tie_weights": true,
+        "position_encoding": "learned",
+        "normalization": "layernorm",
+        "feedforward": "gelu",
+        "rope_theta": 10000,
+        "norm_eps": 0.00001
+      },
+      "seed": 42,
+      "torch": "2.14.1+cpu",
+      "threads": 1,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "parameters": {
+        "token_embedding": 4160,
+        "position_embedding": 4096,
+        "attention_norm": 256,
+        "attention": 33280,
+        "mlp_norm": 256,
+        "mlp": 33152,
+        "final_norm": 128,
+        "lm_head": 0
+      },
+      "total": 75328,
+      "input_dtype": "torch.int64",
+      "input": [
+        4,
+        64
+      ],
+      "targets": [
+        4,
+        64
+      ],
+      "attention_per_layer": [
+        4,
+        4,
+        64,
+        64
+      ],
+      "logits": [
+        4,
+        64,
+        65
+      ],
+      "loss": 4.183400630950928,
+      "checks": {
+        "batch_sha256": "a42f39eee25223269c3567c30b6fa9254f0adc22fc1bd8af0bdbfe88ea504683",
+        "reference_loss": 4.183400692958615,
+        "max_prefix_delta": 0,
+        "max_suffix_delta": 1.2645447254180908
+      },
+      "update": {
+        "optimizer": "SGD",
+        "learning_rate": 0.01,
+        "finite_gradient_tensors": 28,
+        "gradient_l2": 2.99729061126709,
+        "changed_parameter_tensors": 28
+      }
+    },
+    {
+      "preset": "debug",
+      "variant": "modern",
+      "tokenizer": "character",
+      "config": {
+        "vocab_size": 65,
+        "d_model": 64,
+        "n_layers": 2,
+        "n_heads": 4,
+        "context_length": 64,
+        "ffn_hidden_dim": 128,
+        "dropout": 0,
+        "bias": true,
+        "tie_weights": true,
+        "position_encoding": "rope",
+        "normalization": "rmsnorm",
+        "feedforward": "swiglu",
+        "rope_theta": 10000,
+        "norm_eps": 0.00001
+      },
+      "seed": 42,
+      "torch": "2.14.1+cpu",
+      "threads": 1,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "parameters": {
+        "token_embedding": 4160,
+        "attention_norm": 128,
+        "attention": 33280,
+        "mlp_norm": 128,
+        "mlp": 49792,
+        "final_norm": 64,
+        "lm_head": 0
+      },
+      "total": 87552,
+      "input_dtype": "torch.int64",
+      "input": [
+        4,
+        64
+      ],
+      "targets": [
+        4,
+        64
+      ],
+      "attention_per_layer": [
+        4,
+        4,
+        64,
+        64
+      ],
+      "logits": [
+        4,
+        64,
+        65
+      ],
+      "loss": 4.214378833770752,
+      "checks": {
+        "batch_sha256": "a42f39eee25223269c3567c30b6fa9254f0adc22fc1bd8af0bdbfe88ea504683",
+        "reference_loss": 4.214379225748387,
+        "max_prefix_delta": 0,
+        "max_suffix_delta": 1.772121787071228
+      },
+      "update": {
+        "optimizer": "SGD",
+        "learning_rate": 0.01,
+        "finite_gradient_tensors": 26,
+        "gradient_l2": 3.8790416717529297,
+        "changed_parameter_tensors": 26
+      }
+    },
+    {
+      "preset": "nano",
+      "variant": "modern",
+      "tokenizer": "bpe",
+      "config": {
+        "vocab_size": 512,
+        "d_model": 128,
+        "n_layers": 4,
+        "n_heads": 4,
+        "context_length": 128,
+        "ffn_hidden_dim": 384,
+        "dropout": 0,
+        "bias": true,
+        "tie_weights": true,
+        "position_encoding": "rope",
+        "normalization": "rmsnorm",
+        "feedforward": "swiglu",
+        "rope_theta": 10000,
+        "norm_eps": 0.00001
+      },
+      "seed": 42,
+      "torch": "2.14.1+cpu",
+      "threads": 1,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "parameters": {
+        "token_embedding": 65536,
+        "attention_norm": 512,
+        "attention": 264192,
+        "mlp_norm": 512,
+        "mlp": 593408,
+        "final_norm": 128,
+        "lm_head": 0
+      },
+      "total": 924288,
+      "input_dtype": "torch.int64",
+      "input": [
+        2,
+        16
+      ],
+      "targets": [
+        2,
+        16
+      ],
+      "attention_per_layer": [
+        2,
+        4,
+        16,
+        16
+      ],
+      "logits": [
+        2,
+        16,
+        512
+      ],
+      "loss": 6.142348289489746,
+      "checks": {
+        "batch_sha256": "6dea2d634b26f8719633bfa777c8ecc6c2e950d0b0234ab741549866aa9fa73b",
+        "reference_loss": 6.14234874550836,
+        "max_prefix_delta": 0,
+        "max_suffix_delta": 2.541963577270508
+      }
+    }
+  ]
+}

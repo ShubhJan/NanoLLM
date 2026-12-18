@@ -1,5 +1,220 @@
 # NanoLLM progress
 
+## Phase 6 · Evaluation and experiments · 18 December 2026
+
+The owner approved Phase 5. Before changes, `pip check` and all 125 tests
+passed under Python 3.12.10 and torch 2.14.1+cpu. Both prepared tokenizers,
+the split checksums and the existing model snapshots verified. Windows
+reported 4.70 GiB available RAM and 18 logical CPUs. The existing environment
+was reused. All training and measurement took place on the local CPU.
+
+### Phase 6 acceptance criteria
+
+- [x] Score validation targets exactly once with overlap masking. Check
+  reachable coverage, token-weighted loss, perplexity and BPB against
+  deterministic fixtures. Verify identical raw suffix hashes across the
+  [five final checkpoints](results/phase6/validation.json).
+- [x] Pilot Nano with batches 4, 8 and 16. The last had the highest measured
+  throughput. Train [Nano BPE](results/runs/phase6-nano-bpe/summary.json)
+  for 4,000 updates, 8,192,000 training targets and 466.44 trainer seconds
+  within the 900-second budget. The best sampled checkpoint was step 3,750.
+  Best and final systematic validation scores were 2.19091 and 2.19575 BPB.
+- [x] Run fresh baseline and modern Debug character models, a narrower
+  modern model with 192 fewer parameters than baseline, and a modern Debug
+  BPE model. Each completed 1,000 updates. Verify identical character
+  validation batches and [replay target byte counts](results/phase6/accounting.json).
+- [x] Save and reproduce [nine unedited Nano outputs](results/phase6/nano-samples.json)
+  and all 1,152 generated token IDs. Reload both checkpoints for each of
+  the five runs, including AdamW state and the stored schedule position.
+- [x] Measure prefill, first-token time, median and p95 latency, throughput
+  and KV storage on three models at two lengths. Verify 240 timed trials.
+  Cached baseline was slower at 160 tokens. Report all configurations.
+- [x] Generate [five SVG charts](results/phase6/charts/) from measured data
+  with the standard library. Record the [commands](README.md#reproduce-phase-6),
+  [methods and limitations](RESEARCH_REPORT.md) and [backlog](INTERVIEW_PREP.md).
+- [x] Pass 138 tests, including 125 existing, six systematic evaluation,
+  six experiment and benchmark checks and one original-schema resume check.
+  Verify unchanged hashes for prior results, data and checkpoints.
+- [ ] Owner review of Phase 6.
+
+**Remaining limits.** One training seed and one chronological validation
+split. No independent test set. Equal target counts did not imply equal
+text exposure. CPU timings varied across trials. CUDA remains unverified
+and the optional NumPy warning persists. No new dataset or playground work.
+
+## Phase 5 · Generation and KV caching · 18 December 2026
+
+The owner approved Phase 4. The existing editable environment passed
+`pip check` and all 100 prior tests with Python 3.12.10 and PyTorch
+2.14.1+cpu. Both saved checkpoints matched the character tokenizer.
+The experiment used `checkpoints/phase4-local-debug/best.pt` at step 1,000.
+No new training, dependency installation or dataset preparation was needed.
+
+### Phase 5 acceptance criteria
+
+- [x] Reconstruct the saved model with restricted loading, strict weight
+  checks, restored weight sharing, tokenizer SHA-256 and vocabulary checks.
+  Verify CLI output from an isolated directory with just the two artifacts.
+- [x] Support greedy and seeded temperature, top-k and top-p sampling.
+  Preserve the full original prompt, generated IDs, continuation, optional
+  stop strings and final-policy token probabilities.
+- [x] Keep an uncached reference and a separate evaluation-only cached
+  method for both architecture families. Test learned offsets, rotary
+  keys, values, rectangular masks, chunked updates and training gradients.
+- [x] Rebuild the entire retained context when the 64-position window
+  shifts. Greedy IDs agreed on all six prompt and length combinations
+  in every warmup and timed trial. Maximum absolute last-logit difference
+  through the first shift was 3.34 × 10⁻⁶.
+- [x] Save [nine actual generations](results/phase5/generations.json) of
+  200 characters each and [CPU measurements](results/phase5/measurements.json).
+  The one-thread medians favored caching in all three short cases.
+  Long results were mixed, with 140 or 141 full rebuilds per request.
+- [x] Pass 125 offline tests, comprising 100 earlier tests, 8 sampling,
+  7 cache, 7 generation and 3 loader checks.
+- [x] Record [commands](README.md#reproduce-phase-5),
+  [findings](RESEARCH_REPORT.md#phase-5-cpu-measurements) and
+  [exercises](INTERVIEW_PREP.md). Conceptual review remains deferred.
+- [x] Owner reviewed and approved Phase 5.
+
+**Limits.** One prompt per generation call. CPU was the only verified
+device. The real model uses character tokens. BPE and the baseline use
+offline fixtures for inference checks. The output repeats words and
+contains invented spellings and incomplete phrases. This preliminary
+timing study is specific to one checkpoint and machine. The existing
+optional NumPy warning persists. Phase 5 stops here.
+
+## Phase 4 · Training infrastructure and first run · 18 December 2026
+
+The owner approved Phase 3 and deferred conceptual review until after the
+MVP. The prior model, tests, inspection script, observations and documentation
+were present as uncommitted work above `c23d4e6`. All 76 existing tests
+and `pip check` passed before implementation. The editable Python 3.12.10
+environment uses torch 2.14.1+cpu. The Intel Core Ultra 5 125H exposed
+18 logical processors. Windows reported 4.68 GiB available out of 15.61 GiB.
+Both cached tokenizer pipelines passed verification without downloads,
+refitting or new installations.
+
+### Phase 4 acceptance criteria
+
+- [x] Validate three TOML presets and CLI overrides, including the context
+  limit and explicit CUDA availability check. Keep the model presets intact.
+- [x] Train from random initialization in FP32 with AdamW, one-based warmup
+  and cosine decay, finite checks and global L2 clipping. Use independent
+  train and validation generators and repeat the same held-out windows.
+- [x] Save versioned model, optimizer, scheduler, random states, config,
+  checksums and log history. Use atomic writes and restricted CPU loading.
+  Keep both binary checkpoints outside Git and allow four small reports.
+- [x] Pass 100 offline tests, including all 76 earlier cases, 4 configuration
+  and schedule cases, 8 training and evaluation cases and 12 run and
+  recovery cases. Uninterrupted and resumed CPU fixtures agreed exactly
+  with dropout 0 and 0.25. The first suite run exposed a test comparison
+  of a string with a numerical helper. Ordinary equality now checks the
+  scheduler metadata separately.
+- [x] Run a 50-update pilot and resume the original 1,000-update plan
+  within the ten-minute budget. The modern Debug character model had
+  87,552 parameters. All 26 trainable tensors changed and remained finite.
+- [x] Verify both final checkpoints against independently recomputed
+  validation loss and compare all 41 logged rows against saved history.
+  A recovery test simulates a stop between the final latest and best
+  writes. Reopening the real run preserved both checkpoint hashes and
+  all four report hashes.
+- [x] Check 30 Git exclusions, verify the index has no staged changes and
+  review eligible files for large outputs and common credential patterns.
+- [x] Provide [local commands](README.md#reproduce-phase-4), a
+  [cloud guide](notebooks/cloud_training.md), [results and caveats](RESEARCH_REPORT.md)
+  and [practical exercises](INTERVIEW_PREP.md).
+- [x] Owner reviewed and approved Phase 4.
+
+The [run summary](results/runs/phase4-local-debug/summary.json) reports
+512,000 training targets in 38.861 active seconds, 13,175 targets/s,
+53.414 seconds of trainer wall time across both invocations and peak process
+memory of 282.35 MiB. Sampled validation loss fell from 4.2213 to 2.0745
+nats per character and perplexity from 68.1195 to 7.9605. Step 1,000
+was best. `checkpoints/phase4-local-debug/best.pt` and `latest.pt` each
+occupied 1,109,993 bytes. No extra update occurred on a completed resume.
+
+**Limits.** One seed, 8,192 sampled validation targets per check and no
+independent test set. The cloud presets have no measured results. CUDA
+execution remains unverified and the existing optional NumPy warning
+persists. Timing excludes interpreter startup and final checkpoint writes.
+No generation, KV caching or later-phase work was started.
+
+## Phase 3 · Modern decoder · 18 December 2026
+
+The owner approved Phase 2. Its implementation was present as local,
+uncommitted work on top of `c23d4e6`. The existing Python 3.12.10 environment
+with torch 2.14.1+cpu and editable NanoLLM passed `pip check` and all 52
+prior tests. No dependency or prepared-data changes were needed.
+
+### Phase 3 acceptance criteria
+
+- [x] Keep the default baseline and original preset dimensions. Before and
+  after fingerprints matched for seeded tied/biased and untied/bias-free
+  Phase 2 fixtures, including the state tensors and logits.
+- [x] Enable three independent choices. Test all eight combinations and
+  reconstruction from resolved JSON configuration and model state.
+- [x] Verify RMSNorm against a hand calculation and PyTorch, check rotary
+  pair geometry and offsets, and verify the gated MLP and its gradients.
+- [x] Instantiate 12 size, tokenizer and variant combinations. All unique
+  trainable counts agreed with the independent formulas.
+- [x] Verify label alignment, attention masks and unchanged earlier logits
+  on both Debug character models and the modern Nano BPE model.
+- [x] Run a single SGD check on each Debug model with identical X and Y.
+  All 28 baseline and 26 modern parameter tensors had finite gradients
+  and changed. Nano ran forward only.
+- [x] Pass all 76 tests, including 52 prior tests, 5 RMSNorm, 6 RoPE,
+  4 SwiGLU and 9 architecture tests.
+- [x] Record [commands](README.md#reproduce-phase-3), [measurements](results/phase3.json),
+  [method and limits](RESEARCH_REPORT.md#phase-3-parameter-counts) and
+  [learning exercises](INTERVIEW_PREP.md).
+- [x] Owner reviewed and approved Phase 3.
+
+Only CPU execution was verified. The existing optional NumPy warning
+persists. Context windows including their offsets must fit the configured
+length. Preserving F gives SwiGLU extra parameters and compute. No full
+training experiment, generation, KV cache or benchmark was implemented.
+
+## Phase 2 · GPT-style baseline · 18 December 2026
+
+Started from the clean Phase 1 commit `c23d4e6`. The project environment
+passed `pip check` and all 32 existing tests before implementation.
+Python 3.12.10 and PyTorch 2.14.1+cpu were reused without installations,
+downloads or tokenizer changes. The owner deferred conceptual quizzes
+and the [learning backlog](INTERVIEW_PREP.md) is available for later review.
+
+### Implementation and verification
+
+- Kept all preset dimensions. The saved tokenizer determines vocabulary
+  size. Biases and shared embedding weights default on, dropout defaults
+  to zero for the reproducible baseline.
+- Implemented learned positions, explicit masked attention, pre-LayerNorm
+  residual blocks, a GELU MLP, final LayerNorm and a bias-free output head.
+  Cross-entropy uses all supplied next-token labels once.
+- Reused cached training IDs with independent model and batch seeds of 42.
+  On CPU float32, Debug with characters produced [4,64,65] logits and
+  loss 4.18340063. All 28 trainable parameter tensors had finite gradients
+  and changed after one in-memory SGD update. Nano with BPE produced
+  [2,16,512] logits and loss 6.28325748 without an optimizer step.
+- The [research report](RESEARCH_REPORT.md) records parameter counts and
+  independent checks. See [the exact commands](README.md#reproduce-phase-2).
+
+### Phase 2 acceptance criteria
+
+- [x] Validate preset dimensions, options, vocabulary and input tensors.
+- [x] Verify attention against a hand calculation and a PyTorch test oracle.
+- [x] Verify causal masking, zero future probabilities and unchanged prefix
+  logits on fixtures and both real batches.
+- [x] Verify variable lengths, optional detached attention maps, residuals,
+  gradients, loss alignment, parameter identity and state dictionary reload.
+- [x] Confirm all six default model sizes and run both integration checks.
+- [x] Pass 52 automated tests, including all 32 existing cases and 20 new
+  cases (3 configuration, 6 attention and 11 decoder).
+- [x] Owner reviewed and approved Phase 2.
+
+The pre-existing optional NumPy warning remains. Only CPU execution was
+verified. Explicit attention requires quadratic score storage. Phase 2
+ended without training, generation, KV caching or a checkpoint.
+
 ## Phase 1 · Data and tokenization · 17 December 2026
 
 The owner approved Phases 0 and 0.5 and completed the Phase 0 conceptual
@@ -27,8 +242,8 @@ The checksum test initially replaced an all-zero fixture with zeros.
 Flipping one bit now guarantees corruption. The optional NumPy import
 warning persists without affecting these operations. The dataset license
 for this compilation remains unverified. The current BPE is global and
-in-memory, and the fitting prefix may bias merges. No model has been
-implemented or evaluated.
+in-memory, and the fitting prefix may bias merges. Phase 1 ended before
+model implementation.
 
 ## Phase 0.5 · CPU environment
 

@@ -1,0 +1,53 @@
+{
+  "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "model_config": {
+    "bias": true,
+    "context_length": 128,
+    "d_model": 128,
+    "dropout": 0.0,
+    "feedforward": "swiglu",
+    "ffn_hidden_dim": 384,
+    "n_heads": 4,
+    "n_layers": 4,
+    "norm_eps": 1e-05,
+    "normalization": "rmsnorm",
+    "position_encoding": "rope",
+    "rope_theta": 10000.0,
+    "tie_weights": true,
+    "vocab_size": 512
+  },
+  "parameter_count": 924288,
+  "run_id": "phase6-nano-bpe",
+  "split_sha256": {
+    "train": "16bc7aae5520b8c7027d63c6dbbb93978a040c48ad0c72ccf57768f1c7494a68",
+    "validation": "2dbfece0d989bb1ff7671f008f4bcad65b606eba0f5737a7c712a9df34e3164b"
+  },
+  "tokenizer_sha256": "f0f410aed9e443532db59a12ede039a07dc1ea32710b69fb5244b0b61255a5f1",
+  "training_config": {
+    "architecture": "modern",
+    "batch_size": 16,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "checkpoint_interval": 500,
+    "context_length": 128,
+    "cpu_threads": 4,
+    "dataset_dir": "data/tinyshakespeare",
+    "device": "cpu",
+    "dropout": 0.0,
+    "eval_batches": 16,
+    "eval_interval": 250,
+    "ffn_hidden_dim": null,
+    "gradient_clip": 1.0,
+    "learning_rate": 0.0003,
+    "log_interval": 25,
+    "max_steps": 4000,
+    "min_learning_rate": 3e-05,
+    "model": "nano",
+    "output_dir": "results/runs",
+    "seed": 42,
+    "tokenizer": "bpe",
+    "wall_time_seconds": 900.0,
+    "warmup_steps": 100,
+    "weight_decay": 0.01
+  }
+}

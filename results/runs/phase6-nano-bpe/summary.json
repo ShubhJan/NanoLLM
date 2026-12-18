@@ -1,0 +1,24 @@
+{
+  "best_step": 3750,
+  "best_validation_loss": 2.820241555571556,
+  "checkpoint_bytes": {
+    "best.pt": 11188969,
+    "latest.pt": 11190057
+  },
+  "completed_steps": 4000,
+  "cumulative_training_tokens": 8192000,
+  "elapsed_training_time": 453.86808009991364,
+  "elapsed_wall_time": 466.4446773000018,
+  "gradient_norm": 3.363781213760376,
+  "initial_validation_loss": 6.2744064927101135,
+  "initial_validation_perplexity": 530.8112479049665,
+  "learning_rate": 3e-05,
+  "parameter_count": 924288,
+  "peak_process_mib": 443.53125,
+  "run_id": "phase6-nano-bpe",
+  "status": "completed",
+  "training_loss": 2.2915401458740234,
+  "training_tokens_per_second": 18049.297492338806,
+  "validation_loss": 2.82806995511055,
+  "validation_perplexity": 16.912786865723593
+}

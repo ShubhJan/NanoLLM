@@ -1,0 +1,27 @@
+<svg font-family="Arial, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 456" width="1080" height="456">
+  <title>Debug character models</title>
+  <desc>One seed. Lower validation loss is better. The F suffix marks a changed feedforward width.</desc>
+  <rect width="1080" height="456" fill="#f8fafc" />
+  <text x="40" y="46" fill="#172b45" font-size="27" text-anchor="start" font-weight="700">Debug character models</text>
+  <text x="40" y="76" fill="#435972" font-size="16" text-anchor="start" font-weight="400">One seed. Lower validation loss is better. The F suffix marks a changed feedforward width.</text>
+  <text x="40" y="125" fill="#172b45" font-size="19" text-anchor="start" font-weight="700">Final sampled cross-entropy · nats per character</text>
+  <text x="40" y="161" fill="#172b45" font-size="15" text-anchor="start" font-weight="400">Debug Baseline char</text>
+  <rect x="310" y="145" height="20" width="590.0" rx="3" fill="#00735e" />
+  <text x="912.0" y="161" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">2.3796</text>
+  <text x="40" y="197" fill="#172b45" font-size="15" text-anchor="start" font-weight="400">Debug Modern char F96</text>
+  <rect x="310" y="181" height="20" width="513.0006461992991" rx="3" fill="#00735e" />
+  <text x="835.0006461992991" y="197" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">2.0690</text>
+  <text x="40" y="233" fill="#172b45" font-size="15" text-anchor="start" font-weight="400">Debug Modern char</text>
+  <rect x="310" y="217" height="20" width="514.3528705365413" rx="3" fill="#00735e" />
+  <text x="836.3528705365413" y="233" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">2.0745</text>
+  <text x="40" y="300" fill="#172b45" font-size="19" text-anchor="start" font-weight="700">Unique trainable parameters</text>
+  <text x="40" y="336" fill="#172b45" font-size="15" text-anchor="start" font-weight="400">Debug Baseline char</text>
+  <rect x="310" y="320" height="20" width="507.62426900584796" rx="3" fill="#265bb4" />
+  <text x="829.624269005848" y="336" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">75,328</text>
+  <text x="40" y="372" fill="#172b45" font-size="15" text-anchor="start" font-weight="400">Debug Modern char F96</text>
+  <rect x="310" y="356" height="20" width="506.3304093567251" rx="3" fill="#265bb4" />
+  <text x="828.3304093567251" y="372" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">75,136</text>
+  <text x="40" y="408" fill="#172b45" font-size="15" text-anchor="start" font-weight="400">Debug Modern char</text>
+  <rect x="310" y="392" height="20" width="590.0" rx="3" fill="#265bb4" />
+  <text x="912.0" y="408" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">87,552</text>
+</svg>

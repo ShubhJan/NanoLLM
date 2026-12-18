@@ -1,0 +1,833 @@
+{
+  "cases": [
+    {
+      "all_ids_match": true,
+      "generated_tokens": 48,
+      "modes": {
+        "cached": {
+          "first_token": {
+            "mean_ms": 1.201414999559347,
+            "median_ms": 1.1253499997110339,
+            "p95_ms": 1.467500002036104,
+            "tokens_per_second": 832.3518520800708,
+            "total_seconds": 0.02402829999118694,
+            "trials": 20
+          },
+          "generation": {
+            "mean_ms": 64.08772999966459,
+            "median_ms": 54.46269999811193,
+            "p95_ms": 76.59819999753381,
+            "tokens_per_second": 748.9733214181749,
+            "total_seconds": 1.2817545999932918,
+            "trials": 20
+          },
+          "prefill": {
+            "mean_ms": 1.149039999654633,
+            "median_ms": 1.0786500006361166,
+            "p95_ms": 1.4143000007607043,
+            "tokens_per_second": 4351.45861023363,
+            "total_seconds": 0.02298079999309266,
+            "trials": 20
+          },
+          "theoretical_kv_bytes": 53248,
+          "trials": [
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.04933340000206954,
+              "first_token_seconds": 0.0008885999995982274,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0008522000025550369
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.0634524999986752,
+              "first_token_seconds": 0.0012903999995614868,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0012397999998938758
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.05120570000144653,
+              "first_token_seconds": 0.0008758000003581401,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0008407999994233251
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.0596808999980567,
+              "first_token_seconds": 0.0027574999985517934,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.002629399998113513
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.056084899999405025,
+              "first_token_seconds": 0.0008192999994207639,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0007855000003473833
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.054717799997888505,
+              "first_token_seconds": 0.0011986999998043757,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0011578999983612448
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.06366260000140755,
+              "first_token_seconds": 0.0009973000014724676,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0009503000001132023
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.05086890000166022,
+              "first_token_seconds": 0.000973300000623567,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0009258999998564832
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.052511300000332994,
+              "first_token_seconds": 0.0011195000006409828,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.001073200000973884
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.054207599998335354,
+              "first_token_seconds": 0.001131199998781085,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.001085899999452522
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.05732710000302177,
+              "first_token_seconds": 0.0011341000026732218,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0010865000003832392
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.051906599997892044,
+              "first_token_seconds": 0.0010637999985192437,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0010175999996135943
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.05318980000083684,
+              "first_token_seconds": 0.0011966999991273042,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0011457000000518747
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.047510299998975825,
+              "first_token_seconds": 0.0014416999983950518,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.001354100000753533
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.047536499998386716,
+              "first_token_seconds": 0.0010812999971676618,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0010382999971625395
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.05902760000026319,
+              "first_token_seconds": 0.001467500002036104,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0014143000007607043
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.07659819999753381,
+              "first_token_seconds": 0.0010746999978437088,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0010212999986833893
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.05903290000060224,
+              "first_token_seconds": 0.0011312999995425344,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0010841000002983492
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.22864969999864115,
+              "first_token_seconds": 0.0009504999979981221,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0008864999981597066
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.045250299997860566,
+              "first_token_seconds": 0.0014350999990710989,
+              "live_kv_bytes": 53248,
+              "prefill_seconds": 0.0013914999981352594
+            }
+          ]
+        },
+        "uncached": {
+          "first_token": {
+            "mean_ms": 1.441030000205501,
+            "median_ms": 1.1734500003512949,
+            "p95_ms": 2.8555999997479375,
+            "tokens_per_second": 693.948078705782,
+            "total_seconds": 0.02882060000411002,
+            "trials": 20
+          },
+          "generation": {
+            "mean_ms": 67.53613000055338,
+            "median_ms": 67.54375000127766,
+            "p95_ms": 79.12370000121882,
+            "tokens_per_second": 710.7306859248034,
+            "total_seconds": 1.3507226000110677,
+            "trials": 20
+          },
+          "prefill": {
+            "mean_ms": 1.3817849996485165,
+            "median_ms": 1.124050000726129,
+            "p95_ms": 2.797399996779859,
+            "tokens_per_second": 3618.5079453546286,
+            "total_seconds": 0.02763569999297033,
+            "trials": 20
+          },
+          "theoretical_kv_bytes": 0,
+          "trials": [
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.0707393000011507,
+              "first_token_seconds": 0.0012051000012434088,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0011567000001377892
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.07912370000121882,
+              "first_token_seconds": 0.001156099999207072,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.001107899999624351
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.061545699998532655,
+              "first_token_seconds": 0.0008337999970535748,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0007992999999260064
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.06746890000067651,
+              "first_token_seconds": 0.0010360999986005481,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.000990199998341268
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.07471930000247085,
+              "first_token_seconds": 0.0007604000020364765,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0007280999998329207
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.0676186000018788,
+              "first_token_seconds": 0.001175500001409091,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0011272000010649208
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.07080860000132816,
+              "first_token_seconds": 0.0009559999998600688,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0009093000007851515
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.06390710000050603,
+              "first_token_seconds": 0.0009657000009610783,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0009191999997710809
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.07246640000084881,
+              "first_token_seconds": 0.0035189000009268057,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.003306200000224635
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.0706927999999607,
+              "first_token_seconds": 0.001185000000987202,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.001120900000387337
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.06261110000195913,
+              "first_token_seconds": 0.0010767999992822297,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0010312000013072975
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.06044679999831715,
+              "first_token_seconds": 0.0014544000005116686,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0014206999985617585
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.08137460000216379,
+              "first_token_seconds": 0.0027337000028637704,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.002635500000906177
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.07561649999843212,
+              "first_token_seconds": 0.0018631999992066994,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0017664999977569096
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.05566080000062357,
+              "first_token_seconds": 0.0011713999992934987,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0011306999986118171
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.0648972999988473,
+              "first_token_seconds": 0.0011908000014955178,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0011398999995435588
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.0671323000024131,
+              "first_token_seconds": 0.0017331000017293263,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0016838000010466203
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.06896290000076988,
+              "first_token_seconds": 0.0011016999997082166,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0010556000015640166
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.06084199999895645,
+              "first_token_seconds": 0.0028555999997479375,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.002797399996779859
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.05408790000001318,
+              "first_token_seconds": 0.0008472999979858287,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0008093999967968557
+            }
+          ]
+        }
+      },
+      "prompt": "KING:",
+      "prompt_tokens": 5,
+      "sampling": {
+        "temperature": 0,
+        "top_k": null,
+        "top_p": 1.0
+      },
+      "seed": 42,
+      "warmups_per_mode": 1
+    },
+    {
+      "all_ids_match": true,
+      "generated_tokens": 160,
+      "modes": {
+        "cached": {
+          "first_token": {
+            "mean_ms": 1.1039749995688908,
+            "median_ms": 0.8597500000178115,
+            "p95_ms": 1.7984000005526468,
+            "tokens_per_second": 905.8176139772244,
+            "total_seconds": 0.022079499991377816,
+            "trials": 20
+          },
+          "generation": {
+            "mean_ms": 192.76952499985782,
+            "median_ms": 190.03820000034466,
+            "p95_ms": 206.45879999938188,
+            "tokens_per_second": 830.006713976797,
+            "total_seconds": 3.8553904999971564,
+            "trials": 20
+          },
+          "prefill": {
+            "mean_ms": 1.0614650000206893,
+            "median_ms": 0.8244000000559026,
+            "p95_ms": 1.7009000002872199,
+            "tokens_per_second": 4710.470905684638,
+            "total_seconds": 0.021229300000413787,
+            "trials": 20
+          },
+          "theoretical_kv_bytes": 65536,
+          "trials": [
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.18054449999908684,
+              "first_token_seconds": 0.0008146999971359037,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0007807000001776032
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.18901280000136467,
+              "first_token_seconds": 0.0008091000017884653,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0007749000033072662
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.19065770000088378,
+              "first_token_seconds": 0.0008218000002671033,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0007870999979786575
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.1820131999993464,
+              "first_token_seconds": 0.0007920999996713363,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0007600999997521285
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.18920110000181012,
+              "first_token_seconds": 0.0007852000017010141,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0007517000012740027
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.19376529999863124,
+              "first_token_seconds": 0.000807099997473415,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0007752999990771059
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.1745163000014145,
+              "first_token_seconds": 0.0008376000005227979,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0008016000028874259
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.1816819999985455,
+              "first_token_seconds": 0.0008848999968904536,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0008471999972243793
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.204196899998351,
+              "first_token_seconds": 0.0016843999983393587,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.001613199998246273
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.18941869999980554,
+              "first_token_seconds": 0.003105899999354733,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.003059499998926185
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.18334429999958957,
+              "first_token_seconds": 0.0008818999995128252,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0008486000006087124
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.2059622999986459,
+              "first_token_seconds": 0.0011635000009846408,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0011287000015727244
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.1845885000002454,
+              "first_token_seconds": 0.0008028000011108816,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0007689000012760516
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.16753400000015972,
+              "first_token_seconds": 0.0009697999994386919,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.000932999999349704
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.23648119999779738,
+              "first_token_seconds": 0.000770799997553695,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0007375999994110316
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.19325480000043171,
+              "first_token_seconds": 0.0011374999994586688,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0011035999996238388
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.19671589999779826,
+              "first_token_seconds": 0.00120249999963562,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0011239999985264149
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.20375670000066748,
+              "first_token_seconds": 0.0007823999985703267,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0007478999978047796
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.20645879999938188,
+              "first_token_seconds": 0.0017984000005526468,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.0017009000002872199
+            },
+            {
+              "cache_rebuilds": 100,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.20228550000319956,
+              "first_token_seconds": 0.0012271000014152378,
+              "live_kv_bytes": 65536,
+              "prefill_seconds": 0.001184800003102282
+            }
+          ]
+        },
+        "uncached": {
+          "first_token": {
+            "mean_ms": 1.0786949997054762,
+            "median_ms": 0.9289500012528151,
+            "p95_ms": 1.8791000002238434,
+            "tokens_per_second": 927.0461068912316,
+            "total_seconds": 0.021573899994109524,
+            "trials": 20
+          },
+          "generation": {
+            "mean_ms": 199.86548499946366,
+            "median_ms": 198.07699999910255,
+            "p95_ms": 220.93390000009094,
+            "tokens_per_second": 800.5384221314118,
+            "total_seconds": 3.997309699989273,
+            "trials": 20
+          },
+          "prefill": {
+            "mean_ms": 1.039140000102634,
+            "median_ms": 0.8953500018833438,
+            "p95_ms": 1.8401000015728641,
+            "tokens_per_second": 4811.6711891623445,
+            "total_seconds": 0.02078280000205268,
+            "trials": 20
+          },
+          "theoretical_kv_bytes": 0,
+          "trials": [
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.19046470000103,
+              "first_token_seconds": 0.001176800000393996,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.001139399999374291
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.19357709999894723,
+              "first_token_seconds": 0.000967699998000171,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0009341000004496891
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.19370859999980894,
+              "first_token_seconds": 0.000756499997805804,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0007236999990709592
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.20250540000051842,
+              "first_token_seconds": 0.0007912000000942498,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0007578000004286878
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.2232999000007112,
+              "first_token_seconds": 0.0018791000002238434,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0018401000015728641
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.2004918999991787,
+              "first_token_seconds": 0.0011997000001429114,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0011668999977700878
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.18563240000003134,
+              "first_token_seconds": 0.0007408999990730081,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0007079999995767139
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.1956620999990264,
+              "first_token_seconds": 0.0017579999985173345,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0016852000007929746
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.22093390000009094,
+              "first_token_seconds": 0.0007154000013542827,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0006830000020272564
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.200594000001729,
+              "first_token_seconds": 0.0009138000023085624,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0008785000027273782
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.1910024999997404,
+              "first_token_seconds": 0.0009037000017997343,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0008712000017112587
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.208878099998401,
+              "first_token_seconds": 0.0007350999985646922,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0007039999982225709
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.1893707999988692,
+              "first_token_seconds": 0.0008918999992602039,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0008535999986634124
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.2157824999994773,
+              "first_token_seconds": 0.0009441000001970679,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0009122000010393094
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.2106711999986146,
+              "first_token_seconds": 0.0009895999974105507,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0009491999990132172
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.20657089999804157,
+              "first_token_seconds": 0.002016499998717336,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.001969099997950252
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.2090530999994371,
+              "first_token_seconds": 0.000791499998740619,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0007575000017823186
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.18365019999691867,
+              "first_token_seconds": 0.0007819999991625082,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0007455999984813388
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.18974279999747523,
+              "first_token_seconds": 0.0014527999992424157,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0013780000008409843
+            },
+            {
+              "cache_rebuilds": 0,
+              "cuda_peak_allocated_bytes": null,
+              "duration_seconds": 0.18571760000122595,
+              "first_token_seconds": 0.0011676000031002332,
+              "live_kv_bytes": 0,
+              "prefill_seconds": 0.0011257000005571172
+            }
+          ]
+        }
+      },
+      "prompt": "KING:",
+      "prompt_tokens": 5,
+      "sampling": {
+        "temperature": 0,
+        "top_k": null,
+        "top_p": 1.0
+      },
+      "seed": 42,
+      "warmups_per_mode": 1
+    }
+  ],
+  "cpu_threads": 1,
+  "device": "cpu",
+  "device_name": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "git": {
+    "commit": "c23d4e6d1c43c0a828c305e7ce1898aec8b0b8e3",
+    "dirty": true
+  },
+  "kind": "inference",
+  "model": {
+    "architecture": "modern",
+    "checkpoint": "checkpoints/phase6-modern/latest.pt",
+    "checkpoint_sha256": "cfa661e304e272958535f60f02e4be5ba88fcca29ac79c3e6d250b528c2c87e7",
+    "completed_steps": 1000,
+    "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "model_config": {
+      "bias": true,
+      "context_length": 64,
+      "d_model": 64,
+      "dropout": 0.0,
+      "feedforward": "swiglu",
+      "ffn_hidden_dim": 128,
+      "n_heads": 4,
+      "n_layers": 2,
+      "norm_eps": 1e-05,
+      "normalization": "rmsnorm",
+      "position_encoding": "rope",
+      "rope_theta": 10000.0,
+      "tie_weights": true,
+      "vocab_size": 65
+    },
+    "parameters": 87552,
+    "run_id": "phase6-modern",
+    "split_sha256": {
+      "train": "6ec305602a99ac2802745a134e1f5e33e2231b4855525b00b9aebb730ac2626f",
+      "validation": "d37d30cc0c8327c270d493299c3dca54135f6d5f1c9ef60cda78076e311204b1"
+    },
+    "tokenizer": "character",
+    "tokenizer_sha256": "0fbff3410d3aa3d2e54ee2bf35761b678414f9d1e3cd9484355aeff4ae3f7326"
+  },
+  "peak_process_mib": 196.87890625,
+  "precision": "float32",
+  "python": "3.12.10",
+  "pytorch": "2.14.1+cpu"
+}

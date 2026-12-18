@@ -1,0 +1,45 @@
+<svg font-family="Arial, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 596" width="1080" height="596">
+  <title>Greedy generation throughput</title>
+  <desc>Generated tokens per second including prefill. Each row pairs the same prompt and output budget.</desc>
+  <rect width="1080" height="596" fill="#f8fafc" />
+  <text x="40" y="46" fill="#172b45" font-size="27" text-anchor="start" font-weight="700">Greedy generation throughput</text>
+  <text x="40" y="76" fill="#435972" font-size="16" text-anchor="start" font-weight="400">Generated tokens per second including prefill. Each row pairs the same prompt and output budget.</text>
+  <text x="310" y="112" fill="#265bb4" font-size="16" text-anchor="start" font-weight="700">Uncached</text>
+  <text x="462" y="112" fill="#00735e" font-size="16" text-anchor="start" font-weight="700">Cached</text>
+  <text x="40" y="149" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">Debug Baseline char</text>
+  <text x="40" y="173" fill="#435972" font-size="14" text-anchor="start" font-weight="400">48 new tokens</text>
+  <rect x="310" y="132" height="19" width="334.5717792052296" rx="3" fill="#265bb4" />
+  <text x="654.5717792052296" y="147" fill="#265bb4" font-size="15" text-anchor="start" font-weight="400">462.8</text>
+  <rect x="310" y="157" height="19" width="394.6632476973689" rx="3" fill="#00735e" />
+  <text x="714.6632476973689" y="172" fill="#00735e" font-size="15" text-anchor="start" font-weight="400">546.0</text>
+  <text x="40" y="221" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">Debug Baseline char</text>
+  <text x="40" y="245" fill="#435972" font-size="14" text-anchor="start" font-weight="400">160 new tokens</text>
+  <rect x="310" y="204" height="19" width="487.833097419291" rx="3" fill="#265bb4" />
+  <text x="807.833097419291" y="219" fill="#265bb4" font-size="15" text-anchor="start" font-weight="400">674.8</text>
+  <rect x="310" y="229" height="19" width="434.2072572724443" rx="3" fill="#00735e" />
+  <text x="754.2072572724443" y="244" fill="#00735e" font-size="15" text-anchor="start" font-weight="400">600.7</text>
+  <text x="40" y="293" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">Debug Modern char</text>
+  <text x="40" y="317" fill="#435972" font-size="14" text-anchor="start" font-weight="400">48 new tokens</text>
+  <rect x="310" y="276" height="19" width="513.7770627320531" rx="3" fill="#265bb4" />
+  <text x="833.7770627320531" y="291" fill="#265bb4" font-size="15" text-anchor="start" font-weight="400">710.7</text>
+  <rect x="310" y="301" height="19" width="541.4221177775528" rx="3" fill="#00735e" />
+  <text x="861.4221177775528" y="316" fill="#00735e" font-size="15" text-anchor="start" font-weight="400">749.0</text>
+  <text x="40" y="365" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">Debug Modern char</text>
+  <text x="40" y="389" fill="#435972" font-size="14" text-anchor="start" font-weight="400">160 new tokens</text>
+  <rect x="310" y="348" height="19" width="578.6977926690297" rx="3" fill="#265bb4" />
+  <text x="898.6977926690297" y="363" fill="#265bb4" font-size="15" text-anchor="start" font-weight="400">800.5</text>
+  <rect x="310" y="373" height="19" width="600.0" rx="3" fill="#00735e" />
+  <text x="920.0" y="388" fill="#00735e" font-size="15" text-anchor="start" font-weight="400">830.0</text>
+  <text x="40" y="437" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">Nano Modern BPE</text>
+  <text x="40" y="461" fill="#435972" font-size="14" text-anchor="start" font-weight="400">48 new tokens</text>
+  <rect x="310" y="420" height="19" width="233.20725488362717" rx="3" fill="#265bb4" />
+  <text x="553.2072548836272" y="435" fill="#265bb4" font-size="15" text-anchor="start" font-weight="400">322.6</text>
+  <rect x="310" y="445" height="19" width="370.3885926966079" rx="3" fill="#00735e" />
+  <text x="690.3885926966079" y="460" fill="#00735e" font-size="15" text-anchor="start" font-weight="400">512.4</text>
+  <text x="40" y="509" fill="#172b45" font-size="15" text-anchor="start" font-weight="700">Nano Modern BPE</text>
+  <text x="40" y="533" fill="#435972" font-size="14" text-anchor="start" font-weight="400">160 new tokens</text>
+  <rect x="310" y="492" height="19" width="93.18117806775278" rx="3" fill="#265bb4" />
+  <text x="413.1811780677528" y="507" fill="#265bb4" font-size="15" text-anchor="start" font-weight="400">128.9</text>
+  <rect x="310" y="517" height="19" width="170.689352360859" rx="3" fill="#00735e" />
+  <text x="490.689352360859" y="532" fill="#00735e" font-size="15" text-anchor="start" font-weight="400">236.1</text>
+</svg>
