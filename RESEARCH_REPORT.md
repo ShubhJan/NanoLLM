@@ -1,5 +1,312 @@
 # NanoLLM research report
 
+## Release audit · 0.1.0
+
+The sections below preserve the original study records. Each phase describes
+what was known at its date. This release index connects each question to
+its controls and evidence. The audit used the saved records and verified
+inference without resuming optimization.
+
+### Experiment index
+
+Training used FP32 on a Core Ultra 5 125H with Windows 11, Python 3.12.10,
+PyTorch 2.14.1+cpu, four training threads and seed 42. Each
+[run directory](results/runs/) records the resolved configuration, environment,
+metric history and final summary. Validation sampling uses seed 43.
+The six Shakespeare runs share the original chronological split, with
+the first 90% of Unicode character positions for training. BPE dictionaries
+use the first 65,536 training bytes. Phase 8 describes the other two splits.
+The largest trained architecture here is Nano. Small is a configuration
+and shape exercise.
+
+| Question and run | Architecture and tokenizer | Parameters | Actual updates × targets/update | Evaluation evidence |
+|---|---|---:|---:|---|
+| Can a CPU decoder train and resume? [Phase 4](results/runs/phase4-local-debug/summary.json) | Modern Debug, character | 87,552 | 1,000 × 512 | Fixed sampled windows, recovery tests and Phase 5 generation |
+| What changes at fixed width? [Baseline](results/runs/phase6-baseline/summary.json) | Baseline Debug, character | 75,328 | 1,000 × 512 | Same sampled IDs and aligned validation bytes |
+| [Modern treatment](results/runs/phase6-modern/summary.json) | Modern Debug, character | 87,552 | 1,000 × 512 | Same width and MLP hidden dimension, larger parameter count |
+| Does a narrower MLP change the result? [Matched](results/runs/phase6-matched/summary.json) | Modern Debug, character, hidden width 96 | 75,136 | 1,000 × 512 | 192 fewer parameters than baseline |
+| How does changing tokenization affect exposure? [Debug BPE](results/runs/phase6-debug-bpe/summary.json) | Modern Debug, BPE | 116,160 | 1,000 × 512 | Replayed bytes and systematic aligned BPB |
+| Is a larger model feasible locally? [Shakespeare Nano](results/runs/phase6-nano-bpe/summary.json) | Modern Nano, BPE | 924,288 | 4,000 × 2,048 | Separate best and final systematic evaluations |
+| What patterns emerge in prose? [Eldritch](results/runs/phase8-lovecraft-nano/summary.json) | Modern Nano, Lovecraft BPE | 924,288 | 2,990 × 2,048 | Two complete validation works, time limit reached |
+| What patterns emerge in synthetic stories? [Storyteller](results/runs/phase8-tinystories-nano/summary.json) | Modern Nano, TinyStories BPE | 924,288 | 3,085 × 2,048 | 500 held-out stories, time limit reached |
+
+All eight parameter counts were independently recalculated from the
+embedding, position, attention, MLP and norm dimensions, counting the
+tied output weight once. Updates × batch × context reproduces the training
+target counts. Multiple passes over a short corpus can repeat targets.
+The two domain models each planned 4,000 steps. Their independent runs
+ended after approximately 15 minutes each. Choosing between their
+weights is domain specialization. Explicit style conditioning would
+require training a shared model with a style signal.
+
+### Interpreting the evidence
+
+- **Selection and evaluation.** The trainer selects on repeated random
+  windows from validation. Systematic evaluation masks overlapping context
+  and scores each target in a defined suffix once. Both use validation
+  data. There is no independent test corpus.
+- **Units.** Perplexity is `exp(total NLL / scored tokens)`. BPB is
+  `total NLL / (ln(2) × scored bytes)`. The latter supports comparison
+  on identical scored bytes. Distinct datasets remain distinct problems.
+- **Confounding.** The fixed-width variant changes positions, normalization,
+  MLP and parameter count together. Narrowing the MLP approximately matches
+  parameters while changing that width. Neither comparison isolates a
+  single component. A single training seed cannot quantify seed variation.
+- **Earlier checks.** Phase 1 tests representation and compression on the
+  raw split. Phases 2 and 3 examine forward passes, gradients and shape
+  invariants. These checks have no training budget or generalization score.
+  Phases 5 and 7 reuse learned snapshots for inference and interface checks.
+
+### CPU throughput recalculation
+
+For the [final Shakespeare Nano](results/phase6/inference-nano-bpe.json),
+the prompt was `KING:`, greedy decoding, seed 42, one CPU thread, one
+warmup per mode and 20 measured trials per cell. Divide total generated
+IDs by the sum of measured generation durations. Divide cached throughput
+by uncached throughput to obtain the ratio.
+
+| New tokens | Uncached tokens/s | Cached tokens/s | Ratio | Live KV payload |
+|---:|---:|---:|---:|---:|
+| 48 | 322.606 | 512.375 | 1.58824× | 208 KiB |
+| 160 | 128.902 | 236.122 | 1.83180× | 512 KiB |
+
+The payload counts the live FP32 key and value elements. Process peak
+memory also includes parameters, Python, allocator overhead, temporary
+copies and other live data. Neither ratio guarantees a speedup on a
+different workload. The baseline Debug ratio at 160 tokens was 0.89007×.
+The detailed Phase 6 records include latency, cache rebuilds and variation.
+
+## Phase 8 domain models
+
+What does a small decoder pick up from different collections when the
+architecture and training recipe are held fixed? Eldritch and Storyteller
+are separate experiments. A model selection swaps weights and vocabulary.
+There is no shared decoder with a prompt-controlled author token.
+See [reproduction commands](REPRODUCING.md#reproduce-phase-8).
+
+### Eldritch corpus
+
+On 18 December 2026 we checked the [Project Gutenberg author catalog](https://www.gutenberg.org/ebooks/author/34724)
+and the individual records linked below. Each selected edition credits
+H. P. Lovecraft as author and reports public domain status in the USA.
+That catalog statement is jurisdiction-specific. Other jurisdictions,
+translations, illustrations, collaborative works and editions require
+their own review. We used the plain UTF-8 files on the
+[listed XMission mirror](https://www.gutenberg.org/MIRRORS.ALL).
+The [source and preparation record](results/phase8/lovecraft-data.json)
+includes the direct URLs, UTC retrieval times, original and cleaned
+SHA-256 digests, sizes, exact line boundaries and split membership.
+
+| Work and catalog ID in stream order | Split | Original bytes | Clean bytes | Clean characters |
+|---|---|---:|---:|---:|
+| [The Call of Cthulhu · 68283](https://www.gutenberg.org/ebooks/68283) | Train | 72,541 | 70,988 | 70,979 |
+| [At the Mountains of Madness · 70652](https://www.gutenberg.org/ebooks/70652) | Train | 270,199 | 245,513 | 245,374 |
+| [The Dunwich Horror · 50133](https://www.gutenberg.org/ebooks/50133) | Train | 103,448 | 101,345 | 101,334 |
+| [The Shadow over Innsmouth · 73181](https://www.gutenberg.org/ebooks/73181) | Train | 98,792 | 96,352 | 96,346 |
+| [The Shunned House · 31469](https://www.gutenberg.org/ebooks/31469) | Train | 65,263 | 62,939 | 62,938 |
+| [The Case of Charles Dexter Ward · 73547](https://www.gutenberg.org/ebooks/73547) | Train | 268,826 | 263,042 | 263,037 |
+| [The Festival · 68553](https://www.gutenberg.org/ebooks/68553) | Train | 21,211 | 20,561 | 20,483 |
+| [The Temple · 79842](https://www.gutenberg.org/ebooks/79842) | Train | 31,372 | 31,000 | 30,993 |
+| [The Colour Out of Space · 68236](https://www.gutenberg.org/ebooks/68236) | Validation | 71,257 | 69,201 | 69,199 |
+| [Pickman's Model · 79401](https://www.gutenberg.org/ebooks/79401) | Validation | 30,993 | 30,682 | 30,681 |
+
+The loader requires the reviewed file digest, a unique Gutenberg envelope
+and the edition's inspected line interval. It normalizes CRLF to LF, removes
+outer blank lines, bylines, title matter, external notes and wrappers.
+Epigraphs, internal formatting and embedded illustration captions remain.
+Masking by keyword would risk deleting prose. Normalized titles and
+whitespace-normalized body hashes reject repeated editions. Historical
+language includes offensive or prejudicial material that can surface in
+generation. This collection cannot represent the full authorial corpus.
+
+### Storyteller corpus
+
+The [original dataset card](https://huggingface.co/datasets/roneneldan/TinyStories)
+describes synthetic English stories and declares [CDLA-Sharing-1.0](https://cdla.dev/sharing-1-0/).
+Review the license's data-sharing and attribution terms before distributing
+data or modifications. Raw stories remain local. The [pinned repository](https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64)
+supplied `TinyStories-train.txt` and `TinyStories-valid.txt`.
+On 18 December 2026 we retrieved bytes [0, 6,000,000) and [0, 900,000)
+respectively, with validated partial HTTP responses. The
+[record](results/phase8/tinystories-data.json) hashes only those byte ranges
+and the exact resulting streams. The validation prefix begins mid-story.
+
+For both files we discarded the first and last fragments. Record 1 is
+between the first and second LF-delimited `<|endoftext|>` markers.
+Training used records 1–5,000, validation 1–500 from its own file.
+No empty records or exact SHA-256 duplicates were found in those ranges.
+The filter checks training first and excludes previously retained stories
+from validation. Interior bytes stay unchanged. Prefix selection can
+favor early material, and near-duplicates remain possible.
+
+### Split and tokenizer audit
+
+Each split joins its documents in order with three LF characters. Windows
+may span neighboring documents inside that split. An ordinary separator
+is learnable text and does not reset attention. Train and validation are
+encoded separately. The dataset digest hashes the two binary split
+digests in train-then-validation order. Token-stream checksums separately
+identify the uint16 files.
+
+| Domain | Split | Documents | Characters | UTF-8 bytes | Tokens | Bytes/token | Encode s |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Lovecraft | Train | 8 | 891,505 | 891,761 | 430,396 | 2.072 | 0.349 |
+| Lovecraft | Validation | 2 | 99,883 | 99,886 | 47,974 | 2.082 | 0.042 |
+| TinyStories | Train | 5,000 | 4,171,155 | 4,176,566 | 1,818,818 | 2.296 | 3.944 |
+| TinyStories | Validation | 500 | 405,610 | 405,688 | 171,781 | 2.362 | 0.183 |
+
+Each independent global byte BPE learned 256 ordered merges on bytes
+[0, 65,536) of its training stream, giving 512 IDs. The Lovecraft prefix
+lies entirely within The Call of Cthulhu, a potential vocabulary bias.
+Fits took 1.586 and 2.151 seconds respectively. Ordered rules live in each
+local `bpe/tokenizer.json`. Repeating each fit reproduced every rule, byte
+entry and token ID. Both saved tokenizers decoded their full streams and
+a Unicode probe exactly.
+
+### Training protocol
+
+Separate CPU processes initialized modern Nano decoders from seed 42.
+The same seed can yield the same initialization. No weights or optimizer
+state were transferred. Each has 924,288 parameters. The input and target
+shapes are `[16,128]`, one row per window, and logits are `[16,128,512]`.
+We used four CPU threads, AdamW, a 100-step warmup, then cosine decay
+from 0.0003 toward 0.00003 over a planned 4,000 steps, with 900 seconds
+per run. Each update processes 2,048 training targets.
+
+The Lovecraft pilot used five warmups and 20 timed updates per cell.
+The [first batch of 8](results/phase8/lovecraft-b8.json) achieved 7,132
+tokens/s at 381.1 MiB peak. The [first batch of 16](results/phase8/lovecraft-b16.json)
+had a 15.13-second outlier and achieved 1,880 tokens/s at 454.0 MiB.
+We repeated both measurements. [Batch 8](results/phase8/lovecraft-repeat-b8.json)
+reached 3,646 tokens/s at 382.2 MiB and [batch 16](results/phase8/lovecraft-repeat-b16.json)
+reached 9,475 at 454.1 MiB. We chose 16 for both domains given the
+repeat throughput and measured memory headroom. Variability makes this
+a practical choice for these runs, with no claim of universal superiority.
+
+The sampled loss uses 16 fixed validation batches. The full-stream
+evaluation scores each predictable held-out token once using stride 64.
+The first token supplies context and its bytes are excluded from the
+denominator. Both domains use distinct held-out material and tokenizers.
+Their losses, perplexities and bits per byte do not establish a ranking.
+
+### Phase 8 measurements
+
+Both 924,288-parameter runs ended at their local wall-time budgets. The
+trainer completed the current update, evaluated and saved state. Neither
+reached 4,000 steps. The durations below include the trainer's final
+evaluation. Tokens per second use update time alone.
+
+| Measurement | [Eldritch](results/runs/phase8-lovecraft-nano/summary.json) | [Storyteller](results/runs/phase8-tinystories-nano/summary.json) |
+|---|---:|---:|
+| Completed updates | 2,990 | 3,085 |
+| Training targets | 6,123,520 | 6,318,080 |
+| Initial sampled validation loss | 6.26680 | 6.26841 |
+| Final sampled validation loss | 3.10629 | 2.07803 |
+| Final sampled validation perplexity | 22.33792 | 7.98869 |
+| Best sampled validation loss | 3.10376 | 2.07803 |
+| Best step | 2,750 | 3,085 |
+| Wall seconds | 906.22 | 904.46 |
+| Update seconds | 880.63 | 882.02 |
+| Training targets/s | 6,953.55 | 7,163.17 |
+| Peak process MiB | 456.17 | 462.07 |
+| Held-out bytes scored | 99,885 | 405,670 |
+| Best checkpoint full-stream BPB | 2.135932 | 1.248510 |
+| Latest checkpoint full-stream BPB | 2.135868 | 1.248510 |
+| Latest checkpoint full-stream perplexity | 21.81289 | 7.71914 |
+
+[Eldritch evaluation](results/phase8/lovecraft-validation.json) excludes
+one initial byte. The latest checkpoint scored slightly lower BPB on the
+full stream despite a slightly higher sampled loss. The Lab retains the
+checkpoint chosen by the original sampled metric. [Storyteller evaluation](results/phase8/tinystories-validation.json)
+excludes 18 bytes in its first BPE token. Its best and latest files were
+byte-identical. Those duplicate scores are one observation.
+
+### Generated continuations
+
+For each model the best checkpoint generated 96 tokens per prompt under
+greedy decoding, temperature 0.8 with top-k 20, and temperature 1 with
+top-p 0.9. Every call reset seed 42, used one CPU thread and enabled KV
+caching. Independent replay reproduced all 1,728 IDs. These two complete
+top-k outputs use JSON escaping to preserve all newlines and trailing
+spaces. The full records include the other prompts and settings.
+
+**[Eldritch · nine samples](results/phase8/lovecraft-samples.json)**
+
+```json
+{"prompt":"Beyond the ancient walls","continuation":". The freel maded\nnot a kill prodigious stone reading of well enough to any and wrong from\nthe world, and they had to be shelved us a day as a dungal center\nthree ferther had been upon into the searchlight "}
+```
+
+The decoder produces fragments about stone, space, carvings and
+mountains. It reproduces the source's hard line breaks. It also invents
+forms such as “maded” and “womomened”, reuses “prodigious stone” across
+prompts and often loses the grammatical subject. Reusing the same seed
+across prompts can contribute to recurring continuations.
+
+**[Storyteller · nine samples](results/phase8/tinystories-samples.json)**
+
+```json
+{"prompt":"One day, a small fox","continuation":" was feeling the ground, and he looked closer, but it was too deep crying.\nBut then, he heard a visit neckck, he saw something very important to make sure the carbers.\nFrom that day on, she would make it back and make a "}
+```
+
+The little-girl prompt produced short complete sentences about Sue and a
+park. It switched pronouns and brought in Tim and Tom without a transition.
+Greedy decoding repeated “very excited”. The fox example shifts from
+“he” to “she”, invents “neckck” and “carbers” and leaves the last phrase
+unfinished. Sam's box quickly disappears from the narrative. The fixed
+96-token cutoff can itself cause incomplete endings.
+
+**Interpretation.** These are local lexical and formatting tendencies.
+Single-seed samples give weak evidence about generalization. Random
+windows revisit training passages, especially in the smaller collection.
+Related plots or near-duplicates can span splits. No independent test set
+or exhaustive memorization audit was used. CUDA was not tested.
+
+**Future extension.** Evaluate Arthur Conan Doyle, Jane Austen, Mary
+Shelley, H. G. Wells and Charles Dickens only after edition-level review.
+Compare independent models with a shared, explicitly author/style-conditioned
+model under matched budgets. See the [future plan](INTERVIEW_PREP.md#future-work-only).
+
+## Phase 7 · Interactive inspection · 18 December 2026
+
+[NanoLLM Lab](REPRODUCING.md#launch-nanollm-lab) connects the CPU inference
+engine to the saved Tiny Shakespeare experiments. It adds no training run.
+The selector checks the reviewed weights and tokenizer hashes before
+reusing a cached evaluation model. Each generation owns its decoding
+state. The engine times generation separately from loading and page rendering.
+Interactive rates vary with CPU load. Use the repeated Phase 6 trials for
+comparisons.
+
+The default `KING:` run reproduced all 128 IDs and the decoded continuation
+of the second [saved sample](results/phase6/nano-samples.json), including
+four cache rebuilds. Nano's sampled best loss was 2.8202 nats per token at
+step 3,750. The corresponding [aligned score](results/phase6/validation-nano-best.json)
+was 2.19091 bits per byte. Research compares [final snapshots](results/phase6/validation.json)
+and therefore shows 2.19575 for Nano at step 4,000. Sampled validation loss
+and aligned bits per byte differ in both scoring protocol and units.
+The chart uses the logged steps in each metrics CSV. Missing evaluations
+stay absent. Lines connect observed points.
+
+**Attention.** With evaluation mode and gradients disabled, a full forward
+pass over exactly `[1,T]` input IDs requests each block's `[1,H,T,T]`
+probabilities. The UI converts the selected one-based layer and head to
+zero-based indices and displays batch zero, one row per query and one
+column per key. Inputs above 20 tokens are rejected. Color opacity uses
+the square root of probability to reveal small values. Cells print the
+probability itself to three decimals. Crosses indicate masked future keys.
+These weights describe routing in one head. They omit value vectors,
+residual paths and downstream computation, so they cannot establish causality.
+
+**Next token.** The last logits vector `[V]` from the same prompt supplies
+three calls to the existing sampler's probability function. The stages use
+unit temperature, selected temperature, then selected temperature with
+top-k and top-p. Each panel shows at most ten positive candidates and keeps
+their probabilities under the full corresponding distribution. Likelihood
+measures next-token preference and cannot certify a statement's truth.
+
+The prior limits still apply. One seed, small models, unmatched compute
+and text exposure, a reused validation split and no independent test corpus
+limit generalization. CUDA execution remains unverified.
+
 ## Phase 6 · Controlled experiments · 18 December 2026
 
 ### Questions and protocol
@@ -17,7 +324,7 @@
 15.61 GiB visible RAM and 4.70 GiB available at preflight. Python 3.12.10,
 torch 2.14.1+cpu, editable NanoLLM, FP32. Git HEAD was `c23d4e6` with
 uncommitted code. That commit alone cannot reproduce these results.
-[PowerShell reproduction commands](README.md#reproduce-phase-6) cover the
+[PowerShell reproduction commands](REPRODUCING.md#reproduce-phase-6) cover the
 pilot, runs, scoring, samples, benchmarks, charts and tests. Each training
 run has its own `results/runs/<id>/` records and local
 `checkpoints/<id>/{latest,best}.pt`. The fixed-budget comparisons evaluate
@@ -471,7 +778,7 @@ without coherent dialogue. They cannot establish a best sampling policy.
 
 ### Phase 5 CPU measurements
 
-[Reproduce](README.md#reproduce-phase-5) with the fixed
+[Reproduce](REPRODUCING.md#reproduce-phase-5) with the fixed
 [Phase 5 script](scripts/phase5.py). The [raw trials](results/phase5/measurements.json)
 use Windows, Intel Core Ultra 5 125H, one PyTorch CPU thread, Python 3.12.10,
 torch 2.14.1+cpu, batch size one, greedy decoding and the same checkpoint.
@@ -543,7 +850,7 @@ is reused for checkpoint selection. There is no independent test set.
 Windows. The [environment](results/runs/phase4-local-debug/environment.json)
 records two invocations on the uncommitted working tree at `c23d4e6`.
 That commit alone does not contain the training source. The [reproduction
-commands](README.md#reproduce-phase-4) use a fresh ID. The measured ID was
+commands](REPRODUCING.md#reproduce-phase-4) use a fresh ID. The measured ID was
 `phase4-local-debug`.
 
 ### Sampled validation and individual training batches
@@ -613,7 +920,7 @@ and causality of the baseline?
 the saved tokenizers and training split from Phase 1, tied embeddings,
 linear biases, zero dropout, epsilon 1e-5 and seed 42. The modern variant
 used a rotary base of 10,000. The CPU inspection runs used one compute
-thread, float32, PyTorch 2.14.1+cpu and Python 3.12.10. The [commands](README.md#reproduce-phase-3)
+thread, float32, PyTorch 2.14.1+cpu and Python 3.12.10. The [commands](REPRODUCING.md#reproduce-phase-3)
 recreate the [recorded measurements](results/phase3.json).
 
 ### Phase 3 parameter counts
@@ -709,7 +1016,7 @@ Model construction and the independent batch generator each used seed 42.
 The runs used Python 3.12.10, PyTorch 2.14.1+cpu, one compute thread and
 float32 on Windows. Learned positions, pre-LayerNorm, GELU, biases and
 weight tying were enabled with zero dropout. See the [architecture and
-reproduction commands](README.md#reproduce-phase-2).
+reproduction commands](REPRODUCING.md#reproduce-phase-2).
 
 ### Observed shapes and loss
 
@@ -791,7 +1098,7 @@ Only metadata and measurements are included in the report.
 The source branch can change. The pinned SHA-256 of the measured bytes is
 `86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed`.
 The [run snapshot](results/phase1.json) includes split, tokenizer and ID
-checksums. Reproduce using the [Phase 1 commands](README.md#reproduce-phase-1).
+checksums. Reproduce using the [Phase 1 commands](REPRODUCING.md#reproduce-phase-1).
 
 The unmodified UTF-8 text contains 1,115,394 bytes and as many Unicode code
 points. Split before fitting at floor(9N/10), with half-open character ranges

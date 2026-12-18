@@ -1,0 +1,317 @@
+{
+  "manifest": {
+    "dataset": "lovecraft",
+    "policy": "Complete editions, pinned [start,end) lines, LF endings, trim outer LF",
+    "separator": "\n\n\n",
+    "sha256": "88429d82d5b103be433650402e50027e4766b38f994bd0d18e73eaab93fd7ae6",
+    "sources": {
+      "31469": {
+        "author": "H. P. Lovecraft",
+        "catalogue": "https://www.gutenberg.org/ebooks/31469",
+        "cleaned": {
+          "bytes": 62939,
+          "characters": 62938,
+          "sha256": "653c7695d393fee97a81e3ec532aea745ff5c14fba2f00c3cd8cc68b38217bb5"
+        },
+        "gutenberg_id": 31469,
+        "lines": [
+          25,
+          1058
+        ],
+        "original": {
+          "bytes": 65263,
+          "characters": 65262,
+          "retrieved_utc": "2026-12-18T15:36:06.082019+00:00",
+          "sha256": "7989402d9bf43059474dd73d0e3f8220c526cc2e84a281568873fe045567f75a",
+          "url": "https://mirrors.xmission.com/gutenberg/3/1/4/6/31469/31469-0.txt"
+        },
+        "rights": "Project Gutenberg reports public domain in the USA",
+        "split": "train",
+        "title": "The Shunned House"
+      },
+      "50133": {
+        "author": "H. P. Lovecraft",
+        "catalogue": "https://www.gutenberg.org/ebooks/50133",
+        "cleaned": {
+          "bytes": 101345,
+          "characters": 101334,
+          "sha256": "2538e9e3bfa52b6c94564dc36d785762f9c2d0b958742a59c5161a09ff57d07d"
+        },
+        "gutenberg_id": 50133,
+        "lines": [
+          14,
+          1724
+        ],
+        "original": {
+          "bytes": 103448,
+          "characters": 103437,
+          "retrieved_utc": "2026-12-18T15:36:01.630588+00:00",
+          "sha256": "b8fd8ad10813a633838f207e30cde8e41be6beddb3acbf3bccfed45b7b8d7093",
+          "url": "https://mirrors.xmission.com/gutenberg/5/0/1/3/50133/50133-0.txt"
+        },
+        "rights": "Project Gutenberg reports public domain in the USA",
+        "split": "train",
+        "title": "The Dunwich Horror"
+      },
+      "68236": {
+        "author": "H. P. Lovecraft",
+        "catalogue": "https://www.gutenberg.org/ebooks/68236",
+        "cleaned": {
+          "bytes": 69201,
+          "characters": 69199,
+          "sha256": "745896160ee53da865d71828015275ab0a38932f038cd1094e2be085e0e257c1"
+        },
+        "gutenberg_id": 68236,
+        "lines": [
+          21,
+          1136
+        ],
+        "original": {
+          "bytes": 71257,
+          "characters": 71255,
+          "retrieved_utc": "2026-12-18T15:36:03.104189+00:00",
+          "sha256": "812526de74684dcf19f3697bc1905a749ced1d5888eadbd05f09996400f963d9",
+          "url": "https://mirrors.xmission.com/gutenberg/6/8/2/3/68236/68236-0.txt"
+        },
+        "rights": "Project Gutenberg reports public domain in the USA",
+        "split": "validation",
+        "title": "The Colour Out of Space"
+      },
+      "68283": {
+        "author": "H. P. Lovecraft",
+        "catalogue": "https://www.gutenberg.org/ebooks/68283",
+        "cleaned": {
+          "bytes": 70988,
+          "characters": 70979,
+          "sha256": "cecdd5bad4ce6c1eea2201584c2e85fec9bbf687483d9272599409e07691f90e"
+        },
+        "gutenberg_id": 68283,
+        "lines": [
+          11,
+          1223
+        ],
+        "original": {
+          "bytes": 72541,
+          "characters": 72532,
+          "retrieved_utc": "2026-12-18T15:35:57.162248+00:00",
+          "sha256": "f0a383a5bab34271e33033d449ec9d309ca748b7594b6eeea7e45338341d6fc6",
+          "url": "https://mirrors.xmission.com/gutenberg/6/8/2/8/68283/68283-0.txt"
+        },
+        "rights": "Project Gutenberg reports public domain in the USA",
+        "split": "train",
+        "title": "The Call of Cthulhu"
+      },
+      "68553": {
+        "author": "H. P. Lovecraft",
+        "catalogue": "https://www.gutenberg.org/ebooks/68553",
+        "cleaned": {
+          "bytes": 20561,
+          "characters": 20483,
+          "sha256": "e90222c748fe6666821a9e5a91fae192a1ba3d5d110c7c33119a84d9c9b41fea"
+        },
+        "gutenberg_id": 68553,
+        "lines": [
+          9,
+          354
+        ],
+        "original": {
+          "bytes": 21211,
+          "characters": 21123,
+          "retrieved_utc": "2026-12-18T15:36:09.585845+00:00",
+          "sha256": "a88701b2be8b8afb1107dfcff8eb91d4a0a132fa109428c7f22ef8d1631b3531",
+          "url": "https://mirrors.xmission.com/gutenberg/6/8/5/5/68553/68553-0.txt"
+        },
+        "rights": "Project Gutenberg reports public domain in the USA",
+        "split": "train",
+        "title": "The Festival"
+      },
+      "70652": {
+        "author": "H. P. Lovecraft",
+        "catalogue": "https://www.gutenberg.org/ebooks/70652",
+        "cleaned": {
+          "bytes": 245513,
+          "characters": 245374,
+          "sha256": "79a37b44100a064dc09c5cd61a13f1f068a129e4bbae0552e4da7135a39dab9a"
+        },
+        "gutenberg_id": 70652,
+        "lines": [
+          39,
+          4668
+        ],
+        "original": {
+          "bytes": 270199,
+          "characters": 269888,
+          "retrieved_utc": "2026-12-18T15:35:59.511642+00:00",
+          "sha256": "d2a109709c2306c03d829577c6b9c75c1e115e5d6e0428d52a2667ee006999c6",
+          "url": "https://mirrors.xmission.com/gutenberg/7/0/6/5/70652/70652-0.txt"
+        },
+        "rights": "Project Gutenberg reports public domain in the USA",
+        "split": "train",
+        "title": "At the Mountains of Madness"
+      },
+      "73181": {
+        "author": "H. P. Lovecraft",
+        "catalogue": "https://www.gutenberg.org/ebooks/73181",
+        "cleaned": {
+          "bytes": 96352,
+          "characters": 96346,
+          "sha256": "eef89511e8c2446a38443751550d66420c152ee26a56ad02eb4f11e3e56fe5c3"
+        },
+        "gutenberg_id": 73181,
+        "lines": [
+          24,
+          1729
+        ],
+        "original": {
+          "bytes": 98792,
+          "characters": 98784,
+          "retrieved_utc": "2026-12-18T15:36:04.661341+00:00",
+          "sha256": "40f9986b75c3c653d3e9ab8299d5b36b592b55532fee828a57e54a639f76c94a",
+          "url": "https://mirrors.xmission.com/gutenberg/7/3/1/8/73181/73181-0.txt"
+        },
+        "rights": "Project Gutenberg reports public domain in the USA",
+        "split": "train",
+        "title": "The Shadow over Innsmouth"
+      },
+      "73547": {
+        "author": "H. P. Lovecraft",
+        "catalogue": "https://www.gutenberg.org/ebooks/73547",
+        "cleaned": {
+          "bytes": 263042,
+          "characters": 263037,
+          "sha256": "4ce72d060f5b49ab470c13bc443fa350ecf3b6dc83ddd03314adc77d5d9f70ef"
+        },
+        "gutenberg_id": 73547,
+        "lines": [
+          39,
+          4445
+        ],
+        "original": {
+          "bytes": 268826,
+          "characters": 268819,
+          "retrieved_utc": "2026-12-18T15:36:08.432762+00:00",
+          "sha256": "d9213bce05f0ae4c91e63e407c8663e6bcdd89ba96c5aa39f5153300824c9ffb",
+          "url": "https://mirrors.xmission.com/gutenberg/7/3/5/4/73547/73547-0.txt"
+        },
+        "rights": "Project Gutenberg reports public domain in the USA",
+        "split": "train",
+        "title": "The Case of Charles Dexter Ward"
+      },
+      "79401": {
+        "author": "H. P. Lovecraft",
+        "catalogue": "https://www.gutenberg.org/ebooks/79401",
+        "cleaned": {
+          "bytes": 30682,
+          "characters": 30681,
+          "sha256": "4df5fdfb0118c9c476a4eebebc883fc5d66923b4184fd6c52ffe3a1047e73dd5"
+        },
+        "gutenberg_id": 79401,
+        "lines": [
+          14,
+          529
+        ],
+        "original": {
+          "bytes": 30993,
+          "characters": 30992,
+          "retrieved_utc": "2026-12-18T15:36:11.993712+00:00",
+          "sha256": "93a0b61378aaa4a3a01fb111476b96abbf1d5122dc5f1ab9fc001cc06a8ddf38",
+          "url": "https://mirrors.xmission.com/gutenberg/7/9/4/0/79401/79401-0.txt"
+        },
+        "rights": "Project Gutenberg reports public domain in the USA",
+        "split": "validation",
+        "title": "Pickman's Model"
+      },
+      "79842": {
+        "author": "H. P. Lovecraft",
+        "catalogue": "https://www.gutenberg.org/ebooks/79842",
+        "cleaned": {
+          "bytes": 31000,
+          "characters": 30993,
+          "sha256": "643505ceaf90a418d2545be72248c548d63e894d5eeb25aa9d464088f34f8389"
+        },
+        "gutenberg_id": 79842,
+        "lines": [
+          15,
+          531
+        ],
+        "original": {
+          "bytes": 31372,
+          "characters": 31365,
+          "retrieved_utc": "2026-12-18T15:36:10.739914+00:00",
+          "sha256": "fbfe5c7a523bbf548d1d5f4c718654e7dbd941c3d8cacd5b5d39893b870bf791",
+          "url": "https://mirrors.xmission.com/gutenberg/7/9/8/4/79842/79842-0.txt"
+        },
+        "rights": "Project Gutenberg reports public domain in the USA",
+        "split": "train",
+        "title": "The Temple"
+      }
+    },
+    "splits": {
+      "train": {
+        "bytes": 891761,
+        "characters": 891505,
+        "documents": 8,
+        "ids": [
+          "The Call of Cthulhu",
+          "At the Mountains of Madness",
+          "The Dunwich Horror",
+          "The Shadow over Innsmouth",
+          "The Shunned House",
+          "The Case of Charles Dexter Ward",
+          "The Festival",
+          "The Temple"
+        ],
+        "sha256": "33d1362e4c7befabe77739f38633988477aa88af4fd8cb0e1768757c255976d0"
+      },
+      "validation": {
+        "bytes": 99886,
+        "characters": 99883,
+        "documents": 2,
+        "ids": [
+          "The Colour Out of Space",
+          "Pickman's Model"
+        ],
+        "sha256": "d923f6acbee24e1fdf25173842b957a9e738a53c4399f4645dd72f8d90980d31"
+      }
+    }
+  },
+  "preparation": {
+    "dataset": "lovecraft",
+    "dataset_sha256": "88429d82d5b103be433650402e50027e4766b38f994bd0d18e73eaab93fd7ae6",
+    "fit_seconds": 1.5856541999964975,
+    "fitting": {
+      "bytes": 65536,
+      "merges": 256,
+      "sha256": "f185fd2f87374f1543d0cb64ee08d89f37e8c8cf11125a8c28226f5d7740f73b",
+      "split": "train",
+      "start_byte": 0
+    },
+    "format": "uint16-le",
+    "options": {
+      "prefix_bytes": 65536,
+      "target_size": 512
+    },
+    "splits": {
+      "train": {
+        "bytes_per_token": 2.07195466500618,
+        "encode_seconds": 0.349141899998358,
+        "encoded_bytes": 860792,
+        "sha256": "f5237252de38072787f59fe27bec73816c8215c965e49706497bec9722fd249f",
+        "tokens": 430396,
+        "utf8_bytes": 891761
+      },
+      "validation": {
+        "bytes_per_token": 2.0820861299870765,
+        "encode_seconds": 0.04228080000029877,
+        "encoded_bytes": 95948,
+        "sha256": "7ec26faa67c2ee5e2ca077985ab8b4c3526bd05f373a495c6eda6393f5e0ebef",
+        "tokens": 47974,
+        "utf8_bytes": 99886
+      }
+    },
+    "tokenizer_bytes": 3074,
+    "tokenizer_sha256": "1f4455c947d593de80a8732faa325989daf79dc598a44fdecc65e71de2168f87",
+    "type": "bpe",
+    "vocab_size": 512
+  }
+}

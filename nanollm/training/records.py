@@ -15,6 +15,10 @@ from nanollm.data.corpus import atomic_write, write_json
 
 def source_status():
     source = Path(__file__).resolve().parents[2]
+    if not (source / ".git").exists():
+        # An installed wheel has no checkout. Never attribute an enclosing
+        # virtual environment's repository to this training run.
+        return {"commit": None, "dirty": None}
 
     # Scope the ownership exception to this source checkout and read-only calls.
     def git(*args):

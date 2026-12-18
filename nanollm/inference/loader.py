@@ -1,4 +1,4 @@
-"""Reconstruct an evaluation model from Phase 4 weights and one tokenizer JSON."""
+"""Common strict reconstruction for training checkpoints and portable inference bundles."""
 
 from dataclasses import asdict, dataclass
 from hashlib import file_digest
@@ -26,11 +26,23 @@ def load_inference(checkpoint, tokenizer_path=None, *, device="cpu", dataset_dir
     """Load restricted state on CPU first. No optimizer, corpus or token streams needed."""
     target = select_device(device)
     path = Path(checkpoint)
-    state = load_checkpoint(path)
-    training = state["training_config"]
-    kind = training["tokenizer"]
-    root = Path(dataset_dir) if dataset_dir is not None else Path(training["dataset_dir"])
-    tokenizer_path = Path(tokenizer_path) if tokenizer_path is not None else root / kind / "tokenizer.json"
+    if path.is_dir():
+        from .bundle import read_bundle
+
+        if tokenizer_path is not None:
+            raise ValueError("Bundles always use their own tokenizer")
+        state = read_bundle(path)
+        kind, variant = state["tokenizer"], state["architecture"]
+        tokenizer_path = path / "tokenizer.json"
+        checkpoint_hash = state["checkpoint_sha256"]
+    else:
+        state = load_checkpoint(path)
+        training = state["training_config"]
+        kind, variant = training["tokenizer"], training["architecture"]
+        root = Path(dataset_dir) if dataset_dir is not None else Path(training["dataset_dir"])
+        tokenizer_path = Path(tokenizer_path) if tokenizer_path is not None else root / kind / "tokenizer.json"
+        with path.open("rb") as source:
+            checkpoint_hash = file_digest(source, "sha256").hexdigest()
     if digest(tokenizer_path.read_bytes()) != state["tokenizer_sha256"]:
         raise ValueError("Tokenizer SHA-256 differs from the checkpoint")
     try:
@@ -40,7 +52,6 @@ def load_inference(checkpoint, tokenizer_path=None, *, device="cpu", dataset_dir
         raise ValueError(f"Invalid tokenizer or model configuration: {exc}") from exc
     if tokenizer.vocab_size != config.vocab_size:
         raise ValueError("Tokenizer vocabulary size differs from the model")
-    variant = training["architecture"]
     if (asdict(config) != state["model_config"] or
             any(getattr(config, k) != v for k, v in VARIANTS[variant].items())):
         raise ValueError("Incomplete or incompatible architecture configuration")
@@ -69,9 +80,8 @@ def load_inference(checkpoint, tokenizer_path=None, *, device="cpu", dataset_dir
     count = model.num_parameters()
     if state.get("parameter_count", count) != count:
         raise ValueError("Checkpoint parameter count mismatch")
-    with path.open("rb") as source:
-        checkpoint_hash = file_digest(source, "sha256").hexdigest()
     identity = {
+        "dataset": state.get("dataset", "tinyshakespeare"),
         "checkpoint": path.as_posix(), "checkpoint_sha256": checkpoint_hash,
         "run_id": state["run_id"], "completed_steps": state["completed_steps"],
         "dataset_sha256": state["dataset_sha256"], "split_sha256": state["split_sha256"],

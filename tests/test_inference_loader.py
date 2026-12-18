@@ -1,6 +1,7 @@
 """Reconstruct Phase 4 fixtures with no input.txt, token streams or optimizer."""
 
 from dataclasses import asdict
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -10,6 +11,7 @@ import torch
 
 from nanollm.data.corpus import digest
 from nanollm.inference.loader import load_inference
+from nanollm.inference.bundle import export_bundle, checksum
 from nanollm.model import ModelConfig, Transformer
 from nanollm.tokenization import ByteBPE, CharacterTokenizer
 from nanollm.training.checkpoint import SCHEDULE, VERSION, save_checkpoint
@@ -57,6 +59,66 @@ class LoaderTests(unittest.TestCase):
             self.assertEqual(loaded.model.lm_head.weight is loaded.model.token_embedding.weight, tied)
             x = torch.tensor([[0, 1, 0, 1]])
             self.assertTrue(torch.equal(loaded.model(x).logits, model(x).logits))
+
+    def bundle(self):
+        model, state = self.fixture(kind="bpe")
+        state.update(dataset_sha256=digest(b"fixture"),
+                     split_sha256={"train": digest(b"ab"), "validation": digest(b"ba")})
+        save_checkpoint(self.path, state)
+        folder = self.path.parent / "portable"
+        manifest_hash = export_bundle(self.path, folder, self.json)
+        self.assertEqual(manifest_hash, checksum(folder / "manifest.json"))
+        return model, folder
+
+    def test_portable_bundle_has_no_training_state_or_private_paths(self):
+        model, folder = self.bundle()
+        self.assertEqual({p.name for p in folder.iterdir()},
+                         {"config.json", "tokenizer.json", "weights.pt", "manifest.json"})
+        config = json.loads((folder / "config.json").read_bytes())
+        self.assertNotIn("checkpoint", config)
+        self.assertNotIn("training_config", config)
+        weights = torch.load(folder / "weights.pt", weights_only=True)
+        self.assertEqual(weights.keys(), model.state_dict().keys())
+        self.assertTrue(all(torch.is_tensor(t) for t in weights.values()))
+        self.path.unlink()
+        self.json.unlink()
+        with patch("torch.load", wraps=torch.load) as load:
+            restored = load_inference(folder)
+            self.assertTrue(load.call_args.kwargs["weights_only"])
+        x = torch.tensor([[97, 98, 256]])
+        self.assertTrue(torch.equal(restored.model(x).logits, model(x).logits))
+        self.assertFalse(restored.model.training)
+
+    def test_bundle_rejects_corruption_before_deserialization(self):
+        _, folder = self.bundle()
+        for name in ("config.json", "tokenizer.json", "weights.pt"):
+            path = folder / name
+            data = path.read_bytes()
+            path.write_bytes(data + b"!")
+            with patch("torch.load", side_effect=AssertionError), self.assertRaisesRegex(ValueError, "SHA-256"):
+                load_inference(folder)
+            path.write_bytes(data)
+
+    def test_bundle_rejects_extra_files_overrides_and_overwrite(self):
+        _, folder = self.bundle()
+        with self.assertRaises(FileExistsError):
+            export_bundle(self.path, folder, self.json)
+        with self.assertRaisesRegex(ValueError, "own tokenizer"):
+            load_inference(folder, self.json)
+        (folder / "extra.txt").write_text("unexpected")
+        with self.assertRaisesRegex(ValueError, "Unexpected"):
+            load_inference(folder)
+
+    def test_bundle_checks_tokenizer_identity_even_with_updated_manifest(self):
+        _, folder = self.bundle()
+        manifest = json.loads((folder / "manifest.json").read_bytes())
+        tok = ByteBPE(257)
+        tok.train("cdcdc")
+        tok.save(folder / "tokenizer.json")
+        manifest["sha256"]["tokenizer.json"] = checksum(folder / "tokenizer.json")
+        (folder / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "metadata"):
+            load_inference(folder)
 
     def test_mismatched_tokenizer_and_vocabulary(self):
         _, state = self.fixture()

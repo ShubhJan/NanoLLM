@@ -1,0 +1,24 @@
+{
+  "best_step": 2750,
+  "best_validation_loss": 3.1037582010030746,
+  "checkpoint_bytes": {
+    "best.pt": 11184745,
+    "latest.pt": 11185833
+  },
+  "completed_steps": 2990,
+  "cumulative_training_tokens": 6123520,
+  "elapsed_training_time": 880.6317530001834,
+  "elapsed_wall_time": 906.2203711000038,
+  "gradient_norm": 3.2085394859313965,
+  "initial_validation_loss": 6.266802489757538,
+  "initial_validation_perplexity": 526.7902647671698,
+  "learning_rate": 7.226952709624382e-05,
+  "parameter_count": 924288,
+  "peak_process_mib": 456.171875,
+  "run_id": "phase8-lovecraft-nano",
+  "status": "budget",
+  "training_loss": 2.503873109817505,
+  "training_tokens_per_second": 6953.553490591345,
+  "validation_loss": 3.106285482645035,
+  "validation_perplexity": 22.337915529602434
+}

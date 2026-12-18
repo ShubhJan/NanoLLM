@@ -1,4 +1,4 @@
-"""Generate a single NanoLLM continuation from a Phase 4 checkpoint."""
+"""Generate from a training checkpoint or a local inference bundle directory."""
 
 import argparse
 from dataclasses import asdict

@@ -7,7 +7,12 @@ import tomllib
 
 from nanollm.tokenization import ByteBPE, CharacterTokenizer
 
-PRESETS = Path(__file__).resolve().parents[2] / "configs" / "presets.toml"
+# The wheel places the checkout's configs/ inside the package namespace.
+_PACKAGE = Path(__file__).resolve().parents[1]
+_CONFIGS = _PACKAGE / "configs"
+if not _CONFIGS.is_dir():
+    _CONFIGS = _PACKAGE.parent / "configs"
+PRESETS = _CONFIGS / "presets.toml"
 VARIANTS = {
     "baseline": dict(position_encoding="learned", normalization="layernorm", feedforward="gelu"),
     "modern": dict(position_encoding="rope", normalization="rmsnorm", feedforward="swiglu"),

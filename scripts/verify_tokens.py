@@ -5,21 +5,29 @@ import json
 from pathlib import Path
 import sys
 
-from nanollm.data.corpus import load_corpus, split_text
-from nanollm.data.prepared import TOKENIZERS, load_prepared
+from nanollm.data.prepared import TOKENIZERS, corpus_parts, load_prepared
+from nanollm.data.documents import DATASETS
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("kind", choices=TOKENIZERS)
-    kind = parser.parse_args().kind
-    root = Path(__file__).resolve().parents[1] / "data" / "tinyshakespeare"
+    parser.add_argument("--dataset", choices=DATASETS, default="tinyshakespeare")
+    args = parser.parse_args()
+    kind = args.kind
+    root = Path(__file__).resolve().parents[1] / "data" / args.dataset
     report = json.loads((root / kind / "stats.json").read_bytes())
-    splits = split_text(load_corpus(root))
+    splits, _, _ = corpus_parts(root)
     fresh = TOKENIZERS[kind](**report["options"])
     fresh.train(splits["train"])
     expected = {name: fresh.encode(text) for name, text in splits.items()}
     saved, tensors, _ = load_prepared(root, kind)
+    if kind == "bpe":
+        if saved.merges != fresh.merges or saved.vocab != fresh.vocab:
+            raise ValueError("Learned merge order or vocabulary differs")
+        sample = "नमस्ते 😃\n"
+        if saved.decode(saved.encode(sample)) != sample:
+            raise ValueError("Unicode round trip failed")
     for name, ids in expected.items():
         if tensors[name].tolist() != ids or saved.decode(ids) != splits[name]:
             raise ValueError(f"{name} differs from the repeat fit")

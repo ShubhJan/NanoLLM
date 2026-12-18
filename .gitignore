@@ -66,6 +66,14 @@ credentials.*
 # Generated state and large binary outputs
 .cache/
 artifacts/
+/release-artifacts/
+/release/
+*.whl
+*.p12
+*.p8
+.aws/
+.ssh/
+*.safetensors.index.json
 wandb/
 logs/
 *.log

@@ -1,0 +1,24 @@
+{
+  "best_step": 3085,
+  "best_validation_loss": 2.078026592731476,
+  "checkpoint_bytes": {
+    "best.pt": 11186281,
+    "latest.pt": 11186281
+  },
+  "completed_steps": 3085,
+  "cumulative_training_tokens": 6318080,
+  "elapsed_training_time": 882.0234647999387,
+  "elapsed_wall_time": 904.4585359000048,
+  "gradient_norm": 2.881145715713501,
+  "initial_validation_loss": 6.2684056758880615,
+  "initial_validation_perplexity": 527.6354849549481,
+  "learning_rate": 6.504009251538138e-05,
+  "parameter_count": 924288,
+  "peak_process_mib": 462.0703125,
+  "run_id": "phase8-tinystories-nano",
+  "status": "budget",
+  "training_loss": 2.0084567070007324,
+  "training_tokens_per_second": 7163.1654396326885,
+  "validation_loss": 2.078026592731476,
+  "validation_perplexity": 7.988688412959439
+}

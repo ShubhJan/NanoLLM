@@ -1,4 +1,4 @@
-"""Inspect one decoder variant on cached Phase 1 data."""
+"""Inspect one decoder variant on a prepared dataset."""
 
 import argparse
 from dataclasses import asdict
@@ -10,11 +10,12 @@ import tomllib
 import torch
 
 from nanollm.data.batches import batch
+from nanollm.data.documents import DATASETS
 from nanollm.data.prepared import TOKENIZERS, load_prepared
 from nanollm.model import ModelConfig, ModelOutput, Transformer
 from nanollm.model.config import PRESETS, VARIANTS
 
-DATA = Path(__file__).resolve().parents[1] / "data" / "tinyshakespeare"
+DATA = Path(__file__).resolve().parents[1] / "data"
 
 
 def component_counts(model: Transformer) -> dict[str, int]:
@@ -31,9 +32,11 @@ def component_counts(model: Transformer) -> dict[str, int]:
     return counts
 
 
-def count_presets(presets, variant: str = "baseline") -> None:
+def count_presets(presets, variant: str = "baseline", dataset="tinyshakespeare") -> None:
     for kind, tokenizer_class in TOKENIZERS.items():
-        tokenizer = tokenizer_class.load(DATA / kind / "tokenizer.json")
+        if dataset != "tinyshakespeare" and kind == "character":
+            continue
+        tokenizer = tokenizer_class.load(DATA / dataset / kind / "tokenizer.json")
         for preset in presets:
             config = ModelConfig.from_preset(preset, tokenizer, variant=variant)
             model = Transformer(config)
@@ -103,6 +106,7 @@ def main():
     with PRESETS.open("rb") as source:
         presets = tomllib.load(source)
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", choices=DATASETS, default="tinyshakespeare")
     parser.add_argument("--variant", choices=VARIANTS, default="baseline")
     parser.add_argument("--preset", choices=presets, default="debug")
     parser.add_argument("--tokenizer", choices=TOKENIZERS, default="character")
@@ -117,10 +121,10 @@ def main():
     torch.set_num_threads(1)
     torch.manual_seed(args.seed)
     if args.counts:
-        count_presets(presets, args.variant)
+        count_presets(presets, args.variant, args.dataset)
         return
 
-    tokenizer, splits, _ = load_prepared(DATA, args.tokenizer)
+    tokenizer, splits, _ = load_prepared(DATA / args.dataset, args.tokenizer)
     config = ModelConfig.from_preset(args.preset, tokenizer, variant=args.variant)
     model = Transformer(config).to(device="cpu", dtype=torch.float32)
     model.train(args.step)

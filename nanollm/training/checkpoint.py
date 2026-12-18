@@ -9,6 +9,8 @@ from tempfile import NamedTemporaryFile
 
 import torch
 
+from nanollm.data.documents import DATASETS
+
 from .config import RESUME_OVERRIDES, TrainingConfig
 from .steps import learning_rate
 
@@ -67,6 +69,8 @@ def load_checkpoint(path: Path) -> dict:
                     "best_validation_loss", "scheduler", "completed_steps", "metrics"}
         if required - state.keys():
             raise ValueError("Incomplete checkpoint")
+        if "dataset" in state and state["dataset"] not in DATASETS:
+            raise ValueError("Unrecognized checkpoint dataset")
         cfg = TrainingConfig(**state["training_config"])
         step = state["completed_steps"]
         if type(step) is not int or not 0 <= step <= cfg.max_steps:

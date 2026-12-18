@@ -1,0 +1,91 @@
+{
+  "manifest": {
+    "dataset": "tinystories",
+    "policy": "First unique nonempty records between LF <|endoftext|> LF markers in original split order, train first. Drop both prefix edges. 1-based index counts preceding markers. Preserve interior bytes.",
+    "separator": "\n\n\n",
+    "sha256": "a639bcaea8d766c088fad2d6c9887e7fc38db4db0cd58f8b7983879e361463c7",
+    "sources": {
+      "train": {
+        "dataset": "https://huggingface.co/datasets/roneneldan/TinyStories",
+        "documents": 5000,
+        "last_index": 5000,
+        "license": "CDLA-Sharing-1.0",
+        "prefix": {
+          "bytes": 6000000,
+          "retrieved_utc": "2026-12-18T15:36:16.248285+00:00",
+          "sha256": "f6bf332ce331dfb2eff1dc20bf6890b8c0546bcf0ce4c4438478227e0df12ad1",
+          "url": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/TinyStories-train.txt"
+        },
+        "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+        "skipped_indices": []
+      },
+      "validation": {
+        "dataset": "https://huggingface.co/datasets/roneneldan/TinyStories",
+        "documents": 500,
+        "last_index": 500,
+        "license": "CDLA-Sharing-1.0",
+        "prefix": {
+          "bytes": 900000,
+          "retrieved_utc": "2026-12-18T15:36:17.949580+00:00",
+          "sha256": "c0a607f745fb1e76401ea17031eb3a0b7f2968c5b51c9a978748b72c0fc78940",
+          "url": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/TinyStories-valid.txt"
+        },
+        "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+        "skipped_indices": []
+      }
+    },
+    "splits": {
+      "train": {
+        "bytes": 4176566,
+        "characters": 4171155,
+        "documents": 5000,
+        "sha256": "92f1c96e9d62619ac9418db40f9b502f8565660ed42181f2ee5076f6d2cd97e0"
+      },
+      "validation": {
+        "bytes": 405688,
+        "characters": 405610,
+        "documents": 500,
+        "sha256": "2dc8496bcd77157b4e83257ff844a582c3b9eb9149073066ef1e7648eda16d96"
+      }
+    }
+  },
+  "preparation": {
+    "dataset": "tinystories",
+    "dataset_sha256": "a639bcaea8d766c088fad2d6c9887e7fc38db4db0cd58f8b7983879e361463c7",
+    "fit_seconds": 2.150759600001038,
+    "fitting": {
+      "bytes": 65536,
+      "merges": 256,
+      "sha256": "2e604adccefdf7b502db58489763244e31c60eb38b69cb09fbfe9e62981b0733",
+      "split": "train",
+      "start_byte": 0
+    },
+    "format": "uint16-le",
+    "options": {
+      "prefix_bytes": 65536,
+      "target_size": 512
+    },
+    "splits": {
+      "train": {
+        "bytes_per_token": 2.2963078218931194,
+        "encode_seconds": 3.944093399994017,
+        "encoded_bytes": 3637636,
+        "sha256": "5bc476e85967d188923bb44f4edc2e0c121fa17622fd1e8d14a26c5274416ac0",
+        "tokens": 1818818,
+        "utf8_bytes": 4176566
+      },
+      "validation": {
+        "bytes_per_token": 2.3616581577706497,
+        "encode_seconds": 0.1830400000035297,
+        "encoded_bytes": 343562,
+        "sha256": "33597bc89c461e0c11b10a4420c06316cb24809a63c1f3afa6d6886ac00b23d1",
+        "tokens": 171781,
+        "utf8_bytes": 405688
+      }
+    },
+    "tokenizer_bytes": 3083,
+    "tokenizer_sha256": "1714d646bb70d5d655fba19deeaaa293a589a857cac9d5c2763966d07849b4bc",
+    "type": "bpe",
+    "vocab_size": 512
+  }
+}

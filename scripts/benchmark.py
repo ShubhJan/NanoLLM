@@ -26,6 +26,7 @@ def main():
     common.add_argument("--seed", type=int, default=42)
     training = modes.add_parser("train", parents=[common])
     training.add_argument("--preset", default="local_debug")
+    training.add_argument("--dataset-dir")
     training.add_argument("--architecture", choices=("baseline", "modern"))
     training.add_argument("--batch-size", type=int)
     training.add_argument("--ffn-hidden-dim", type=int)
@@ -39,7 +40,7 @@ def main():
         if args.mode == "train":
             cfg = TrainingConfig.from_preset(args.preset, device=args.device,
                                               cpu_threads=args.cpu_threads, seed=args.seed)
-            overrides = {k: getattr(args, k) for k in ("architecture", "batch_size", "ffn_hidden_dim")
+            overrides = {k: getattr(args, k) for k in ("architecture", "batch_size", "ffn_hidden_dim", "dataset_dir")
                          if getattr(args, k) is not None}
             result = benchmark_training(replace(cfg, **overrides), args.warmup, args.repeats)
             print(result["parameter_count"], result["timing"], "peak MiB", result["peak_process_mib"],

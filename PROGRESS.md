@@ -1,5 +1,115 @@
 # NanoLLM progress
 
+## Phase 9 · Release preparation · 18 December 2026
+
+The owner approved Phases 0–8. This audit covers a local 0.1.0 release
+candidate. No training was resumed and no original experiment was replaced.
+
+### Phase 9 acceptance criteria
+
+- [x] Run the original 173 tests. Add four inference export, integrity
+  and compatibility checks. All [177 tests](results/phase9/tests.json) passed.
+- [x] Include presets in wheels, guard source provenance, improve missing
+  artifact messages and separate replay output from research records.
+- [x] Install outside the checkout on Windows CPU. Verify wheel imports,
+  TOML loading, the offline suite without Streamlit, 12 CLI help screens,
+  five failure paths and an optional Lab install without weights.
+- [x] Recalculate the advertised measurements from saved records. Generate
+  with all eight checkpoints. Replay 18 domain samples and check both
+  domain models across all five Lab views.
+- [x] Export three Git-ignored inference bundles and reproduce saved
+  continuations in isolation. Keep training checkpoints for resume.
+- [x] Update the landing page, capture four actual Lab screenshots and
+  write a [learning roadmap](INTERVIEW_PREP.md), [reproduction guide](REPRODUCING.md),
+  [attribution](ATTRIBUTION.md) and [release notes](RELEASE_NOTES.md).
+- [x] Prepare a read-only CPU CI workflow and check the YAML and smoke
+  assertions locally. No GitHub-hosted run has occurred.
+- [ ] Owner review of Phase 9, licensing, publication scope and history.
+
+The earlier environment table now omits a Windows profile path present
+in local Git history from `c23d4e6`. This is a documentation privacy
+redaction. History and research records remain unchanged. Inspect history
+before any public push. Linux and CUDA execution remain unverified.
+No release, commit, tag or upload was made in this phase.
+
+## Phase 8 · Domain models · 18 December 2026
+
+The owner approved Phase 7. Work remains in Build Mode. The existing
+Python 3.12.10, PyTorch 2.14.1+cpu and Streamlit 1.68.0 environment was
+reused. No dependencies were added. All 154 prior tests passed before
+changes. See the [commands](REPRODUCING.md#reproduce-phase-8) and
+[measurements and sample records](RESEARCH_REPORT.md#phase-8-measurements).
+
+### Phase 8 acceptance criteria
+
+- [x] Support named datasets and preserve the original Tiny Shakespeare
+  manifest, split, paths and unmodified legacy checkpoints.
+- [x] Verify ten Gutenberg editions. Assign eight complete works to train
+  and two to validation. Preserve per-edition checksums and source records.
+- [x] Pin TinyStories and read 6,900,000 bytes over two bounded ranges.
+  Retain 5,000 training and 500 validation documents. No exact collisions.
+- [x] Verify separate training-only 512-ID BPE vocabularies. Repeat both
+  fits and check rule order, Unicode, serialization and every saved ID.
+- [x] Run Eldritch from scratch within the approximate 15-minute budget.
+  Stop at update 2,990 with best step 2,750, final sampled loss 3.10629.
+- [x] Run Storyteller independently under the same limit. Stop at update
+  3,085 with best step 3,085 and final sampled loss 2.07803.
+- [x] Evaluate best and latest for each domain. Save nine unedited samples
+  per model and reproduce 1,728 generated IDs. Verify both CLI samples.
+- [x] Register the actual file hashes. Verify the six Shakespeare models
+  and exercise all five Lab views for each new model with Streamlit AppTest.
+  Each tested Lab output matched all 96 expected IDs and decoded text.
+- [x] Pass [173 tests](results/phase8/tests.json), including
+  [19 new offline checks](tests/test_domains.py). Verify existing artifact
+  hashes, Git exclusions and package consistency.
+- [x] Owner review of Phase 8.
+
+**Remaining limits.** Both runs have status `budget`. Their 4,000-step
+schedules are incomplete and resumable from the local `latest.pt` files.
+No extra budget was spent resuming them. Small corpora, training prefix
+bias, offensive historical language, repetition, invented words, weak
+continuity and possible memorization limit interpretation. The author
+expansion and shared conditioning model remain future work.
+
+## Phase 7 · NanoLLM Lab · 18 December 2026
+
+The owner approved Phase 6. The [local app](REPRODUCING.md#launch-nanollm-lab)
+uses the existing CPU inference, tokenization and sampling functions.
+The optional Streamlit 1.68.0 install followed a pip dry run in the existing
+Python 3.12.10 environment. PyTorch stayed at 2.14.1+cpu. `pip check`
+passed. NumPy 2.5.5 arrived with the UI dependencies.
+
+### Phase 7 acceptance criteria
+
+- [x] Launch on `127.0.0.1:8501`. Verify HTTP health and inspect all five
+  views in headless Microsoft Edge. Check the narrow 390-pixel generation
+  layout and wrap the navigation to keep all views reachable.
+- [x] Discover six reviewed checkpoint and tokenizer pairs. Verify hashes
+  on reruns and cache loaded evaluation models. No arbitrary file picker.
+- [x] Reproduce all 128 IDs and exact continuation for the saved Nano
+  `KING:` sample at temperature 0.8 and seed 42. In Streamlit AppTest,
+  switch through all six models and generate eight greedy tokens from
+  `ROMEO:` on each with the cache off. Verify disabled sampling controls,
+  the empty prompt error and rejection of emoji by the character model.
+- [x] Compare the two saved tokenizers. Confirm `To be, or not to be`
+  takes 19 character tokens or eight BPE tokens. Inspect the first merge,
+  Hindi and emoji byte fragments and the unknown-character message.
+- [x] Check the eight-by-eight causal attention display, switch to layer 2
+  and head 3 on Phase 4 Debug, and inspect three next-token distributions.
+- [x] Render recorded curves, comparisons, efficiency, KV-cache trials
+  and test provenance. Distinguish best and final checkpoint scores.
+- [x] Pass [154 automated tests](results/phase7/tests.json), including
+  138 earlier tests and 16 new [playground tests](tests/test_playground.py).
+  Correct a mock vocabulary size omission found in the first suite run.
+  Verify previous results, datasets and checkpoint hashes are unchanged.
+- [x] Owner review of Phase 7.
+
+**Limits.** The app requires matching local artifacts for model views.
+Generation is synchronous and capped at 256 new tokens. The attention
+view accepts 20 tokens at most. CPU performance varies and CUDA remains
+unverified. The dropdown shows only the reviewed best snapshots. The
+test status is a recorded result. No additional training or data acquisition.
+
 ## Phase 6 · Evaluation and experiments · 18 December 2026
 
 The owner approved Phase 5. Before changes, `pip check` and all 125 tests
@@ -30,12 +140,12 @@ was reused. All training and measurement took place on the local CPU.
   and KV storage on three models at two lengths. Verify 240 timed trials.
   Cached baseline was slower at 160 tokens. Report all configurations.
 - [x] Generate [five SVG charts](results/phase6/charts/) from measured data
-  with the standard library. Record the [commands](README.md#reproduce-phase-6),
+  with the standard library. Record the [commands](REPRODUCING.md#reproduce-phase-6),
   [methods and limitations](RESEARCH_REPORT.md) and [backlog](INTERVIEW_PREP.md).
 - [x] Pass 138 tests, including 125 existing, six systematic evaluation,
   six experiment and benchmark checks and one original-schema resume check.
   Verify unchanged hashes for prior results, data and checkpoints.
-- [ ] Owner review of Phase 6.
+- [x] Owner review of Phase 6.
 
 **Remaining limits.** One training seed and one chronological validation
 split. No independent test set. Equal target counts did not imply equal
@@ -71,7 +181,7 @@ No new training, dependency installation or dataset preparation was needed.
   Long results were mixed, with 140 or 141 full rebuilds per request.
 - [x] Pass 125 offline tests, comprising 100 earlier tests, 8 sampling,
   7 cache, 7 generation and 3 loader checks.
-- [x] Record [commands](README.md#reproduce-phase-5),
+- [x] Record [commands](REPRODUCING.md#reproduce-phase-5),
   [findings](RESEARCH_REPORT.md#phase-5-cpu-measurements) and
   [exercises](INTERVIEW_PREP.md). Conceptual review remains deferred.
 - [x] Owner reviewed and approved Phase 5.
@@ -120,7 +230,7 @@ refitting or new installations.
   all four report hashes.
 - [x] Check 30 Git exclusions, verify the index has no staged changes and
   review eligible files for large outputs and common credential patterns.
-- [x] Provide [local commands](README.md#reproduce-phase-4), a
+- [x] Provide [local commands](REPRODUCING.md#reproduce-phase-4), a
   [cloud guide](notebooks/cloud_training.md), [results and caveats](RESEARCH_REPORT.md)
   and [practical exercises](INTERVIEW_PREP.md).
 - [x] Owner reviewed and approved Phase 4.
@@ -164,7 +274,7 @@ prior tests. No dependency or prepared-data changes were needed.
   and changed. Nano ran forward only.
 - [x] Pass all 76 tests, including 52 prior tests, 5 RMSNorm, 6 RoPE,
   4 SwiGLU and 9 architecture tests.
-- [x] Record [commands](README.md#reproduce-phase-3), [measurements](results/phase3.json),
+- [x] Record [commands](REPRODUCING.md#reproduce-phase-3), [measurements](results/phase3.json),
   [method and limits](RESEARCH_REPORT.md#phase-3-parameter-counts) and
   [learning exercises](INTERVIEW_PREP.md).
 - [x] Owner reviewed and approved Phase 3.
@@ -196,7 +306,7 @@ and the [learning backlog](INTERVIEW_PREP.md) is available for later review.
   and changed after one in-memory SGD update. Nano with BPE produced
   [2,16,512] logits and loss 6.28325748 without an optimizer step.
 - The [research report](RESEARCH_REPORT.md) records parameter counts and
-  independent checks. See [the exact commands](README.md#reproduce-phase-2).
+  independent checks. See [the exact commands](REPRODUCING.md#reproduce-phase-2).
 
 ### Phase 2 acceptance criteria
 
@@ -235,7 +345,7 @@ No dependencies were added.
 - [x] Run 32 offline tests successfully. Seven baseline, thirteen tokenizer,
   seven corpus and storage, and five batch checks passed.
 - [x] Record [measurements](results/phase1.json), [methodology](RESEARCH_REPORT.md),
-  [commands](README.md#reproduce-phase-1) and [exercises](INTERVIEW_PREP.md).
+  [commands](REPRODUCING.md#reproduce-phase-1) and [exercises](INTERVIEW_PREP.md).
 - [x] Owner reviewed and approved Phase 1.
 
 The checksum test initially replaced an all-zero fixture with zeros.
@@ -247,7 +357,7 @@ model implementation.
 
 ## Phase 0.5 · CPU environment
 
-The [Windows setup commands](README.md#set-up-and-verify-the-cpu-environment)
+The [Windows setup commands](REPRODUCING.md#set-up-and-verify-the-cpu-environment)
 use Python 3.12 and the official CPU index. The local VS Code default points
 to `.venv/Scripts/python.exe`. Editor settings stay outside Git.
 The [worked examples](INTERVIEW_PREP.md) explain the expected values in the
@@ -305,7 +415,7 @@ Values for available memory and disk space reflect the inspection time.
 | Video memory | DXGI reported 128 MiB dedicated for Intel Arc. Shared memory is separate. The inconsistent general WMI adapter RAM field was excluded. |
 | NVIDIA and CUDA | No NVIDIA GPU or driver detected. Neither `nvidia-smi` nor `nvcc` found on PATH. No local CUDA device identified. |
 | Project storage | D drive, 167.02 GiB free of 250.00 GiB |
-| Python | CPython 3.12.10 x64 at `C:\Users\User\AppData\Local\Programs\Python\Python312\python.exe` |
+| Python | CPython 3.12.10 x64 (local profile path redacted in Phase 9) |
 | Environment | Base interpreter, no active virtual environment or Conda prefix, no pre-existing project environment |
 | Tools | pip 25.0.1, Git 2.56.1.windows.2 |
 | PyTorch | No `torch` module or distribution in this interpreter. Version, device enumeration, `torch.cuda.is_available()` and tensor operation unavailable. Intel XPU support untested. |

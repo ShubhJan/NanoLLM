@@ -1,0 +1,8 @@
+{
+  "recorded": "2026-12-18T22:30:47.0636139+05:30",
+  "passed": 177,
+  "command": ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v",
+  "python": "3.12.10",
+  "torch": "2.14.1+cpu",
+  "streamlit": "1.68.0"
+}

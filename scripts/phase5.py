@@ -1,5 +1,6 @@
 """Reproduce the nine Phase 5 samples and a small, fixed CPU timing check."""
 
+import argparse
 from dataclasses import asdict
 from pathlib import Path
 import platform
@@ -11,12 +12,12 @@ from nanollm.data.corpus import write_json
 from nanollm.inference.cache import KVCache
 from nanollm.inference.generation import generate
 from nanollm.inference.loader import load_inference
+from nanollm.inference.prompts import PROMPTS
 from nanollm.inference.sampling import Sampling
 from nanollm.training.records import source_status
 
 CHECKPOINT = Path("checkpoints/phase4-local-debug/best.pt")
 OUTPUT = Path("results/phase5")
-PROMPTS = ("KING:", "ROMEO:", "To be")
 SETTINGS = {"A": Sampling(0), "B": Sampling(0.8, top_k=20), "C": Sampling(1, top_p=0.9)}
 TRIALS = 5
 
@@ -63,20 +64,29 @@ def measure(loaded, prompt, count, expected_ids):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT)
+    parser.add_argument("--checkpoint", type=Path, default=CHECKPOINT)
+    args = parser.parse_args()
+    if any((args.output_dir / name).exists() for name in ("generations.json", "measurements.json")):
+        parser.error("Results already exist. Choose a fresh --output-dir.")
     torch.set_num_threads(1)
-    loaded = load_inference(CHECKPOINT)
+    try:
+        loaded = load_inference(args.checkpoint)
+    except (OSError, ValueError, RuntimeError) as exc:
+        parser.error(str(exc))
     info = {"model": loaded.identity, "device": "cpu", "cpu_threads": torch.get_num_threads(),
             "python": platform.python_version(), "pytorch": str(torch.__version__),
             "processor": platform.processor(), "platform": platform.platform(),
             "git": source_status()}
     samples, checks = [], []
-    for prompt in PROMPTS:
+    for prompt in PROMPTS["tinyshakespeare"]:
         for name, sampling in SETTINGS.items():
             result = generate(loaded.model, loaded.tokenizer, prompt, use_cache=True,
                               sampling=sampling, max_new_tokens=200, seed=42)
             samples.append({"experiment": name, **asdict(result)})
             print(name, repr(prompt), len(result.generated_ids), "tokens", flush=True)
-    write_json(OUTPUT / "generations.json", {**info, "samples": samples})
+    write_json(args.output_dir / "generations.json", {**info, "samples": samples})
 
     errors = {}
     for greedy in (s for s in samples if s["experiment"] == "A"):
@@ -86,7 +96,7 @@ def main():
             check = measure(loaded, prompt, count, greedy["generated_ids"])
             checks.append(check)
             print(repr(prompt), count, check["median"], flush=True)
-    write_json(OUTPUT / "measurements.json", {
+    write_json(args.output_dir / "measurements.json", {
         **info, "settings": asdict(SETTINGS["A"]), "seed": 42, "warmups_per_mode": 1,
         "trials_per_mode": TRIALS, "max_absolute_logit_error_through_first_shift": errors,
         "checks": checks,

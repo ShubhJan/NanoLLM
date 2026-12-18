@@ -11,9 +11,11 @@ import sys
 import torch
 
 from nanollm.evaluation.experiments import debug_plan, run_accounting, tokenizer_stats
+from nanollm.data.documents import DATASETS
 from nanollm.evaluation.records import check_output, positive, save_result
 from nanollm.inference.generation import generate
 from nanollm.inference.loader import load_inference
+from nanollm.inference.prompts import PROMPTS
 from nanollm.inference.sampling import Sampling
 from nanollm.training.records import source_status
 
@@ -40,7 +42,7 @@ def samples(args):
     positive("tokens", args.tokens)
     loaded = load_inference(args.checkpoint)
     outputs = []
-    for prompt in ("KING:", "ROMEO:", "To be"):
+    for prompt in PROMPTS[loaded.identity["dataset"]]:
         for policy in (Sampling(0), Sampling(0.8, top_k=20), Sampling(1, top_p=0.9)):
             result = generate(loaded.model, loaded.tokenizer, prompt, sampling=policy,
                               seed=args.seed, max_new_tokens=args.tokens, use_cache=True)
@@ -60,6 +62,7 @@ def main():
     train.add_argument("--matched", action="store_true")
     train.add_argument("--bpe", action="store_true")
     audit = modes.add_parser("account")
+    audit.add_argument("--dataset", choices=DATASETS, default="tinyshakespeare")
     audit.add_argument("--runs", nargs="+", required=True)
     audit.add_argument("--repeats", type=int, default=3)
     sample = modes.add_parser("sample")
@@ -76,10 +79,10 @@ def main():
         torch.set_num_threads(1)
         check_output(args.output)
         if args.mode == "account":
+            kinds = ("character", "bpe") if args.dataset == "tinyshakespeare" else ("bpe",)
             result = {"runs": {name: run_accounting(name) for name in args.runs},
-                      "tokenizers": {kind: tokenizer_stats(Path("data/tinyshakespeare"),
-                                                          kind, args.repeats)
-                                     for kind in ("character", "bpe")}}
+                      "tokenizers": {kind: tokenizer_stats(Path("data") / args.dataset,
+                                                          kind, args.repeats) for kind in kinds}}
         else:
             result = samples(args)
         save_result(args.output, {**result, "python": platform.python_version(),

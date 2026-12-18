@@ -4,11 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nanollm"
-version = "0.0.0"
+version = "0.1.0"
 description = "Educational decoder-only language model research project"
 readme = "README.md"
 requires-python = ">=3.11"
 
-[tool.setuptools.packages.find]
-include = ["nanollm", "nanollm.*"]
-namespaces = false
+[project.optional-dependencies]
+lab = ["streamlit==1.68.0"]
+
+[tool.setuptools]
+packages = [
+    "nanollm", "nanollm.data", "nanollm.evaluation", "nanollm.inference",
+    "nanollm.model", "nanollm.tokenization", "nanollm.training", "nanollm.configs",
+]
+package-dir = {"nanollm.configs" = "configs"}
+
+[tool.setuptools.package-data]
+"nanollm.configs" = ["*.toml"]

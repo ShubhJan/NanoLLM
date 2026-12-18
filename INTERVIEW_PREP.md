@@ -1,9 +1,239 @@
 # Interview preparation
 
+## Learning roadmap for the finished MVP
+
+Use one topic per session. Predict a result on paper, run the named test,
+change one thing on a scratch branch, then explain the observation in your
+own words. Keep experiments away from the recorded checkpoint directories.
+Use `python -m unittest discover -s tests -p test_batches.py -v` with the
+appropriate test filename. The phase notes below contain longer derivations.
+
+### 1. Data and tokenization
+
+- **Start with** Unicode, bytes, lists and half-open slices. Trace
+  [stories and build](nanollm/data/documents.py), [prepare and load_prepared](nanollm/data/prepared.py),
+  [ByteBPE.train and encode](nanollm/tokenization/bpe.py) and [batch](nanollm/data/batches.py).
+- **Work it out.** `abab` has two adjacent `ab` pairs and one `ba` pair.
+  The first merge produces `[256,256]`. With five IDs and context three,
+  `N−T=2` starts are legal. Start one uses IDs at positions 1–3 to predict 2–4.
+- **Debug** the last start by deliberately subtracting one from the bound.
+  Run `test_batches.py`. **Build** a toy split with a validation-only emoji
+  and prove that training merges stay fixed.
+- **Interview.** Why can equal vocabulary sizes be incompatible?
+  ID meanings follow the ordered rules learned from each training corpus.
+
+### 2. Embeddings and attention
+
+- **Start with** matrix multiplication, indexing and softmax. Read
+  [Transformer._forward](nanollm/model/transformer.py) and
+  [CausalSelfAttention.project_heads and forward](nanollm/model/attention.py).
+- **Work it out.** For batch 1, length 3, width 8 and two heads,
+  `Q,K,V` each have shape `[1,2,3,4]`. A dot product of 6 becomes 3
+  after division by `√4`. Equal allowed scores at query 1 give `[½,½,0]`.
+- **Debug** a reversed triangle by changing just the final ID and comparing
+  earlier logits in `test_attention.py`. **Build** a manual one-head
+  reference with two tokens and compare each intermediate tensor.
+- **Interview.** Why mask before softmax? A masked score of negative
+  infinity contributes zero to both numerator and denominator.
+
+### 3. Transformer architecture
+
+- **Start with** linear layers, residual connections and gradient paths.
+  Follow [DecoderBlock.forward](nanollm/model/block.py),
+  [Transformer.num_parameters](nanollm/model/transformer.py) and
+  [ModelConfig.from_preset](nanollm/model/config.py).
+- **Work it out.** A residual adds two `[B,T,D]` tensors. A tied
+  `512 × 128` embedding contributes 65,536 parameters once, although
+  input lookup and output projection both use it.
+- **Debug** double counting by comparing `state_dict()` with
+  `parameters()` in `test_transformer.py`. **Build** a layer-by-layer
+  shape and parameter ledger for Debug before running `scripts/inspect_model.py`.
+- **Interview.** What makes this decoder autoregressive? Each position
+  sees the prefix through itself and receives the following ID as its target.
+
+### 4. RoPE, RMSNorm and SwiGLU
+
+- **Start with** sine, cosine, RMS and elementwise products. Trace
+  [RotaryEmbedding.forward](nanollm/model/rope.py), [RMSNorm.forward](nanollm/model/normalization.py)
+  and [SwiGLU.forward](nanollm/model/feedforward.py).
+- **Work it out.** A quarter turn maps `(1,0)` to `(0,1)`. For
+  `[3,4]` the RMS is `√12.5` before epsilon. A zero SiLU gate gives
+  zero gated activation even if the up projection is nonzero.
+- **Debug** a missing position offset with `test_rope.py`. **Build**
+  a two-coordinate rotation check that preserves the squared norm and
+  a gated-MLP parameter comparison at two hidden widths.
+- **Interview.** Why adjust MLP width? SwiGLU adds a third projection,
+  changing the parameter budget at equal width.
+
+### 5. Loss, AdamW and training
+
+- **Start with** derivatives, negative log likelihood and moving averages.
+  Read [train_step, learning_rate and make_optimizer](nanollm/training/steps.py)
+  alongside [Transformer._forward](nanollm/model/transformer.py).
+- **Work it out.** A correct-token probability of 0.25 costs `ln 4` nats.
+  With peak LR 0.0003 and 100 warmup steps, step 25 uses 0.000075.
+  AdamW applies weight decay separately from the adaptive gradient update.
+- **Debug** an extra target shift by writing out one four-token example.
+  **Build** a scheduler table at the first, warmup-end and final update.
+  Compare with `test_training.py`.
+- **Interview.** Why clear gradients? PyTorch accumulates them across
+  backward calls unless the training loop resets them.
+
+### 6. Checkpoints and reproducibility
+
+- **Start with** state dictionaries, hashes and random generators.
+  Follow [train and _recover_run](nanollm/training/loop.py),
+  [capture_rng, restore and load_checkpoint](nanollm/training/checkpoint.py)
+  and [export_bundle](nanollm/inference/bundle.py).
+- **Work it out.** A snapshot after step 3 of 6 resumes at step 4.
+  With `B=2,T=4` it already accounts for 24 targets. The schedule still
+  ends at step 6.
+- **Debug** a mismatched tokenizer in `test_inference_loader.py`.
+  **Build** a temporary interrupted-versus-continuous experiment using
+  the fixtures in `test_checkpoints.py`. Compare parameters and batch IDs.
+- **Interview.** Why is a seed insufficient? The generator has advanced
+  and AdamW has accumulated moments. An inference bundle omits both.
+
+### 7. Sampling and generation
+
+- **Start with** probability distributions and cumulative sums. Trace
+  [probabilities and sample_next](nanollm/inference/sampling.py)
+  and [generate](nanollm/inference/generation.py).
+- **Work it out.** With probabilities `[0.6,0.3,0.1]`, top-k 2 gives
+  `[2/3,1/3,0]`. Applying top-p 0.65 next leaves only the first token.
+- **Debug** exclusion of the crossing token in `test_sampling.py`.
+  **Build** a table comparing greedy and seeded draws at two temperatures
+  on fixed toy logits.
+- **Interview.** Why is the highest probability insufficient evidence
+  of truth? It is a conditional frequency preference for a token.
+
+### 8. KV-cache
+
+- **Start with** attention axes and position offsets. Read
+  [LayerCache.append and KVCache.nbytes](nanollm/inference/cache.py),
+  [forward_cached](nanollm/model/transformer.py) and the window logic in
+  [generate](nanollm/inference/generation.py).
+- **Work it out.** For one Nano sequence, two tensors per layer,
+  four layers, 128 positions, 128 features and four bytes per FP32
+  element give `2 × 4 × 128 × 128 × 4 = 524,288` bytes.
+- **Debug** an incorrect offset by comparing logits at the first
+  cache rebuild in `test_cache.py`. **Build** a payload calculator and
+  compare it with observed bytes after each appended token.
+- **Interview.** Why rebuild? Retained hidden states can still encode
+  evicted context. Recomputing the suffix preserves rolling-window semantics.
+
+### 9. Evaluation and benchmarking
+
+- **Start with** weighted means, logarithm bases and timing variance.
+  Trace [target_windows, score_metrics and evaluate_stream](nanollm/evaluation/validation.py)
+  and [timings and benchmark_inference](nanollm/evaluation/benchmark.py).
+- **Work it out.** Four tokens costing `8 ln 2` nats over eight bytes
+  give perplexity 4 and one bit per byte. Two trials of 10 tokens taking
+  one and three seconds give aggregate throughput `20/4 = 5` tokens/s.
+- **Debug** overlapping targets in `test_validation.py`. **Build**
+  a coverage counter that visits each scored target once, then recompute
+  cache speedups directly from the saved trial durations.
+- **Interview.** Why compare BPB on aligned bytes? Token lengths differ,
+  and even byte normalization cannot equalize different test content.
+
+### 10. Playground architecture
+
+- **Start with** function boundaries, session state and safe HTML.
+  Follow [select_model, generate and diagnostics](playground/app.py),
+  [discover, attention and distributions](playground/lab.py),
+  [domain_summary](playground/reports.py) and [heatmap](playground/views.py).
+- **Work it out.** UI layer 2 and head 3 select indices 1 and 2.
+  Eight input tokens produce an `8 × 8` matrix with 28 masked future cells.
+- **Debug** a stale result by changing model and prompt. Use
+  `test_playground.py` to trace a missing file. **Build** a read-only
+  widget showing the selected tokenizer's byte count with a pure helper
+  and an offline test.
+- **Interview.** What should be shared? Cache verified evaluation models
+  across reruns. Keep prompts, sampling states and generated output local
+  to their requests and browser sessions.
+
+## Phase 8 · Domain specialization
+
+**Build Mode backlog.** Save these questions for a later review.
+
+- **Where is a model's domain stored?** Eldritch and Storyteller have
+  separate learned weights and BPE merges. They start from the same seed
+  and architecture in fresh processes, with no transferred checkpoint or
+  optimizer history. Equal seeds can reproduce the same initial weights.
+  A unified conditioned decoder would share weights and use an explicit
+  input signal to request a particular style.
+- **Why hold out complete works?** A random window split can expose nearby
+  passages or even the same targets in training and validation. Assigning
+  whole works first and fitting on training bytes only avoids that leakage.
+  Related themes and phrases can still appear on both sides.
+- **What does a separator guarantee?** Three LF characters preserve a visible
+  break without changing the 512-way output. A sampled `[B,T]` window can
+  still span adjacent documents inside a split. The causal mask does not
+  reset at those line breaks. Separate token streams keep validation isolated.
+- **How do we check the mapping?** Tensor shapes alone cannot distinguish
+  two 512-entry dictionaries. Check model, tokenizer and dataset digests
+  before interpreting token IDs. Then verify the saved stream decodes to
+  the corresponding split. See [documents.py](nanollm/data/documents.py)
+  and [prepared.py](nanollm/data/prepared.py).
+- **How can we spot memorization?** Search generated spans in the training
+  corpus, vary prompts and compare train and held-out behavior. An exact
+  match can be a common phrase. A novel string can still be incoherent.
+  A sample alone cannot establish broad generalization or memorization.
+- **Can we rank these models by perplexity?** Each prediction unit and
+  held-out distribution depends on the domain. Bits per byte removes one
+  token-length effect, but the underlying texts still differ. Compare
+  systems on the same held-out bytes and with matched budgets.
+
+### Future work only
+
+Review editions, collaborators, translations and jurisdiction for Arthur
+Conan Doyle, Jane Austen, Mary Shelley, H. G. Wells and Charles Dickens.
+Build independent work-level splits and deduplicate across editions.
+For a later shared model, fit one training-only tokenizer, reserve and
+test explicit author/style IDs, balance exposure and compare conditioned
+and unconditioned generation against single-domain models on identical
+held-out texts. Audit copying, bias, style control and prompt sensitivity.
+No such extension is part of the current implementation.
+
+## Phase 7 · NanoLLM Lab
+
+Run the [local playground](REPRODUCING.md#launch-nanollm-lab) and trace a
+`KING:` request from [widgets](playground/app.py) through
+[model adapters](playground/lab.py) into [generation](nanollm/inference/generation.py).
+
+- **Why cache the model?** Streamlit reruns the script on interactions.
+  Loading weights repeatedly costs time. The shared model stays in evaluation
+  mode. Each request gets its own random generator and KV cache. The last
+  output belongs to the browser session.
+- **Why verify two hashes?** Two tokenizers can have the same vocabulary
+  size yet assign different meanings to ID 318. A reviewed checkpoint
+  digest identifies the weights. The tokenizer digest protects the ID mapping.
+  The existing restricted loader also checks configuration and state.
+- **Why can one BPE token look like `\xF0`?** A UTF-8 character can span
+  several byte tokens. Show incomplete fragments as hex and decode a full
+  sequence together. The generation engine uses replacement decoding for
+  invalid generated byte sequences.
+- **Which attention cell can I trust?** Row `q` describes how that head
+  weights keys `0..q`. The upper triangle is masked. Check the input IDs,
+  layer, head, row sums before rounding and the absence of gradients.
+  A large weight alone cannot explain a prediction.
+- **Why does filtering increase the displayed top probability?** Removing
+  candidates redistributes probability over survivors. With masses 0.6,
+  0.3 and 0.1, keeping two makes the first probability 0.6 / 0.9. The
+  table ranks the sampler's result without renormalizing its ten visible rows.
+- **Why might the research score differ from the model card?** Check the
+  snapshot hash, evaluation method and units in [reports.py](playground/reports.py).
+  Nano's best and final checkpoints are 250 updates apart.
+- **How do you test a UI without large files?** Exercise the same adapters
+  against tiny fixtures, including missing files and hostile markup. Then
+  verify real model switching, exact token IDs and layout in the running app.
+  The [display helpers](playground/views.py) escape text before inserting
+  it into HTML while the download preserves the original decoded text.
+
 ## Phase 6 · Evaluation and experiment backlog
 
 These tasks can wait until the MVP is complete. Use the
-[reproduction commands](README.md#reproduce-phase-6) and the saved results.
+[reproduction commands](REPRODUCING.md#reproduce-phase-6) and the saved results.
 
 ### Account for every target
 
@@ -73,7 +303,7 @@ interpretable on identical raw text.
 
 ## Phase 5 · Generation exercises for after the MVP
 
-Use the [CLI examples](README.md#reproduce-phase-5) and
+Use the [CLI examples](REPRODUCING.md#reproduce-phase-5) and
 [unedited samples](RESEARCH_REPORT.md#actual-samples). These exercises
 can be done independently when you return to the learning backlog.
 
@@ -160,7 +390,7 @@ Values carry the content to mix and remain unrotated.
 
 The exercises below are independent tasks for later. Start with the
 [recorded run](results/runs/phase4-local-debug/metrics.csv) and the
-[reproduction commands](README.md#reproduce-phase-4).
+[reproduction commands](REPRODUCING.md#reproduce-phase-4).
 
 ### Follow one update
 
@@ -258,7 +488,7 @@ the output projection share one update.
 ## Phase 3 · Modern decoder learning backlog
 
 These exercises can wait until after the MVP. Start with the
-[inspection commands](README.md#reproduce-phase-3). Look at the resolved
+[inspection commands](REPRODUCING.md#reproduce-phase-3). Look at the resolved
 configuration for the same Debug character batch in both variants.
 
 ### 1. Read the shared decoder
@@ -382,7 +612,7 @@ or greater than one, so this gate need not behave like a probability.
 ## Phase 2 · Learning backlog for after the MVP
 
 The owner deferred the conceptual review. These exercises follow the
-[baseline inspection run](README.md#reproduce-phase-2) through the source.
+[baseline inspection run](REPRODUCING.md#reproduce-phase-2) through the source.
 
 ### 1. Trace one Debug batch
 

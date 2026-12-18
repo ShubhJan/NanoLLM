@@ -1,0 +1,20 @@
+[server]
+address = "127.0.0.1"
+headless = true
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
+serverAddress = "127.0.0.1"
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#58dfbf"
+backgroundColor = "#101315"
+secondaryBackgroundColor = "#21272b"
+textColor = "#edf1f3"
+font = "sans serif"
+chartCategoricalColors = ["#58dfbf", "#b1a6ff", "#75bbff", "#efb563", "#ec96bd", "#99d7ff", "#b2ec9e", "#ee8880", "#a09bfa", "#f9c771"]

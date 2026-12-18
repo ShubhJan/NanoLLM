@@ -1,0 +1,78 @@
+/* NanoLLM Lab — local system fonts, no remote resources. */
+:root { --mint:#58dfbf; --dim:#a2adb6; --rule:#30373b; --mono:Consolas,monospace; }
+header[data-testid="stHeader"] {display:none}
+.stMainBlockContainer {max-width:1220px; padding:1.6rem 3rem 4rem}
+.stApp {font-family:"Segoe UI",sans-serif}
+.brand,.section {display:flex; align-items:center; gap:10px; color:#f6fafa}
+.brand strong {font-size:23px; letter-spacing:-.8px}
+.brand span,.passage span {color:var(--mint)}
+.brand small,.section small {margin-left:auto; color:var(--dim); font:13px var(--mono); letter-spacing:0}
+.brand small:before {content:"";display:inline-block; width:7px; height:7px; background:var(--mint);
+    border-radius:50%; margin-right:9px; vertical-align:2px}
+.st-key-nav {border-bottom:1px solid var(--rule)}
+.st-key-nav [role=radiogroup] {gap:2rem; flex-wrap:nowrap; overflow:auto}
+.st-key-nav label {padding:7px 0 13px; margin:0; color:var(--dim); border-bottom:2px solid transparent}
+.st-key-nav [role=radiogroup] label>div>div:first-child {display:none}
+.st-key-nav label p {white-space:nowrap; font-weight:550; font-size:15px}
+.st-key-nav label:has(input:checked),.st-key-nav label:hover {color:var(--mint); border-color:var(--mint)}
+.st-key-nav label:has(input:focus-visible) {outline:1px dotted var(--mint); outline-offset:2px}
+.hero {position:relative; overflow:hidden; padding:15px 0 19px; color:var(--dim); font-size:16px}
+.hero h1 {color:#f5f7f9; font:650 34px/1.25 "Segoe UI",sans-serif; letter-spacing:-1.2px; padding:0 0 6px; margin:0}
+.hero img {position:absolute; width:49%; height:100%; right:0; top:0; opacity:.82;
+    mask-image:linear-gradient(90deg,transparent,#000 38%,#000 80%,transparent)}
+.st-key-modelcard,.st-key-composer,.st-key-sampling,.st-key-result,
+[data-testid="stVerticalBlock"][style*="border: 1px"] {
+    background:#181d20; border-color:var(--rule); border-radius:15px; padding:1.35rem}
+.section {font-size:18px; letter-spacing:-.35px; font-weight:600; min-height:1.6rem}
+[data-testid=stCaptionContainer] p {color:#b3bec7; font-size:13.5px; opacity:1}
+[data-testid=stCaptionContainer] {opacity:1}
+.stApp textarea {font:16px/1.55 var(--mono); background:#101416; padding:14px 16px; border-radius:8px}
+.stApp button[kind=primary] {min-height:43px; color:#082922; font-weight:650}
+.stApp button[kind=primary] p {font-weight:650}
+.st-key-presets {gap:.6rem}
+.st-key-presets button {border-color:#394247; background:#20262a; min-height:29px; border-radius:7px; padding:2px 11px}
+.st-key-presets button p {font-size:13px}
+.st-key-presets button:hover {color:var(--mint); border-color:var(--mint)}
+.st-key-result button p {font-size:14px; color:var(--dim)}
+.st-key-sampling [data-testid=stSliderTickBar] {display:none}
+.st-key-sampling [data-testid=stSlider] {padding-bottom:3px}
+.st-key-sampling [data-testid=stSliderThumbValue] {font:14px var(--mono)}
+.passage {white-space:pre-wrap; overflow-wrap:anywhere; font:16px/1.65 var(--mono); color:#e0e6ea;
+    max-height:470px; overflow:auto; padding-bottom:12px}
+.stats {display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:15px; color:var(--dim); font-size:13px}
+.stats b {display:block; color:#eef4f4; margin-top:3px; font:600 17px var(--mono)}
+.st-key-modelcard .stats {grid-template-columns:1fr 1fr; grid-auto-flow:row}
+.st-key-result .stats {border-top:1px solid var(--rule); padding-top:16px}
+.segments {display:flex; flex-wrap:wrap; gap:5px; max-height:420px; overflow:auto}
+.segments div {background:#173e38; color:#83f3d5; padding:6px 9px; text-align:center; border-radius:6px; font:16px var(--mono)}
+.segments div:nth-child(3n+2) {background:#303449; color:#c3c4ff}
+.segments div:nth-child(3n) {background:#24394b; color:#90d4ff}
+.segments small {display:block; margin-top:4px}
+.scroll {max-width:100%; overflow:auto}
+.scroll table {font:14px var(--mono); width:100%; white-space:nowrap; text-align:right}
+.scroll table :is(td,th) {padding:12px; border:none; border-bottom:1px solid var(--rule); text-align:right}
+.scroll th,.candidate small,.candidate.titles {font:500 14px "Segoe UI",sans-serif; color:var(--dim)}
+.scroll tr :first-child {text-align:left}
+.scroll .matrix {border-collapse:separate; border-spacing:3px}
+.scroll .matrix :is(td,th) {padding:10px 6px; text-align:center; border:0; border-radius:4px}
+.matrix th {position:sticky; left:0; background:#181d20}
+.mask {background:#22282c; color:#9ba9b1}
+.candidate {display:grid; grid-template-columns:22px 1fr 34px 1fr 66px; align-items:center; gap:4px;
+    font:14px var(--mono); padding:11px 0; border-bottom:1px solid var(--rule); text-align:right}
+.candidate :is(b,small,span:not(:last-child)) {text-align:left; overflow-wrap:anywhere}
+.candidate div,.candidate i {display:block; height:6px; border-radius:4px; background:#343d42}
+.candidate i {background:var(--mint)}
+@media(max-width:1000px) {
+    .stMainBlockContainer {padding:1.4rem}
+    .hero img {width:38%}
+    .candidate {grid-template-columns:20px auto 28px 0 60px}
+}
+@media(max-width:760px) {
+    .hero img {display:none}
+    .hero h1 {font-size:28px}
+    .stMainBlockContainer {padding:1rem}
+    .st-key-nav [role=radiogroup] {gap:.2rem 1rem; flex-wrap:wrap}
+    .st-key-nav label {padding:4px 0 6px}
+    .stats {grid-auto-flow:row; grid-template-columns:1fr 1fr}
+    .section small {font-size:11px}
+}

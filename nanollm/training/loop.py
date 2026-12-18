@@ -117,6 +117,8 @@ def train(cfg: TrainingConfig | None = None, *, root=Path("."), run_id=None,
     if any(len(tokens) <= cfg.context_length for tokens in splits.values()):
         raise ValueError("Each split needs at least context_length + 1 tokens")
     checksums = {key: report[key] for key in ("dataset_sha256", "tokenizer_sha256")}
+    if "dataset" in report and (state is None or "dataset" in state):
+        checksums["dataset"] = report["dataset"]
     checksums["split_sha256"] = {k: v["sha256"] for k, v in report["splits"].items()}
     model_cfg = cfg.model_config(tokenizer)
     model = Transformer(model_cfg).to(device=device, dtype=torch.float32)

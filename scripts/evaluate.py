@@ -15,7 +15,7 @@ from nanollm.inference.loader import load_inference
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", nargs="+", type=Path, required=True)
-    parser.add_argument("--dataset-dir", type=Path, default=Path("data/tinyshakespeare"))
+    parser.add_argument("--dataset-dir", type=Path, help="Override the checkpoint's dataset location")
     parser.add_argument("--device", choices=("cpu", "cuda", "auto"), default="cpu")
     parser.add_argument("--cpu-threads", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=16)
@@ -31,7 +31,8 @@ def main():
         for path in args.checkpoint:
             loaded = load_inference(path, device=args.device, dataset_dir=args.dataset_dir)
             info = loaded.identity
-            _, streams, data = load_prepared(args.dataset_dir, info["tokenizer"])
+            root = args.dataset_dir or Path("data") / info["dataset"]
+            _, streams, data = load_prepared(root, info["tokenizer"])
             if (info["dataset_sha256"] != data["dataset_sha256"]
                     or info["tokenizer_sha256"] != data["tokenizer_sha256"]
                     or info["split_sha256"]["validation"] != data["splits"]["validation"]["sha256"]):

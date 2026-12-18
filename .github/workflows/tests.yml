@@ -1,0 +1,44 @@
+name: CPU tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install CPU runtime and wheel
+        run: |
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-deps .
+          python -m pip check
+      - name: Verify installed package outside checkout import path
+        run: |
+          python -I - <<'PY'
+          import torch
+          from nanollm.training.config import TrainingConfig
+          from nanollm.tokenization import ByteBPE
+          assert torch.__version__ == "2.14.1+cpu" and torch.version.cuda is None
+          assert TrainingConfig.from_preset("cloud_nano").model_config(ByteBPE()).context_length == 128
+          PY
+      - name: Run offline unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Smoke test optional Lab without checkpoints
+        run: |
+          python -m pip install '.[lab]'
+          python -m pip check
+          python - <<'PY'
+          from pathlib import Path
+          from streamlit.testing.v1 import AppTest
+          app = AppTest.from_file(str(Path("playground/app.py").resolve()), default_timeout=60).run()
+          assert not app.exception and not app.selectbox
+          app.radio[0].set_value("Research").run()
+          assert not app.exception and not app.warning and app.selectbox
+          PY

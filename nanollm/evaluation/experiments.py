@@ -10,8 +10,7 @@ from time import perf_counter
 import torch
 
 from nanollm.data.batches import batch
-from nanollm.data.corpus import load_corpus, split_text
-from nanollm.data.prepared import load_prepared
+from nanollm.data.prepared import corpus_parts, load_prepared
 from nanollm.training.checkpoint import load_checkpoint
 from nanollm.training.config import TrainingConfig
 from nanollm.training.steps import validation_batches
@@ -56,7 +55,7 @@ def tokenizer_stats(root: Path, kind: str, repeats=3):
     """Time just encoding of the same raw train and validation splits without refitting."""
     positive("repeats", repeats)
     tokenizer, streams, report = load_prepared(root, kind)
-    texts = split_text(load_corpus(root))
+    texts, _, _ = corpus_parts(root)
     table = byte_table(tokenizer)
     stats = {}
     for name, text in texts.items():
